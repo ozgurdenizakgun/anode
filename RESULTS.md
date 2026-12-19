@@ -17,6 +17,7 @@ Raw outputs live in `results/`:
 | `plugin_tests.txt`, `plugin_tests.json`, `presets_audit.json` | `plugin_tests` |
 | `cpu.json`, `cpu.txt` | `bench_cpu` |
 | `auval.txt` | `auval` |
+| `pluginval_macos_au.txt`, `pluginval_macos_vst3.txt`, `pluginval_windows_vst3.txt` | pluginval 1.0.4 in GitHub Actions (`build-macos`, `build-windows`) |
 | `aliasing_probes.txt` | the diagnosis runs behind §2.3 |
 
 **Every aliasing number states its condition.** The plain (unwarped) saw, the warped oscillator
@@ -28,13 +29,29 @@ from one with a figure from another.
 | Suite | Checks | Result |
 |---|---|---|
 | `dsp_tests` (JUCE-free core) | 56 (the 35 of v1, unchanged, + 21 new) | **0 failed** |
-| `plugin_tests` (real `AnodeAudioProcessor`) | 61 in v1.1; **244 in v1.2** (per-preset checks × 57 presets, + preset definitions) | **0 failed** |
-| `auval -strict -v aumu Ande Ozda` | — | **AU VALIDATION SUCCEEDED** (version 1.1.0) |
-| `pluginval` | — | **not installed** on this machine: not run |
-| Steinberg `validator` (VST3) | — | **not installed** on this machine: not run |
+| `plugin_tests` (real `AnodeAudioProcessor`) | 61 in v1.1; 244 in v1.2; **246** after the on/off parameter fix (per-preset checks × 57 presets, preset definitions, host parameter restore) | **0 failed** |
+| `auval -strict -v aumu Ande Ozda` | — | **AU VALIDATION SUCCEEDED** (local and in `build-macos`) |
+| `pluginval` 1.0.4, strictness 10: AU and VST3, macOS arm64 (GitHub Actions, macOS 15) | 95 parameter-state cases + the standard test list | **SUCCESS** (one warning in the AU: current program -1, see below) |
+| `pluginval` 1.0.4, strictness 10: VST3, Windows x64 (GitHub Actions) | same | **SUCCESS** |
+| Steinberg `validator` (VST3) | — | not installed or built: **not run** |
 
-The VST3 has therefore not been through an automated VST3 validator, and the plug-in has not
-been played by hand in GarageBand or FL Studio in this session.
+The plug-in has not been played by hand in GarageBand or FL Studio in this session.
+
+**What pluginval found.** The first run failed "Plugin state restoration" on the VST3 (5 of 95
+cases on macOS, 7 on Windows; the AU passed). Every failure was an on/off parameter:
+`juce::AudioParameterBool` keeps the raw value a host writes (for example 0.86), while the saved
+state holds 1, so after restoring the state the host read 0.86 back instead of 1. The switch
+itself always acted correctly (≥ 0.5 = on); only the value reported to the host was wrong. The
+ten on/off parameters are now a two-entry choice that snaps every edit to 0 or 1, still reported
+as a boolean to AU hosts. The saved value (0 / 1) and the range are the same as before, so
+projects from earlier versions load the same values; this follows from the identical range and
+was not tested with a project file saved by v1.2. `plugin_tests` now repeats pluginval's sequence
+for every parameter (8 random host edits each, then a state restore) and failed on all ten on/off
+parameters before the fix.
+
+**The AU warning.** pluginval reads the AU's current program before changing programs. A JUCE AU
+reports no preset (number -1, "Untitled") until the host selects one, so pluginval prints a
+warning; it is not a failed test.
 
 ### Core checks carried over from v1 (unchanged)
 
