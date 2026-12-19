@@ -5,6 +5,13 @@
 
 #include "MathUtils.h"
 
+// ANODE PATCH: 1 in the WebAssembly build (web/dsp/build.sh). WebAssembly cannot switch on
+// flush-to-zero, and without FMA the recursive all-pass sections settle into a subnormal limit
+// cycle after the input goes silent. 0 (native) keeps the code exactly as vendored.
+#ifndef ANODE_FLUSH_DENORMALS
+ #define ANODE_FLUSH_DENORMALS 0
+#endif
+
 namespace apd
 {
 
@@ -251,7 +258,11 @@ private:
             {
                 const auto s = static_cast<size_t> (i);
                 double& value = branch[i & 1];
-                const double y = d.coefficients[s] * (value - y1[s]) + x1[s];
+                double y = d.coefficients[s] * (value - y1[s]) + x1[s];
+               #if ANODE_FLUSH_DENORMALS // ANODE PATCH: web build only, see README.md
+                if (std::abs (y) < 1.0e-30)
+                    y = 0.0;
+               #endif
                 x1[s] = value;
                 y1[s] = y;
                 value = y;

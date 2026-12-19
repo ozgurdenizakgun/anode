@@ -106,6 +106,9 @@ public:
     juce::RangedAudioParameter* param (Pid id) const noexcept { return params[static_cast<size_t> (id)]; }
     float plain (Pid id) const noexcept { return raw[static_cast<size_t> (id)]->load (std::memory_order_relaxed); }
 
+    /** Current parameters as engine settings (also used by plugin_tests to check ParamSpec.h). */
+    void readParameters (dsp::EngineParams& p) const noexcept;
+
     const dsp::SynthEngine& getEngine() const noexcept { return *engine; }
 
     /** Message thread, returns at once. A background thread reads the .wav/.aif (frames of 2048
@@ -143,7 +146,6 @@ private:
     };
 
     void timerCallback() override;
-    void readParameters (dsp::EngineParams& p) const noexcept;
     int selectedTable (int osc) const noexcept;
     void ensureSelectedTablesBuilt();
     void installUserTable (int osc, std::shared_ptr<const dsp::Wavetable> table);

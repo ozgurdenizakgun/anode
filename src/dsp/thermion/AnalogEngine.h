@@ -10,6 +10,10 @@
 #include "Oversampler.h"
 #include "TriodeStage.h"
 
+#ifndef ANODE_FLUSH_DENORMALS // ANODE PATCH: 1 only in the WebAssembly build
+ #define ANODE_FLUSH_DENORMALS 0
+#endif
+
 namespace apd
 {
 
@@ -83,6 +87,10 @@ struct WetPrefilter
             const double y = s.b0 * x + s.z1;
             s.z1 = s.b1 * x - s.a1 * y + s.z2;
             s.z2 = s.b2 * x - s.a2 * y;
+           #if ANODE_FLUSH_DENORMALS // ANODE PATCH: web build only (see HalfBandFilters.h)
+            if (std::abs (s.z1) < 1.0e-30) s.z1 = 0.0;
+            if (std::abs (s.z2) < 1.0e-30) s.z2 = 0.0;
+           #endif
             x = y;
         }
         return x;

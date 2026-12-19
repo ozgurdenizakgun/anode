@@ -1,0 +1,1462 @@
+{
+  "wasmBytes": 150639,
+  "wasmGzipBytes": 65142,
+  "node": "v22.24.0",
+  "memoryInitial": 100663296,
+  "tableMs": [
+    57.732958,
+    27.978375,
+    28.19387500000002,
+    19.657166999999987,
+    33.732417,
+    19.77562499999999,
+    32.901625000000024,
+    34.31708400000002
+  ],
+  "tableMsTotal": 254.28912600000004,
+  "memoryAfterTables": 100663296,
+  "growthsAfterTables": 0,
+  "baseline": {
+    "mean": 0.1208115453333362,
+    "p99": 0.12695799999994506,
+    "max": 0.14466700000002675,
+    "subnormals": 3,
+    "budgetMs": 2.6666666666666665
+  },
+  "presets": [
+    {
+      "preset": "Init",
+      "category": "Init",
+      "play": {
+        "mean": 0.28116426933332966,
+        "p99": 0.3115410000000338,
+        "max": 0.38866700000005494
+      },
+      "releaseTail": {
+        "mean": 0.12644513333333166,
+        "p99": 0.26262500000007094,
+        "max": 0.2963750000000118
+      },
+      "silence": {
+        "mean": 0.109574761599999,
+        "p99": 0.12583300000005693,
+        "max": 0.16537500000004002
+      },
+      "silenceFirstSecMean": 0.10884547199999513,
+      "silenceLastSecMean": 0.10950576800000575,
+      "activeSubnormalsAfter10s": 3,
+      "nonFinite": 0,
+      "peak": 0.5902994871139526,
+      "lastSecondPeak": 2.1824231372947616e-16
+    },
+    {
+      "preset": "Anode Supersaw",
+      "category": "Lead",
+      "play": {
+        "mean": 0.3615846826666675,
+        "p99": 0.37770899999986796,
+        "max": 0.38516699999991033
+      },
+      "releaseTail": {
+        "mean": 0.14751578933333773,
+        "p99": 0.3544170000000122,
+        "max": 0.37045800000009876
+      },
+      "silence": {
+        "mean": 0.13647363146667285,
+        "p99": 0.27608299999997143,
+        "max": 1.7163329999998496
+      },
+      "silenceFirstSecMean": 0.16477042400000028,
+      "silenceLastSecMean": 0.13000298400002186,
+      "activeSubnormalsAfter10s": 7,
+      "nonFinite": 0,
+      "peak": 0.6241372227668762,
+      "lastSecondPeak": 1.2764469704947698e-17
+    },
+    {
+      "preset": "Tube Reese Bass",
+      "category": "Bass",
+      "play": {
+        "mean": 0.28723123066668027,
+        "p99": 0.3767500000003565,
+        "max": 0.4232499999998254
+      },
+      "releaseTail": {
+        "mean": 0.13550533333333442,
+        "p99": 0.2994160000002921,
+        "max": 0.3183339999995951
+      },
+      "silence": {
+        "mean": 0.12244046373333513,
+        "p99": 0.15770800000018426,
+        "max": 0.21533399999998437
+      },
+      "silenceFirstSecMean": 0.12216833333332397,
+      "silenceLastSecMean": 0.12215233599999434,
+      "activeSubnormalsAfter10s": 3,
+      "nonFinite": 0,
+      "peak": 0.4671787917613983,
+      "lastSecondPeak": 2.6577648916657476e-17
+    },
+    {
+      "preset": "Glass Keys",
+      "category": "Keys",
+      "play": {
+        "mean": 0.20010741600000134,
+        "p99": 0.34100000000034925,
+        "max": 0.3627499999997781
+      },
+      "releaseTail": {
+        "mean": 0.11480515599999974,
+        "p99": 0.16237499999988358,
+        "max": 0.18104099999982282
+      },
+      "silence": {
+        "mean": 0.11264652266666793,
+        "p99": 0.15000000000009095,
+        "max": 0.19533299999966403
+      },
+      "silenceFirstSecMean": 0.113465146666691,
+      "silenceLastSecMean": 0.11274187466666384,
+      "activeSubnormalsAfter10s": 3,
+      "nonFinite": 0,
+      "peak": 0.48319971561431885,
+      "lastSecondPeak": 1.0569692153711508e-18
+    },
+    {
+      "preset": "Vowel Pad",
+      "category": "Pad",
+      "play": {
+        "mean": 0.3446124999999914,
+        "p99": 0.4305420000000595,
+        "max": 0.5167499999997744
+      },
+      "releaseTail": {
+        "mean": 0.24129466933333665,
+        "p99": 0.3613329999998314,
+        "max": 0.44050000000015643
+      },
+      "silence": {
+        "mean": 0.11996053333334009,
+        "p99": 0.1641250000002401,
+        "max": 0.23633299999983137
+      },
+      "silenceFirstSecMean": 0.123651984000011,
+      "silenceLastSecMean": 0.11865788533335338,
+      "activeSubnormalsAfter10s": 3,
+      "nonFinite": 0,
+      "peak": 0.6200226545333862,
+      "lastSecondPeak": 5.11850367458652e-19
+    },
+    {
+      "preset": "Sync Lead",
+      "category": "Lead",
+      "play": {
+        "mean": 0.29713510266668286,
+        "p99": 0.346665999999459,
+        "max": 0.3922499999998763
+      },
+      "releaseTail": {
+        "mean": 0.12666593333333004,
+        "p99": 0.24037500000031287,
+        "max": 0.29458299999987503
+      },
+      "silence": {
+        "mean": 0.1166830775999954,
+        "p99": 0.15266699999938282,
+        "max": 0.2075829999994312
+      },
+      "silenceFirstSecMean": 0.11883322666666936,
+      "silenceLastSecMean": 0.11611590666665385,
+      "activeSubnormalsAfter10s": 5,
+      "nonFinite": 0,
+      "peak": 0.6651073098182678,
+      "lastSecondPeak": 5.4542014845062124e-18
+    },
+    {
+      "preset": "PWM Strings",
+      "category": "Strings & Brass",
+      "play": {
+        "mean": 0.3735472346666465,
+        "p99": 0.9100419999995211,
+        "max": 1.5826670000005834
+      },
+      "releaseTail": {
+        "mean": 0.18930120133333184,
+        "p99": 0.43174999999973807,
+        "max": 0.6939579999998386
+      },
+      "silence": {
+        "mean": 0.11781132906666583,
+        "p99": 0.1385840000002645,
+        "max": 0.2000419999994847
+      },
+      "silenceFirstSecMean": 0.1179662346666737,
+      "silenceLastSecMean": 0.11764649066663939,
+      "activeSubnormalsAfter10s": 9,
+      "nonFinite": 0,
+      "peak": 0.8791671991348267,
+      "lastSecondPeak": 1.1013838718610884e-17
+    },
+    {
+      "preset": "Fold Pluck",
+      "category": "Pluck",
+      "play": {
+        "mean": 0.15279989199998334,
+        "p99": 0.3209999999999127,
+        "max": 0.3837499999999636
+      },
+      "releaseTail": {
+        "mean": 0.12447539333333771,
+        "p99": 0.16037499999947613,
+        "max": 0.22366599999986647
+      },
+      "silence": {
+        "mean": 0.13197179360000325,
+        "p99": 0.2331659999999829,
+        "max": 0.5221670000000813
+      },
+      "silenceFirstSecMean": 0.12297717866665092,
+      "silenceLastSecMean": 0.1262936666666889,
+      "activeSubnormalsAfter10s": 7,
+      "nonFinite": 0,
+      "peak": 0.9616580009460449,
+      "lastSecondPeak": 2.2780613626714486e-17
+    },
+    {
+      "preset": "Harmonic Organ",
+      "category": "Keys",
+      "play": {
+        "mean": 0.32804805999997794,
+        "p99": 0.4087499999995998,
+        "max": 0.476542000000336
+      },
+      "releaseTail": {
+        "mean": 0.12497155866665587,
+        "p99": 0.32370799999989686,
+        "max": 0.3478340000001481
+      },
+      "silence": {
+        "mean": 0.11447373039999026,
+        "p99": 0.17566600000009203,
+        "max": 0.2500419999996666
+      },
+      "silenceFirstSecMean": 0.12049776533330442,
+      "silenceLastSecMean": 0.1128378639999816,
+      "activeSubnormalsAfter10s": 3,
+      "nonFinite": 0,
+      "peak": 0.8293550610542297,
+      "lastSecondPeak": 2.243606047610614e-16
+    },
+    {
+      "preset": "Wobble Bass 1/8",
+      "category": "Bass",
+      "play": {
+        "mean": 0.5391129693333132,
+        "p99": 0.9046660000003612,
+        "max": 1.1673749999999927
+      },
+      "releaseTail": {
+        "mean": 0.25002399066663444,
+        "p99": 0.4810410000009142,
+        "max": 0.5041670000009617
+      },
+      "silence": {
+        "mean": 0.2405444410666731,
+        "p99": 0.3137079999996786,
+        "max": 0.570292000000336
+      },
+      "silenceFirstSecMean": 0.24515823733331732,
+      "silenceLastSecMean": 0.24177310400003627,
+      "activeSubnormalsAfter10s": 7,
+      "nonFinite": 0,
+      "peak": 0.26848700642585754,
+      "lastSecondPeak": 1.1291241181656055e-17
+    },
+    {
+      "preset": "Tape Choir",
+      "category": "Pad",
+      "play": {
+        "mean": 0.3422960599999739,
+        "p99": 0.5167090000013559,
+        "max": 0.7520829999994021
+      },
+      "releaseTail": {
+        "mean": 0.2557268933333059,
+        "p99": 0.3818749999991269,
+        "max": 0.5041669999991427
+      },
+      "silence": {
+        "mean": 0.11784407066668307,
+        "p99": 0.2287079999987327,
+        "max": 0.39399999999841384
+      },
+      "silenceFirstSecMean": 0.1666370986666249,
+      "silenceLastSecMean": 0.11194044000002516,
+      "activeSubnormalsAfter10s": 7,
+      "nonFinite": 0,
+      "peak": 0.6940386295318604,
+      "lastSecondPeak": 2.418179802737521e-19
+    },
+    {
+      "preset": "Mirror Bell",
+      "category": "Keys",
+      "play": {
+        "mean": 0.27665385600000447,
+        "p99": 0.3752089999998134,
+        "max": 0.4626250000001164
+      },
+      "releaseTail": {
+        "mean": 0.13501442533330313,
+        "p99": 0.25287500000013097,
+        "max": 0.31450000000040745
+      },
+      "silence": {
+        "mean": 0.11236593840001151,
+        "p99": 0.13795799999934388,
+        "max": 0.21154199999909906
+      },
+      "silenceFirstSecMean": 0.11302111200001673,
+      "silenceLastSecMean": 0.11149836266669445,
+      "activeSubnormalsAfter10s": 7,
+      "nonFinite": 0,
+      "peak": 0.9474543929100037,
+      "lastSecondPeak": 1.385121793935864e-18
+    },
+    {
+      "preset": "Acid Squelch",
+      "category": "Bass",
+      "play": {
+        "mean": 0.31442661200006355,
+        "p99": 0.3346670000009908,
+        "max": 0.3406250000007276
+      },
+      "releaseTail": {
+        "mean": 0.11731758800002232,
+        "p99": 0.237833999999566,
+        "max": 0.31720799999857263
+      },
+      "silence": {
+        "mean": 0.1103375349333374,
+        "p99": 0.12362500000017462,
+        "max": 0.1546249999992142
+      },
+      "silenceFirstSecMean": 0.10972169333334508,
+      "silenceLastSecMean": 0.10999687733330939,
+      "activeSubnormalsAfter10s": 9,
+      "nonFinite": 0,
+      "peak": 0.912198543548584,
+      "lastSecondPeak": 1.7482287545762869e-16
+    },
+    {
+      "preset": "Dust Noise Sweep",
+      "category": "FX & Texture",
+      "play": {
+        "mean": 0.3835704439999754,
+        "p99": 0.4764160000013362,
+        "max": 0.5015000000003056
+      },
+      "releaseTail": {
+        "mean": 0.23766126533335047,
+        "p99": 0.39891699999861885,
+        "max": 0.4292920000007143
+      },
+      "silence": {
+        "mean": 0.11454798800000572,
+        "p99": 0.14412499999889405,
+        "max": 0.20762500000091677
+      },
+      "silenceFirstSecMean": 0.1318727626667096,
+      "silenceLastSecMean": 0.11291189866668234,
+      "activeSubnormalsAfter10s": 7,
+      "nonFinite": 0,
+      "peak": 0.9640619158744812,
+      "lastSecondPeak": 4.1331866145582113e-20
+    },
+    {
+      "preset": "Analog Brass",
+      "category": "Strings & Brass",
+      "play": {
+        "mean": 0.33296405199998846,
+        "p99": 0.3583749999997963,
+        "max": 0.4080420000009326
+      },
+      "releaseTail": {
+        "mean": 0.12941075733333854,
+        "p99": 0.32108399999924586,
+        "max": 0.33474999999998545
+      },
+      "silence": {
+        "mean": 0.10991395360000072,
+        "p99": 0.1125000000010914,
+        "max": 0.13920800000050804
+      },
+      "silenceFirstSecMean": 0.10990389066668285,
+      "silenceLastSecMean": 0.1099882346666612,
+      "activeSubnormalsAfter10s": 9,
+      "nonFinite": 0,
+      "peak": 0.7128886580467224,
+      "lastSecondPeak": 4.8073483961593374e-17
+    },
+    {
+      "preset": "Thermion Drive Demo",
+      "category": "Lead",
+      "play": {
+        "mean": 0.5354792280000232,
+        "p99": 0.5967500000006112,
+        "max": 0.7440839999999298
+      },
+      "releaseTail": {
+        "mean": 0.24174489999995907,
+        "p99": 0.5722919999989244,
+        "max": 0.5967079999991256
+      },
+      "silence": {
+        "mean": 0.21120665653333173,
+        "p99": 0.22745899999972607,
+        "max": 0.2814589999998134
+      },
+      "silenceFirstSecMean": 0.21101858400002918,
+      "silenceLastSecMean": 0.2112605306666422,
+      "activeSubnormalsAfter10s": 21,
+      "nonFinite": 0,
+      "peak": 0.4769067168235779,
+      "lastSecondPeak": 4.5615242147428685e-17
+    },
+    {
+      "preset": "Sub 808",
+      "category": "Bass",
+      "play": {
+        "mean": 0.17175307733332254,
+        "p99": 0.2999999999992724,
+        "max": 0.31199999999989814
+      },
+      "releaseTail": {
+        "mean": 0.1100638253333503,
+        "p99": 0.11187500000050932,
+        "max": 0.1277090000003227
+      },
+      "silence": {
+        "mean": 0.10993629573335492,
+        "p99": 0.11245799999960582,
+        "max": 0.13466700000026322
+      },
+      "silenceFirstSecMean": 0.10995102933333935,
+      "silenceLastSecMean": 0.10986551466668122,
+      "activeSubnormalsAfter10s": 7,
+      "nonFinite": 0,
+      "peak": 0.33150652050971985,
+      "lastSecondPeak": 1.5688669389198715e-19
+    },
+    {
+      "preset": "Deep Sine Sub",
+      "category": "Bass",
+      "play": {
+        "mean": 0.29362811999998667,
+        "p99": 0.31908300000031886,
+        "max": 0.3729169999987789
+      },
+      "releaseTail": {
+        "mean": 0.12436860533334887,
+        "p99": 0.23041699999885168,
+        "max": 0.29262500000004366
+      },
+      "silence": {
+        "mean": 0.1220936282666793,
+        "p99": 0.12508299999899464,
+        "max": 0.13762499999938882
+      },
+      "silenceFirstSecMean": 0.12197376799999135,
+      "silenceLastSecMean": 0.12229489066667157,
+      "activeSubnormalsAfter10s": 7,
+      "nonFinite": 0,
+      "peak": 0.31480032205581665,
+      "lastSecondPeak": 3.5287104723760984e-17
+    },
+    {
+      "preset": "Growl Bass",
+      "category": "Bass",
+      "play": {
+        "mean": 0.3165369173333068,
+        "p99": 0.34425000000192085,
+        "max": 0.35616599999775644
+      },
+      "releaseTail": {
+        "mean": 0.13660309733346124,
+        "p99": 0.30825000000186265,
+        "max": 0.331291999998939
+      },
+      "silence": {
+        "mean": 0.12242672693324082,
+        "p99": 0.1349579999987327,
+        "max": 0.18604100000084145
+      },
+      "silenceFirstSecMean": 0.12291577333327344,
+      "silenceLastSecMean": 0.12195298133323862,
+      "activeSubnormalsAfter10s": 11,
+      "nonFinite": 0,
+      "peak": 0.39789360761642456,
+      "lastSecondPeak": 2.0146202194410703e-17
+    },
+    {
+      "preset": "Square Pluck Bass",
+      "category": "Bass",
+      "play": {
+        "mean": 0.2320346106666111,
+        "p99": 0.2890000000006694,
+        "max": 0.3047499999993306
+      },
+      "releaseTail": {
+        "mean": 0.1215649933333431,
+        "p99": 0.18787499999962165,
+        "max": 0.23120900000139954
+      },
+      "silence": {
+        "mean": 0.12262842160000777,
+        "p99": 0.13904099999854225,
+        "max": 0.1832910000011907
+      },
+      "silenceFirstSecMean": 0.12296243466673575,
+      "silenceLastSecMean": 0.12269787733341218,
+      "activeSubnormalsAfter10s": 7,
+      "nonFinite": 0,
+      "peak": 0.4653274714946747,
+      "lastSecondPeak": 1.2489399891229927e-17
+    },
+    {
+      "preset": "Rubber Bass",
+      "category": "Bass",
+      "play": {
+        "mean": 0.23686817066671695,
+        "p99": 0.30783400000291294,
+        "max": 0.33737500000279397
+      },
+      "releaseTail": {
+        "mean": 0.11275799733334377,
+        "p99": 0.18799999999828287,
+        "max": 0.22445800000059535
+      },
+      "silence": {
+        "mean": 0.10994909413331867,
+        "p99": 0.11424999999871943,
+        "max": 0.13433299999815063
+      },
+      "silenceFirstSecMean": 0.10984608799998144,
+      "silenceLastSecMean": 0.11003418133347684,
+      "activeSubnormalsAfter10s": 11,
+      "nonFinite": 0,
+      "peak": 0.34499019384384155,
+      "lastSecondPeak": 5.124456355787666e-17
+    },
+    {
+      "preset": "Thermion Screamer",
+      "category": "Lead",
+      "play": {
+        "mean": 0.6068824026666455,
+        "p99": 0.6457090000003518,
+        "max": 0.7448330000006536
+      },
+      "releaseTail": {
+        "mean": 0.2553412573333917,
+        "p99": 0.5939580000012938,
+        "max": 0.6207499999982247
+      },
+      "silence": {
+        "mean": 0.23863543013329716,
+        "p99": 0.25279199999931734,
+        "max": 0.2994159999980184
+      },
+      "silenceFirstSecMean": 0.2382874133332904,
+      "silenceLastSecMean": 0.23830396533331563,
+      "activeSubnormalsAfter10s": 7,
+      "nonFinite": 0,
+      "peak": 0.21997560560703278,
+      "lastSecondPeak": 3.3815355199404585e-17
+    },
+    {
+      "preset": "Square Lead",
+      "category": "Lead",
+      "play": {
+        "mean": 0.2634858666665823,
+        "p99": 0.280665999998746,
+        "max": 0.3146249999990687
+      },
+      "releaseTail": {
+        "mean": 0.1209060106665905,
+        "p99": 0.24320799999986775,
+        "max": 0.26824999999735155
+      },
+      "silence": {
+        "mean": 0.11210872880003202,
+        "p99": 0.11799999999857391,
+        "max": 0.15187499999956344
+      },
+      "silenceFirstSecMean": 0.11213224266669325,
+      "silenceLastSecMean": 0.1134536533333206,
+      "activeSubnormalsAfter10s": 11,
+      "nonFinite": 0,
+      "peak": 0.23133423924446106,
+      "lastSecondPeak": 3.4927122338622806e-17
+    },
+    {
+      "preset": "FM Glass Lead",
+      "category": "Lead",
+      "play": {
+        "mean": 0.30753322399994065,
+        "p99": 0.3225829999973939,
+        "max": 0.34862499999871943
+      },
+      "releaseTail": {
+        "mean": 0.12689210533335668,
+        "p99": 0.2867499999993015,
+        "max": 0.29670899999837275
+      },
+      "silence": {
+        "mean": 0.11193215226672959,
+        "p99": 0.11820799999986775,
+        "max": 0.1438750000015716
+      },
+      "silenceFirstSecMean": 0.11179766133346129,
+      "silenceLastSecMean": 0.11206013333339554,
+      "activeSubnormalsAfter10s": 9,
+      "nonFinite": 0,
+      "peak": 0.306824654340744,
+      "lastSecondPeak": 3.067048399364943e-18
+    },
+    {
+      "preset": "Vowel Lead",
+      "category": "Lead",
+      "play": {
+        "mean": 0.27824894000005346,
+        "p99": 0.29741700000158744,
+        "max": 0.3072500000016589
+      },
+      "releaseTail": {
+        "mean": 0.1325826200000447,
+        "p99": 0.23866700000144192,
+        "max": 0.26804099999935715
+      },
+      "silence": {
+        "mean": 0.12363335173335606,
+        "p99": 0.13533300000199233,
+        "max": 0.18633300000146846
+      },
+      "silenceFirstSecMean": 0.12411375466672082,
+      "silenceLastSecMean": 0.12373922133337086,
+      "activeSubnormalsAfter10s": 9,
+      "nonFinite": 0,
+      "peak": 0.7185089588165283,
+      "lastSecondPeak": 2.1557195302775082e-17
+    },
+    {
+      "preset": "Mirror Lead",
+      "category": "Lead",
+      "play": {
+        "mean": 0.3028821626667098,
+        "p99": 0.32195800000044983,
+        "max": 0.32958399999915855
+      },
+      "releaseTail": {
+        "mean": 0.13128822800009707,
+        "p99": 0.25454199999876437,
+        "max": 0.28354200000103447
+      },
+      "silence": {
+        "mean": 0.12269516693338907,
+        "p99": 0.13720800000010058,
+        "max": 0.19187500000043656
+      },
+      "silenceFirstSecMean": 0.1222619920001307,
+      "silenceLastSecMean": 0.12194379999994029,
+      "activeSubnormalsAfter10s": 7,
+      "nonFinite": 0,
+      "peak": 0.31265702843666077,
+      "lastSecondPeak": 2.4850710864606018e-17
+    },
+    {
+      "preset": "Warm Saw Pad",
+      "category": "Pad",
+      "play": {
+        "mean": 0.314213635999884,
+        "p99": 0.34887499999967986,
+        "max": 0.3783339999972668
+      },
+      "releaseTail": {
+        "mean": 0.22349156266659945,
+        "p99": 0.3309159999989788,
+        "max": 0.3656249999985448
+      },
+      "silence": {
+        "mean": 0.12417746453333238,
+        "p99": 0.13879200000155834,
+        "max": 0.17987499999799184
+      },
+      "silenceFirstSecMean": 0.1224719786667071,
+      "silenceLastSecMean": 0.1237831760000651,
+      "activeSubnormalsAfter10s": 7,
+      "nonFinite": 0,
+      "peak": 0.4667052626609802,
+      "lastSecondPeak": 2.8844178802563506e-18
+    },
+    {
+      "preset": "Glass Atmosphere",
+      "category": "Pad",
+      "play": {
+        "mean": 0.31291263066666336,
+        "p99": 0.3397499999991851,
+        "max": 0.34429199999794946
+      },
+      "releaseTail": {
+        "mean": 0.2311550506667263,
+        "p99": 0.3156249999992724,
+        "max": 0.33566699999937555
+      },
+      "silence": {
+        "mean": 0.12231192373337399,
+        "p99": 0.19220800000039162,
+        "max": 0.2029999999977008
+      },
+      "silenceFirstSecMean": 0.15866044800016485,
+      "silenceLastSecMean": 0.11961247466665614,
+      "activeSubnormalsAfter10s": 8,
+      "nonFinite": 0,
+      "peak": 0.49129167199134827,
+      "lastSecondPeak": 1.6367605794297286e-18
+    },
+    {
+      "preset": "Harmonic Drift",
+      "category": "Pad",
+      "play": {
+        "mean": 0.28958223199995703,
+        "p99": 0.3273750000007567,
+        "max": 0.3456660000010743
+      },
+      "releaseTail": {
+        "mean": 0.21607022133338613,
+        "p99": 0.28800000000046566,
+        "max": 0.3119169999990845
+      },
+      "silence": {
+        "mean": 0.11903677466666074,
+        "p99": 0.14279200000237324,
+        "max": 0.16004200000315905
+      },
+      "silenceFirstSecMean": 0.12814787733327831,
+      "silenceLastSecMean": 0.11828014666661814,
+      "activeSubnormalsAfter10s": 9,
+      "nonFinite": 0,
+      "peak": 0.3731844425201416,
+      "lastSecondPeak": 2.030668846813579e-17
+    },
+    {
+      "preset": "Tube Swell",
+      "category": "Pad",
+      "play": {
+        "mean": 0.3251012573333331,
+        "p99": 0.36349999999947613,
+        "max": 0.40208399999755784
+      },
+      "releaseTail": {
+        "mean": 0.23882082533334323,
+        "p99": 0.34595900000203983,
+        "max": 0.36275000000023283
+      },
+      "silence": {
+        "mean": 0.12367727199996977,
+        "p99": 0.13025000000197906,
+        "max": 0.1480410000003758
+      },
+      "silenceFirstSecMean": 0.12078887733336888,
+      "silenceLastSecMean": 0.12397935199981051,
+      "activeSubnormalsAfter10s": 12,
+      "nonFinite": 0,
+      "peak": 0.3458494246006012,
+      "lastSecondPeak": 2.1395570414936814e-18
+    },
+    {
+      "preset": "PWM Dream",
+      "category": "Pad",
+      "play": {
+        "mean": 0.3130272826665314,
+        "p99": 0.3450409999968542,
+        "max": 0.3552080000008573
+      },
+      "releaseTail": {
+        "mean": 0.23253038666665088,
+        "p99": 0.337666999999783,
+        "max": 0.3483330000017304
+      },
+      "silence": {
+        "mean": 0.11368662426666512,
+        "p99": 0.15462500000285218,
+        "max": 0.1808340000025055
+      },
+      "silenceFirstSecMean": 0.1293210906665966,
+      "silenceLastSecMean": 0.11191513866660534,
+      "activeSubnormalsAfter10s": 7,
+      "nonFinite": 0,
+      "peak": 0.6241049766540527,
+      "lastSecondPeak": 5.8386539401152396e-18
+    },
+    {
+      "preset": "Dark Choir",
+      "category": "Pad",
+      "play": {
+        "mean": 0.32864955200012386,
+        "p99": 0.3648329999996349,
+        "max": 0.3870420000021113
+      },
+      "releaseTail": {
+        "mean": 0.23659816933338396,
+        "p99": 0.3433329999970738,
+        "max": 0.3602920000012091
+      },
+      "silence": {
+        "mean": 0.11983773466667917,
+        "p99": 0.15474999999787542,
+        "max": 0.17912499999874854
+      },
+      "silenceFirstSecMean": 0.13519409333333413,
+      "silenceLastSecMean": 0.11816810933339487,
+      "activeSubnormalsAfter10s": 11,
+      "nonFinite": 0,
+      "peak": 0.4416729509830475,
+      "lastSecondPeak": 5.037316414452323e-19
+    },
+    {
+      "preset": "Saw Pluck",
+      "category": "Pluck",
+      "play": {
+        "mean": 0.15561227866677413,
+        "p99": 0.3188330000011774,
+        "max": 0.33950000000186265
+      },
+      "releaseTail": {
+        "mean": 0.124259518666644,
+        "p99": 0.1282500000015716,
+        "max": 0.14174999999886495
+      },
+      "silence": {
+        "mean": 0.12437264533333461,
+        "p99": 0.13770799999838346,
+        "max": 0.17841599999883329
+      },
+      "silenceFirstSecMean": 0.12434219733335582,
+      "silenceLastSecMean": 0.12489101866656953,
+      "activeSubnormalsAfter10s": 9,
+      "nonFinite": 0,
+      "peak": 0.9556370973587036,
+      "lastSecondPeak": 5.339878870365953e-16
+    },
+    {
+      "preset": "Glass Pluck",
+      "category": "Pluck",
+      "play": {
+        "mean": 0.1583480146666746,
+        "p99": 0.34041699999943376,
+        "max": 0.35591700000077253
+      },
+      "releaseTail": {
+        "mean": 0.12356771333333261,
+        "p99": 0.12637499999982538,
+        "max": 0.14116700000158744
+      },
+      "silence": {
+        "mean": 0.12400526026660033,
+        "p99": 0.13066699999762932,
+        "max": 0.1867500000007567
+      },
+      "silenceFirstSecMean": 0.12350046133327608,
+      "silenceLastSecMean": 0.12385583733319072,
+      "activeSubnormalsAfter10s": 7,
+      "nonFinite": 0,
+      "peak": 0.7295217514038086,
+      "lastSecondPeak": 3.3798814895875975e-18
+    },
+    {
+      "preset": "Sync Pluck",
+      "category": "Pluck",
+      "play": {
+        "mean": 0.1497709999999788,
+        "p99": 0.31833300000289455,
+        "max": 0.34266700000080164
+      },
+      "releaseTail": {
+        "mean": 0.12425215599993923,
+        "p99": 0.12674999999944703,
+        "max": 0.14170799999919836
+      },
+      "silence": {
+        "mean": 0.12431192000004133,
+        "p99": 0.13879199999792036,
+        "max": 0.15899999999965075
+      },
+      "silenceFirstSecMean": 0.12564949866659783,
+      "silenceLastSecMean": 0.1239874640002284,
+      "activeSubnormalsAfter10s": 7,
+      "nonFinite": 0,
+      "peak": 0.9659745097160339,
+      "lastSecondPeak": 2.6023016044134545e-17
+    },
+    {
+      "preset": "Mallet",
+      "category": "Pluck",
+      "play": {
+        "mean": 0.16619356133332863,
+        "p99": 0.3169159999997646,
+        "max": 0.3458329999994021
+      },
+      "releaseTail": {
+        "mean": 0.12391160266673251,
+        "p99": 0.13041599999996834,
+        "max": 0.140917000000627
+      },
+      "silence": {
+        "mean": 0.12458776960003888,
+        "p99": 0.1436249999969732,
+        "max": 0.19512499999837019
+      },
+      "silenceFirstSecMean": 0.12391588266673109,
+      "silenceLastSecMean": 0.12529777866665,
+      "activeSubnormalsAfter10s": 9,
+      "nonFinite": 0,
+      "peak": 0.6426728367805481,
+      "lastSecondPeak": 6.456537591767344e-18
+    },
+    {
+      "preset": "Harp Pluck",
+      "category": "Pluck",
+      "play": {
+        "mean": 0.16739916666668433,
+        "p99": 0.28241699999853154,
+        "max": 0.2985420000004524
+      },
+      "releaseTail": {
+        "mean": 0.11195143999993161,
+        "p99": 0.12433400000008987,
+        "max": 0.1275839999980235
+      },
+      "silence": {
+        "mean": 0.1163825744000021,
+        "p99": 0.20362499999828287,
+        "max": 0.3982499999983702
+      },
+      "silenceFirstSecMean": 0.1119714479999966,
+      "silenceLastSecMean": 0.15647509333343865,
+      "activeSubnormalsAfter10s": 9,
+      "nonFinite": 0,
+      "peak": 0.8983587026596069,
+      "lastSecondPeak": 5.79083735859957e-17
+    },
+    {
+      "preset": "Kalimba",
+      "category": "Pluck",
+      "play": {
+        "mean": 0.16260910799992173,
+        "p99": 0.35304200000246055,
+        "max": 0.46595800000068266
+      },
+      "releaseTail": {
+        "mean": 0.1237674559999529,
+        "p99": 0.2631669999973383,
+        "max": 0.4699170000021695
+      },
+      "silence": {
+        "mean": 0.11429112613334048,
+        "p99": 0.16762499999822467,
+        "max": 0.2932089999994787
+      },
+      "silenceFirstSecMean": 0.126203930666709,
+      "silenceLastSecMean": 0.11249578666694773,
+      "activeSubnormalsAfter10s": 11,
+      "nonFinite": 0,
+      "peak": 0.8653197288513184,
+      "lastSecondPeak": 1.4371180570482177e-18
+    },
+    {
+      "preset": "Tube Pluck",
+      "category": "Pluck",
+      "play": {
+        "mean": 0.1663584053333907,
+        "p99": 0.32983400000375696,
+        "max": 0.3594169999996666
+      },
+      "releaseTail": {
+        "mean": 0.1275426013331647,
+        "p99": 0.19283399999403628,
+        "max": 0.31837500000256114
+      },
+      "silence": {
+        "mean": 0.12908426186661043,
+        "p99": 0.20533299999806331,
+        "max": 0.5348749999975553
+      },
+      "silenceFirstSecMean": 0.12458111466676929,
+      "silenceLastSecMean": 0.12934376800005945,
+      "activeSubnormalsAfter10s": 9,
+      "nonFinite": 0,
+      "peak": 0.9660043120384216,
+      "lastSecondPeak": 2.790260862387144e-17
+    },
+    {
+      "preset": "Electric Keys",
+      "category": "Keys",
+      "play": {
+        "mean": 0.3030372906664367,
+        "p99": 0.34474999999656575,
+        "max": 0.4153340000048047
+      },
+      "releaseTail": {
+        "mean": 0.13370764800008814,
+        "p99": 0.2729170000020531,
+        "max": 0.2993750000023283
+      },
+      "silence": {
+        "mean": 0.11283355493327253,
+        "p99": 0.14087499999732245,
+        "max": 0.19891599999391474
+      },
+      "silenceFirstSecMean": 0.11268781866660962,
+      "silenceLastSecMean": 0.11223741600010544,
+      "activeSubnormalsAfter10s": 7,
+      "nonFinite": 0,
+      "peak": 0.4898093044757843,
+      "lastSecondPeak": 6.583493272181982e-18
+    },
+    {
+      "preset": "Soft Piano",
+      "category": "Keys",
+      "play": {
+        "mean": 0.2101649453334103,
+        "p99": 0.2982499999998254,
+        "max": 0.3106659999975818
+      },
+      "releaseTail": {
+        "mean": 0.12483255599990177,
+        "p99": 0.15195800000219606,
+        "max": 0.24808399999892572
+      },
+      "silence": {
+        "mean": 0.1246224328000894,
+        "p99": 0.13899999999557622,
+        "max": 0.18170800000370946
+      },
+      "silenceFirstSecMean": 0.12612565600016387,
+      "silenceLastSecMean": 0.12401485600021746,
+      "activeSubnormalsAfter10s": 7,
+      "nonFinite": 0,
+      "peak": 0.5068028569221497,
+      "lastSecondPeak": 1.3291049574176506e-17
+    },
+    {
+      "preset": "Tine Bell",
+      "category": "Keys",
+      "play": {
+        "mean": 0.24388917466657586,
+        "p99": 0.34479199999623233,
+        "max": 0.3597920000029262
+      },
+      "releaseTail": {
+        "mean": 0.1437447159999283,
+        "p99": 0.20554100000299513,
+        "max": 0.22041599999647588
+      },
+      "silence": {
+        "mean": 0.1244947653333346,
+        "p99": 0.13754200000403216,
+        "max": 0.18483299999934388
+      },
+      "silenceFirstSecMean": 0.12418967200008531,
+      "silenceLastSecMean": 0.12431983466667589,
+      "activeSubnormalsAfter10s": 7,
+      "nonFinite": 0,
+      "peak": 0.7007617354393005,
+      "lastSecondPeak": 1.6323551188848477e-19
+    },
+    {
+      "preset": "Drawbar Organ",
+      "category": "Keys",
+      "play": {
+        "mean": 0.3207897146665297,
+        "p99": 0.3439169999983278,
+        "max": 0.3520829999979469
+      },
+      "releaseTail": {
+        "mean": 0.1203041693335011,
+        "p99": 0.24262499999895226,
+        "max": 0.3275419999990845
+      },
+      "silence": {
+        "mean": 0.112214414933417,
+        "p99": 0.11620899999979883,
+        "max": 0.16225000000122236
+      },
+      "silenceFirstSecMean": 0.11216788533359068,
+      "silenceLastSecMean": 0.11209738666688403,
+      "activeSubnormalsAfter10s": 7,
+      "nonFinite": 0,
+      "peak": 0.5458265542984009,
+      "lastSecondPeak": 1.433911636160263e-16
+    },
+    {
+      "preset": "Clav Funk",
+      "category": "Keys",
+      "play": {
+        "mean": 0.2428549373332547,
+        "p99": 0.2988340000010794,
+        "max": 0.3195830000040587
+      },
+      "releaseTail": {
+        "mean": 0.11537632266664878,
+        "p99": 0.19566699999995762,
+        "max": 0.22916699999768753
+      },
+      "silence": {
+        "mean": 0.11033395413341739,
+        "p99": 0.11479200000030687,
+        "max": 0.1400839999987511
+      },
+      "silenceFirstSecMean": 0.11031678133322081,
+      "silenceLastSecMean": 0.1103752426665548,
+      "activeSubnormalsAfter10s": 7,
+      "nonFinite": 0,
+      "peak": 0.9654562473297119,
+      "lastSecondPeak": 1.1109223562022334e-15
+    },
+    {
+      "preset": "Analog Strings",
+      "category": "Strings & Brass",
+      "play": {
+        "mean": 0.3123281680001722,
+        "p99": 0.3357910000049742,
+        "max": 0.35199999999895226
+      },
+      "releaseTail": {
+        "mean": 0.17501618266669297,
+        "p99": 0.3071669999990263,
+        "max": 0.3237079999962589
+      },
+      "silence": {
+        "mean": 0.12461417493330663,
+        "p99": 0.13820900000428082,
+        "max": 0.19137500000215368
+      },
+      "silenceFirstSecMean": 0.12625320799990247,
+      "silenceLastSecMean": 0.12438362399989274,
+      "activeSubnormalsAfter10s": 10,
+      "nonFinite": 0,
+      "peak": 0.6789382696151733,
+      "lastSecondPeak": 1.8192863154342256e-17
+    },
+    {
+      "preset": "Slow Strings",
+      "category": "Strings & Brass",
+      "play": {
+        "mean": 0.31719323866648486,
+        "p99": 0.3470000000015716,
+        "max": 0.3510420000020531
+      },
+      "releaseTail": {
+        "mean": 0.20592336000014136,
+        "p99": 0.32354099999793107,
+        "max": 0.3439580000049318
+      },
+      "silence": {
+        "mean": 0.11255584480001708,
+        "p99": 0.12754100000165636,
+        "max": 0.1617499999993015
+      },
+      "silenceFirstSecMean": 0.1130072506670064,
+      "silenceLastSecMean": 0.11220605866673092,
+      "activeSubnormalsAfter10s": 7,
+      "nonFinite": 0,
+      "peak": 0.49452537298202515,
+      "lastSecondPeak": 6.2032635736000384e-18
+    },
+    {
+      "preset": "Brass Stab",
+      "category": "Strings & Brass",
+      "play": {
+        "mean": 0.295297034666631,
+        "p99": 0.33137499999429565,
+        "max": 0.3513329999987036
+      },
+      "releaseTail": {
+        "mean": 0.12206926133357532,
+        "p99": 0.23249999999825377,
+        "max": 0.3002909999995609
+      },
+      "silence": {
+        "mean": 0.11640075040004837,
+        "p99": 0.12095899999985704,
+        "max": 0.14170900000317488
+      },
+      "silenceFirstSecMean": 0.11662688266660552,
+      "silenceLastSecMean": 0.11641880000015954,
+      "activeSubnormalsAfter10s": 8,
+      "nonFinite": 0,
+      "peak": 0.8831440806388855,
+      "lastSecondPeak": 2.79550254049277e-16
+    },
+    {
+      "preset": "Horn Section",
+      "category": "Strings & Brass",
+      "play": {
+        "mean": 0.32478315466666635,
+        "p99": 0.36066700000083074,
+        "max": 0.4416659999988042
+      },
+      "releaseTail": {
+        "mean": 0.1309238399999255,
+        "p99": 0.3010409999988042,
+        "max": 0.3211250000022119
+      },
+      "silence": {
+        "mean": 0.11202551599999618,
+        "p99": 0.11445899999671383,
+        "max": 0.12858400000550319
+      },
+      "silenceFirstSecMean": 0.11197534666685775,
+      "silenceLastSecMean": 0.11211644266656368,
+      "activeSubnormalsAfter10s": 9,
+      "nonFinite": 0,
+      "peak": 0.3984539210796356,
+      "lastSecondPeak": 1.1860230766326578e-16
+    },
+    {
+      "preset": "Synth Cello",
+      "category": "Strings & Brass",
+      "play": {
+        "mean": 0.3101337986669387,
+        "p99": 0.33354099999996834,
+        "max": 0.33833299999969313
+      },
+      "releaseTail": {
+        "mean": 0.14417486133339116,
+        "p99": 0.2976669999989099,
+        "max": 0.3251669999954174
+      },
+      "silence": {
+        "mean": 0.12428133920002535,
+        "p99": 0.12849999999889405,
+        "max": 0.14854199999535922
+      },
+      "silenceFirstSecMean": 0.1243657893332808,
+      "silenceLastSecMean": 0.12436656800005585,
+      "activeSubnormalsAfter10s": 7,
+      "nonFinite": 0,
+      "peak": 0.49940988421440125,
+      "lastSecondPeak": 6.214770069510957e-18
+    },
+    {
+      "preset": "Octave Brass",
+      "category": "Strings & Brass",
+      "play": {
+        "mean": 0.33084633733331187,
+        "p99": 0.3572920000005979,
+        "max": 0.36358299999847077
+      },
+      "releaseTail": {
+        "mean": 0.12543585599996732,
+        "p99": 0.31195799999841256,
+        "max": 0.34083300000202144
+      },
+      "silence": {
+        "mean": 0.1107304234666129,
+        "p99": 0.1244589999987511,
+        "max": 0.1732080000001588
+      },
+      "silenceFirstSecMean": 0.11028712799989929,
+      "silenceLastSecMean": 0.11031855466659181,
+      "activeSubnormalsAfter10s": 7,
+      "nonFinite": 0,
+      "peak": 0.4355086088180542,
+      "lastSecondPeak": 2.843115387423567e-17
+    },
+    {
+      "preset": "Riser Sweep",
+      "category": "FX & Texture",
+      "play": {
+        "mean": 0.23859926000020157,
+        "p99": 0.27524999999877764,
+        "max": 0.27950000000419095
+      },
+      "releaseTail": {
+        "mean": 0.229884175999905,
+        "p99": 0.27316699999937555,
+        "max": 0.30016600000089966
+      },
+      "silence": {
+        "mean": 0.12907021813328418,
+        "p99": 0.19825000000128057,
+        "max": 0.22825000000011642
+      },
+      "silenceFirstSecMean": 0.1701330079998976,
+      "silenceLastSecMean": 0.124607536000025,
+      "activeSubnormalsAfter10s": 7,
+      "nonFinite": 0,
+      "peak": 0.6944224834442139,
+      "lastSecondPeak": 5.3364920289786915e-18
+    },
+    {
+      "preset": "Wind",
+      "category": "FX & Texture",
+      "play": {
+        "mean": 0.33739825200017853,
+        "p99": 0.36974999999802094,
+        "max": 0.37524999999732245
+      },
+      "releaseTail": {
+        "mean": 0.22716179999989497,
+        "p99": 0.34945900000457186,
+        "max": 0.3584169999958249
+      },
+      "silence": {
+        "mean": 0.11409872906663028,
+        "p99": 0.1351250000006985,
+        "max": 0.148709000000963
+      },
+      "silenceFirstSecMean": 0.13035495999944396,
+      "silenceLastSecMean": 0.11207889066688949,
+      "activeSubnormalsAfter10s": 7,
+      "nonFinite": 0,
+      "peak": 0.8774092197418213,
+      "lastSecondPeak": 1.1506028036884916e-19
+    },
+    {
+      "preset": "Random Bleeps",
+      "category": "FX & Texture",
+      "play": {
+        "mean": 0.14121950133323358,
+        "p99": 0.2726249999977881,
+        "max": 0.32670800000050804
+      },
+      "releaseTail": {
+        "mean": 0.12493412133323727,
+        "p99": 0.14791600000171456,
+        "max": 0.21450000000186265
+      },
+      "silence": {
+        "mean": 0.12418867200003587,
+        "p99": 0.12879200000315905,
+        "max": 0.18666600000142353
+      },
+      "silenceFirstSecMean": 0.1241892320002468,
+      "silenceLastSecMean": 0.12440299733365343,
+      "activeSubnormalsAfter10s": 7,
+      "nonFinite": 0,
+      "peak": 0.9448732137680054,
+      "lastSecondPeak": 1.166744077357558e-16
+    },
+    {
+      "preset": "Tape Warble",
+      "category": "FX & Texture",
+      "play": {
+        "mean": 0.33376167333346285,
+        "p99": 0.3536669999957667,
+        "max": 0.37000000000261934
+      },
+      "releaseTail": {
+        "mean": 0.20108286266665285,
+        "p99": 0.3424169999998412,
+        "max": 0.3516670000026352
+      },
+      "silence": {
+        "mean": 0.11218662053336545,
+        "p99": 0.12333399999624817,
+        "max": 0.15750000000116415
+      },
+      "silenceFirstSecMean": 0.1131791253334959,
+      "silenceLastSecMean": 0.11185106133306787,
+      "activeSubnormalsAfter10s": 9,
+      "nonFinite": 0,
+      "peak": 0.3507922291755676,
+      "lastSecondPeak": 8.873272930360194e-19
+    },
+    {
+      "preset": "Metallic Drone",
+      "category": "FX & Texture",
+      "play": {
+        "mean": 0.4479242693332587,
+        "p99": 0.479750000005879,
+        "max": 0.489291999998386
+      },
+      "releaseTail": {
+        "mean": 0.4197201053334866,
+        "p99": 0.4673750000001746,
+        "max": 0.4921660000036354
+      },
+      "silence": {
+        "mean": 0.1604399482667349,
+        "p99": 0.3902079999970738,
+        "max": 0.8057499999995343
+      },
+      "silenceFirstSecMean": 0.3092580266666288,
+      "silenceLastSecMean": 0.11885055733349872,
+      "activeSubnormalsAfter10s": 9,
+      "nonFinite": 0,
+      "peak": 0.5282752513885498,
+      "lastSecondPeak": 1.0616657013199826e-19
+    },
+    {
+      "preset": "Sub Drop",
+      "category": "FX & Texture",
+      "play": {
+        "mean": 0.17843726933350748,
+        "p99": 0.3055420000018785,
+        "max": 0.39904200000455603
+      },
+      "releaseTail": {
+        "mean": 0.11080804800008384,
+        "p99": 0.12579200000618584,
+        "max": 0.17995800000062445
+      },
+      "silence": {
+        "mean": 0.11250386053330343,
+        "p99": 0.15112500000395812,
+        "max": 0.19241699999838602
+      },
+      "silenceFirstSecMean": 0.11089743466681103,
+      "silenceLastSecMean": 0.11189356266643154,
+      "activeSubnormalsAfter10s": 7,
+      "nonFinite": 0,
+      "peak": 0.3102327585220337,
+      "lastSecondPeak": 1.2542676629930513e-19
+    },
+    {
+      "preset": "Glitch Gate",
+      "category": "FX & Texture",
+      "play": {
+        "mean": 0.30100811599990507,
+        "p99": 0.45266699999774573,
+        "max": 0.6497499999968568
+      },
+      "releaseTail": {
+        "mean": 0.13367432399993412,
+        "p99": 0.30574999999953434,
+        "max": 0.3619590000016615
+      },
+      "silence": {
+        "mean": 0.1296784327999844,
+        "p99": 0.2074170000050799,
+        "max": 0.3580839999995078
+      },
+      "silenceFirstSecMean": 0.1268300239998886,
+      "silenceLastSecMean": 0.12749592266670273,
+      "activeSubnormalsAfter10s": 7,
+      "nonFinite": 0,
+      "peak": 0.5259732604026794,
+      "lastSecondPeak": 6.149775246234665e-16
+    }
+  ],
+  "growthsTotal": 0,
+  "memoryFinal": 100663296,
+  "import": {
+    "frames": 16,
+    "buildMs": 20.786832999998296,
+    "floats": 1312832,
+    "transferBytes": 5251328,
+    "maxDiffWorkerVsDirect": 0
+  }
+}

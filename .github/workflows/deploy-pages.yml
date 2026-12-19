@@ -1,0 +1,94 @@
+# Browser version of Anode on GitHub Pages: src/dsp/ compiled to single-threaded WebAssembly
+# (web/dsp/build.sh), the Vite page in web/, published from web/dist/.
+# Single-threaded, no SharedArrayBuffer, relative paths only: no COOP/COEP headers needed, works
+# under https://<user>.github.io/anode/.
+#
+# One-time repository setting: Settings -> Pages -> Build and deployment -> Source: GitHub Actions.
+
+name: deploy-pages
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'web/**'
+      - 'src/dsp/**'
+      - 'src/plugin/Presets.h'
+      - '.github/workflows/deploy-pages.yml'
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deployment at a time; a newer push replaces a queued one, a running one is allowed to finish.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  # Same Emscripten release as the local build (Homebrew emcc 7.0.5; emsdk tag 7.0.5).
+  EMSCRIPTEN_VERSION: 7.0.5
+  NODE_VERSION: 22
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Check DSP sources used by the web build
+        run: |
+          for f in src/dsp/ParamSpec.h src/dsp/SynthEngine.h src/plugin/Presets.h web/dsp/anode_wasm.cpp web/dsp/build.sh web/package-lock.json; do
+            test -f "$f" || { echo "missing: $f"; exit 1; }
+          done
+
+      - name: Set up Node ${{ env.NODE_VERSION }}
+        uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Set up Emscripten ${{ env.EMSCRIPTEN_VERSION }}
+        uses: mymindstorm/setup-emsdk@v16
+        with:
+          version: ${{ env.EMSCRIPTEN_VERSION }}
+          actions-cache-folder: emsdk-cache
+
+      - name: Install web dependencies
+        working-directory: web
+        run: npm ci
+
+      - name: Build anode.wasm (web/dsp/build.sh)
+        working-directory: web
+        run: npm run wasm
+
+      - name: Type-check and build the page (web/dist/)
+        working-directory: web
+        run: npm run build
+
+      - name: List web/dist/
+        run: find web/dist -type f -exec ls -l {} \; | awk '{print $5, $9}'
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: web/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

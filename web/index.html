@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101216">
+  <meta name="description" content="Anode: hibrit wavetable synth, tarayıcıda. Çekirdek C++ DSP, WebAssembly ve AudioWorklet ile çalışır.">
+  <title>Anode · tarayıcıda dene</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23101216'/%3E%3Cpath d='M6 22 Q11 6 16 16 T26 10' fill='none' stroke='%23FF7A2F' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+</head>
+<body>
+  <div id="overlay">
+    <div class="start-card">
+      <h1>ANODE</h1>
+      <p class="tagline">hibrit wavetable synth · powered by thermion dsp</p>
+      <button id="start" type="button">Ses Motorunu Başlat</button>
+      <div id="progress" aria-hidden="true"><div></div></div>
+      <p id="start-status" role="status">Tarayıcılar sesi ancak bir tıklamadan sonra açar.</p>
+      <p class="fineprint">Kulaklık veya hoparlör sesini kısık başlatın.</p>
+    </div>
+  </div>
+
+  <div id="app" hidden>
+    <header class="topbar">
+      <div class="brand"><strong>ANODE</strong><span>powered by thermion dsp</span></div>
+      <div class="presets">
+        <button id="preset-prev" type="button" aria-label="Önceki preset">&lt;</button>
+        <span id="preset-slot"></span>
+        <button id="preset-next" type="button" aria-label="Sonraki preset">&gt;</button>
+        <span id="preset-count" class="muted"></span>
+      </div>
+      <div id="voice-slot" class="voice"></div>
+      <label class="select"><span>Polifoni</span>
+        <select id="polyphony" aria-label="En fazla ses sayısı">
+          <option value="8" selected>8 ses</option>
+          <option value="12">12 ses</option>
+        </select>
+      </label>
+      <div class="meter" title="Çalan ses sayısı">ses <output id="voices-active">0</output></div>
+      <button id="panic" type="button" class="panic">Panic</button>
+    </header>
+
+    <p id="error" role="alert"></p>
+
+    <section class="visuals">
+      <div class="view">
+        <div class="view-tabs">
+          <button type="button" data-view-osc="0" aria-pressed="true">Osc A</button>
+          <button type="button" data-view-osc="1" aria-pressed="false">Osc B</button>
+        </div>
+        <canvas id="wavetable" aria-label="Wavetable kareleri, 3B perspektif"></canvas>
+      </div>
+      <div class="view"><canvas id="scope" aria-label="Osiloskop"></canvas></div>
+    </section>
+
+    <section class="play">
+      <div class="play-row">
+        <div id="loops" class="loops" aria-label="Demo döngüleri"></div>
+        <div class="kbd-help">Klavye: <kbd>A</kbd>–<kbd>K</kbd> beyaz, <kbd>W</kbd> <kbd>E</kbd> <kbd>T</kbd> <kbd>Y</kbd> <kbd>U</kbd> siyah, <kbd>Z</kbd>/<kbd>X</kbd> oktav (<output id="octave"></output>)</div>
+        <div id="midi" class="midi"><span class="midi-status muted"></span></div>
+      </div>
+      <div id="piano-slot"></div>
+      <p id="import-status" class="muted" role="status">Osc A / B paneline bir <code>.wav</code> sürükleyip bırakarak wavetable yükleyebilirsiniz.</p>
+    </section>
+
+    <main id="modules" class="modules"></main>
+
+    <footer>
+      <p>Single-threaded WebAssembly (<code>src/dsp/</code> çekirdeği); Thermion modelleri gerçek bir cihaz ölçümüyle kalibre edilmemiştir. Lisans: AGPLv3.</p>
+      <p><a href="https://github.com/ozgurdenizakgun/anode">Kaynak kod</a> · <a href="https://github.com/ozgurdenizakgun/anode/releases">AU / VST3 indir</a></p>
+    </footer>
+  </div>
+
+  <script type="module" src="./src/main.ts"></script>
+</body>
+</html>

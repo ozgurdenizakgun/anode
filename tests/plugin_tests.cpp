@@ -11,11 +11,13 @@
 #include <chrono>
 #include <cmath>
 #include <cstdio>
+#include <cstring>
 #include <fstream>
 #include <set>
 #include <string>
 #include <vector>
 
+#include "ParamSpec.h"
 #include "PluginProcessor.h"
 #include "Presets.h"
 
@@ -466,6 +468,128 @@ static void testPresetDefinitions()
 // to a random normalised value, restore the state, expect the parameter's value back. Host edits
 // reach the processor as setValueNotifyingHost (that is what the JUCE VST3 wrapper calls), so the
 // test uses it too. A discrete parameter must also report a quantised value after any edit.
+
+//--------------------------------------------------------------------------------------------------
+// ParamSpec.h (no JUCE, used by the web build) must describe exactly the plug-in's parameters.
+static void testParamSpecMatchesPlugin()
+{
+    section ("ParamSpec.h vs the plug-in's APVTS: ids, names, ranges, defaults, choices, preset EngineParams");
+    namespace spec = anode::spec;
+
+    anode::AnodeAudioProcessor p;
+    p.prepareToPlay (kRate, kBlock);
+
+    CHECK (spec::kNumParams == anode::kNumParams, "ParamSpec has %d parameters, the plug-in %d", spec::kNumParams, anode::kNumParams);
+
+    auto close = [] (double a, double b) { return std::abs (a - b) <= 1.0e-5 * std::max (1.0, std::abs (a)); };
+    int badId = 0, badName = 0, badRange = 0, badDefault = 0, badKind = 0, badChoices = 0;
+
+    for (int i = 0; i < std::min (spec::kNumParams, anode::kNumParams); ++i)
+    {
+        const auto& s = spec::kParams[i];
+        if (std::strcmp (s.id, anode::kParamIds[i]) != 0) { ++badId; std::printf ("  id %d: %s vs %s\n", i, s.id, anode::kParamIds[i]); continue; }
+
+        auto* param = p.apvts.getParameter (s.id);
+        if (param == nullptr) { ++badId; continue; }
+
+        if (param->getName (100) != juce::String (s.name)) { ++badName; std::printf ("  name %s: %s vs %s\n", s.id, s.name, param->getName (100).toRawUTF8()); }
+
+        const auto& range = param->getNormalisableRange();
+        if (! close (range.start, s.lo) || ! close (range.end, s.hi)) { ++badRange; std::printf ("  range %s\n", s.id); }
+
+        if (! close (param->convertFrom0to1 (param->getDefaultValue()), s.def)) { ++badDefault; std::printf ("  default %s\n", s.id); }
+
+        const bool isChoice = dynamic_cast<juce::AudioParameterChoice*> (param) != nullptr;
+        const bool isInt    = dynamic_cast<juce::AudioParameterInt*> (param) != nullptr;
+        const bool isFloat  = dynamic_cast<juce::AudioParameterFloat*> (param) != nullptr;
+        bool kindOk = false;
+        switch (s.kind)
+        {
+            case spec::Kind::choice:      kindOk = isChoice && ! param->isBoolean(); break;
+            case spec::Kind::onOff:       kindOk = isChoice && param->isBoolean(); break;
+            case spec::Kind::integer:     kindOk = isInt; break;
+            case spec::Kind::linear:      kindOk = isFloat && close (param->convertFrom0to1 (0.5f), s.lo + 0.5 * (s.hi - s.lo)); break;
+            case spec::Kind::logarithmic: kindOk = isFloat && close (param->convertFrom0to1 (0.5f), s.lo * std::sqrt (double (s.hi) / s.lo)); break;
+        }
+        if (! kindOk) { ++badKind; std::printf ("  kind %s\n", s.id); }
+
+        if (auto* c = dynamic_cast<juce::AudioParameterChoice*> (param))
+        {
+            bool same = c->choices.size() == static_cast<int> (s.hi) + 1 && s.choices != nullptr;
+            for (int k = 0; same && k < c->choices.size(); ++k)
+                same = c->choices[k] == juce::String (s.choices[k]);
+            if (! same) { ++badChoices; std::printf ("  choices %s\n", s.id); }
+        }
+    }
+    CHECK (badId == 0, "%d parameter ids differ (order or spelling)", badId);
+    CHECK (badName == 0, "%d parameter names differ", badName);
+    CHECK (badRange == 0, "%d ranges differ", badRange);
+    CHECK (badDefault == 0, "%d defaults differ", badDefault);
+    CHECK (badKind == 0, "%d parameter kinds / range shapes differ", badKind);
+    CHECK (badChoices == 0, "%d choice lists differ", badChoices);
+
+    // Every factory preset: plug-in path (setCurrentProgram -> APVTS -> readParameters) versus
+    // the web path (defaults + preset values -> legalise -> toEngineParams).
+    const auto& presets = anode::factoryPresets();
+    int presetMismatches = 0, tableMismatches = 0;
+    for (int k = 0; k < static_cast<int> (presets.size()); ++k)
+    {
+        p.setCurrentProgram (k);
+        anode::dsp::EngineParams a, b;
+        p.readParameters (a);
+
+        std::vector<float> values (static_cast<size_t> (spec::kNumParams));
+        spec::setDefaults (values.data());
+        for (const auto& [id, value] : presets[static_cast<size_t> (k)].values)
+        {
+            const int idx = spec::indexOf (id);
+            if (idx >= 0)
+                values[static_cast<size_t> (idx)] = spec::legalise (idx, value);
+        }
+        spec::toEngineParams (values.data(), b);
+
+        int diffs = 0;
+        auto cmp = [&] (const char* field, double x, double y)
+        {
+            if (! close (x, y)) { ++diffs; std::printf ("  %s: %s plug-in %.7g, ParamSpec %.7g\n", presets[static_cast<size_t> (k)].name, field, x, y); }
+        };
+        for (size_t o = 0; o < 2; ++o)
+        {
+            const auto &x = a.osc[o], &y = b.osc[o];
+            cmp ("osc.on", x.on, y.on); cmp ("osc.position", x.position, y.position); cmp ("osc.octave", x.octave, y.octave);
+            cmp ("osc.semitone", x.semitone, y.semitone); cmp ("osc.fine", x.fine, y.fine); cmp ("osc.warpMode", x.warpMode, y.warpMode);
+            cmp ("osc.warpAmount", x.warpAmount, y.warpAmount); cmp ("osc.unison", x.unison, y.unison); cmp ("osc.detune", x.detune, y.detune);
+            cmp ("osc.width", x.width, y.width); cmp ("osc.level", x.level, y.level); cmp ("osc.pan", x.pan, y.pan);
+            if (juce::roundToInt (p.plain (o == 0 ? anode::Pid::aTable : anode::Pid::bTable)) != spec::tableChoice (values.data(), static_cast<int> (o)))
+                ++tableMismatches;
+        }
+        cmp ("subOn", a.subOn, b.subOn); cmp ("subOctave", a.subOctave, b.subOctave); cmp ("subShape", a.subShape, b.subShape); cmp ("subLevel", a.subLevel, b.subLevel);
+        cmp ("noiseOn", a.noiseOn, b.noiseOn); cmp ("noiseType", a.noiseType, b.noiseType); cmp ("noiseToneHz", a.noiseToneHz, b.noiseToneHz); cmp ("noiseLevel", a.noiseLevel, b.noiseLevel);
+        cmp ("filterOn", a.filterOn, b.filterOn); cmp ("filterType", a.filterType, b.filterType); cmp ("cutoffHz", a.cutoffHz, b.cutoffHz);
+        cmp ("resonance", a.resonance, b.resonance); cmp ("filterDrive", a.filterDrive, b.filterDrive); cmp ("keytrack", a.keytrack, b.keytrack); cmp ("filterEnv", a.filterEnv, b.filterEnv);
+        cmp ("ampA", a.ampA, b.ampA); cmp ("ampD", a.ampD, b.ampD); cmp ("ampS", a.ampS, b.ampS); cmp ("ampR", a.ampR, b.ampR); cmp ("velocity", a.velocity, b.velocity);
+        cmp ("modA", a.modA, b.modA); cmp ("modD", a.modD, b.modD); cmp ("modS", a.modS, b.modS); cmp ("modR", a.modR, b.modR);
+        for (size_t l = 0; l < 2; ++l)
+        {
+            cmp ("lfo.shape", a.lfo[l].shape, b.lfo[l].shape); cmp ("lfo.sync", a.lfo[l].sync, b.lfo[l].sync); cmp ("lfo.rateHz", a.lfo[l].rateHz, b.lfo[l].rateHz);
+            cmp ("lfo.division", a.lfo[l].division, b.lfo[l].division); cmp ("lfo.retrigger", a.lfo[l].retrigger, b.lfo[l].retrigger);
+        }
+        for (size_t m = 0; m < a.slots.size(); ++m)
+        {
+            cmp ("slot.source", a.slots[m].source, b.slots[m].source); cmp ("slot.dest", a.slots[m].dest, b.slots[m].dest); cmp ("slot.amount", a.slots[m].amount, b.slots[m].amount);
+        }
+        cmp ("thermionOn", a.thermionOn, b.thermionOn); cmp ("thDriveDb", a.thDriveDb, b.thDriveDb); cmp ("thTape", a.thTape, b.thTape); cmp ("thBias", a.thBias, b.thBias);
+        cmp ("thMix", a.thMix, b.thMix); cmp ("thOversampling", a.thOversampling, b.thOversampling); cmp ("thFilter", a.thFilter, b.thFilter);
+        cmp ("chorusMix", a.chorusMix, b.chorusMix); cmp ("chorusRate", a.chorusRate, b.chorusRate); cmp ("chorusDepth", a.chorusDepth, b.chorusDepth); cmp ("width", a.width, b.width);
+        cmp ("glide", a.glide, b.glide); cmp ("bendRange", a.bendRange, b.bendRange); cmp ("voices", a.voices, b.voices);
+        cmp ("masterDb", a.masterDb, b.masterDb); cmp ("voiceMode", a.voiceMode, b.voiceMode);
+        if (diffs > 0)
+            ++presetMismatches;
+    }
+    CHECK (presetMismatches == 0, "%d of %d presets give different EngineParams through ParamSpec.h", presetMismatches, static_cast<int> (presets.size()));
+    CHECK (tableMismatches == 0, "%d oscillator table choices differ", tableMismatches);
+}
+
 static void testHostParameterRestore()
 {
     section ("Host parameter restore: random host edit, then setStateInformation (pluginval sequence)");
@@ -525,6 +649,7 @@ int main (int argc, char** argv)
 
     testPresetDefinitions();
     testHostParameterRestore();
+    testParamSpecMatchesPlugin();
     const auto stats = testPresetAudit (resultsDir);
     const double switchRatio = testFastPresetSwitching (stats);
 
