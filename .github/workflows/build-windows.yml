@@ -1,10 +1,11 @@
-# Windows x64 build of Anode (VST3 + Standalone), headless DSP tests, zip artifact.
+# Windows x64 build of Anode (VST3 + Standalone), headless DSP tests, pluginval, zip artifact.
 # On a v* tag push the zip is also attached to that tag's GitHub Release.
 
 name: build-windows
 
 on:
   workflow_dispatch:
+  pull_request:
   push:
     branches: [main]
     tags: ['v*']
@@ -56,6 +57,19 @@ jobs:
           Get-Content ci-results\dsp_tests.txt -Tail 1
           if ($code -ne 0) { Write-Error "dsp_tests failed (exit code $code)"; exit $code }
 
+      - name: pluginval (VST3, strictness 10)
+        # Pinned pluginval release; the job fails if any pluginval test fails (exit code 1).
+        run: |
+          Invoke-WebRequest "https://github.com/Tracktion/pluginval/releases/download/$env:PLUGINVAL_VERSION/pluginval_Windows.zip" -OutFile pluginval.zip
+          Expand-Archive pluginval.zip -DestinationPath pluginval -Force
+          New-Item -ItemType Directory -Force ci-results\pluginval | Out-Null
+          & pluginval\pluginval.exe --strictness-level 10 --verbose --output-dir ci-results\pluginval `
+            --validate "build\Anode_artefacts\Release\VST3\Anode.vst3" 2>&1 | Tee-Object -FilePath ci-results\pluginval_vst3.txt
+          $code = $LASTEXITCODE
+          if ($code -ne 0) { Write-Error "pluginval failed (exit code $code)"; exit $code }
+        env:
+          PLUGINVAL_VERSION: v1.0.4
+
       - name: Package
         run: |
           $out = "build\Anode_artefacts\Release"
@@ -91,6 +105,14 @@ jobs:
             ${{ steps.version.outputs.zip }}
             ci-results/
           if-no-files-found: error
+
+      - name: Upload test logs (also on failure)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-test-logs
+          path: ci-results/
+          if-no-files-found: ignore
 
       - name: Attach to GitHub Release (v* tags)
         if: startsWith(github.ref, 'refs/tags/v')
