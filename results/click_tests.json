@@ -1,0 +1,13 @@
+{
+  "metric": "max |y[n]-y[n-1]| within the transition window / max of the steady windows before and after",
+  "tests": [
+    {"name": "16 notes (12 + 4 stolen), sines", "changes": 4, "worst_ratio": 0.941438, "step": 0.390514, "steady": 0.414806},
+    {"name": "Oversampling 1x -> 4x -> 8x -> 1x (IIR)", "changes": 3, "worst_ratio": 1.00009, "step": 0.0122691, "steady": 0.012268},
+    {"name": "Filter IIR <-> FIR at 4x and 8x", "changes": 3, "worst_ratio": 1.03713, "step": 0.0136349, "steady": 0.0131467},
+    {"name": "Mix 0 -> 0.5 -> 0 -> 1 (4x IIR, sleep / wake)", "changes": 3, "worst_ratio": 0.99996, "step": 0.0110286, "steady": 0.011029},
+    {"name": "Mix 0 -> 0.5 -> 0 -> 1 (4x FIR, sleep / wake)", "changes": 3, "worst_ratio": 1.00702, "step": 0.0112026, "steady": 0.0111246},
+    {"name": "Mix 0 -> 0.5 -> 0 -> 1 (8x IIR, sleep / wake)", "changes": 3, "worst_ratio": 0.999951, "step": 0.0110282, "steady": 0.0110288},
+    {"name": "Mix 0 -> 0.5 -> 0 -> 1 (8x FIR, sleep / wake)", "changes": 3, "worst_ratio": 1.00702, "step": 0.0112023, "steady": 0.0111243},
+    {"name": "Thermion on / off / on (4x IIR, Mix 0.7)", "changes": 2, "worst_ratio": 0.999997, "step": 0.0114983, "steady": 0.0114984}
+  ]
+}

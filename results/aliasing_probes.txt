@@ -1,0 +1,42 @@
+# Step 1 probes (v1 code, 2026-12-19), Apple M6, 48 kHz, 65536-pt BH4 FFT, band 20 Hz-18 kHz
+# Probe sources were temporary (not in the repo); the chosen fix becomes real code + tests in step 2.
+
+## A. Oscillator rendered at k*48 kHz, decimated with Thermion's IIR half-band chain (saw frame 42)
+#    1x: partials up to the v1 rule max(fs/2, fs-18k); 2x/4x: partials up to 26.4 kHz.
+#    (A first run used a 13.2 kHz limit for 2x/4x by mistake; it was discarded and rerun.)
+Bend    50%:  | 1x C3-C7 worst  -26.6 (C5  -39.0 C6  -32.3 C7  -26.6)  | 2x C3-C7 worst  -35.0 (C5  -46.9 C6  -43.5 C7  -35.0)  | 4x C3-C7 worst  -45.6 (C5  -59.3 C6  -48.6 C7  -45.6)
+Bend   100%:  | 1x C3-C7 worst  -12.4 (C5  -14.1 C6  -14.4 C7  -16.1)  | 2x C3-C7 worst  -19.0 (C5  -23.7 C6  -20.8 C7  -22.2)  | 4x C3-C7 worst  -25.6 (C5  -36.7 C6  -27.8 C7  -27.6)
+Sync    50%:  | 1x C3-C7 worst  -29.0 (C5  -37.6 C6  -34.2 C7  -31.1)  | 2x C3-C7 worst  -45.1 (C5  -51.9 C6  -48.6 C7  -45.1)  | 4x C3-C7 worst  -57.5 (C5  -64.3 C6  -61.1 C7  -57.5)
+Sync   100%:  | 1x C3-C7 worst  -87.1 (C5  -91.2 C6  -87.8 C7  -94.7)  | 2x C3-C7 worst  -90.1 (C5  -93.5 C6  -92.4 C7  -95.4)  | 4x C3-C7 worst  -90.1 (C5  -93.5 C6  -92.5 C7  -96.6)
+Mirror  50%:  | 1x C3-C7 worst  -38.1 (C5  -46.4 C6  -42.4 C7  -38.1)  | 2x C3-C7 worst  -54.2 (C5  -60.4 C6  -57.3 C7  -54.2)  | 4x C3-C7 worst  -66.6 (C5  -72.3 C6  -69.7 C7  -66.6)
+Mirror 100%:  | 1x C3-C7 worst  -45.9 (C5  -71.5 C6  -60.5 C7  -50.2)  | 2x C3-C7 worst  -81.4 (C5  -93.4 C6  -90.2 C7  -83.1)  | 4x C3-C7 worst  -93.7 (C5  -93.9 C6  -93.7 C7  -95.0)
+Asym    50%:  | 1x C3-C7 worst  -33.3 (C5  -42.4 C6  -39.0 C7  -35.9)  | 2x C3-C7 worst  -48.8 (C5  -56.8 C6  -53.6 C7  -50.4)  | 4x C3-C7 worst  -61.6 (C5  -69.2 C6  -66.1 C7  -62.8)
+Asym   100%:  | 1x C3-C7 worst  -18.2 (C5  -28.2 C6  -21.4 C7  -18.2)  | 2x C3-C7 worst  -25.1 (C5  -46.5 C6  -39.4 C7  -25.1)  | 4x C3-C7 worst  -41.1 (C5  -59.2 C6  -53.3 C7  -41.1)
+
+## B. 8x/4x Thermion with a Butterworth low-pass in front (saw frame 42, IIR, -6 dBFS in, tape 0.3)
+no prefilter
+   4x IIR 12 dB: worst  -40.2 dB @ 102
+   4x IIR 24 dB: worst  -41.1 dB @ 102
+   8x IIR 12 dB: worst  -40.1 dB @ 102
+   8x IIR 24 dB: worst  -41.2 dB @ 102
+Butterworth 8 @ 20000 Hz: 10k -0.00 dB, 15k -0.00, 18k -0.00, 23.7k -177.1
+   4x IIR 12 dB: worst  -59.7 dB @ 108
+   4x IIR 24 dB: worst  -59.1 dB @ 108
+   8x IIR 12 dB: worst  -73.4 dB @ 102
+   8x IIR 24 dB: worst  -72.6 dB @ 108
+Butterworth 12 @ 20000 Hz: 10k 0.00 dB, 15k -0.00, 18k -0.00, 23.7k -265.7
+   4x IIR 12 dB: worst  -58.2 dB @ 108
+   4x IIR 24 dB: worst  -62.0 dB @ 96
+   8x IIR 12 dB: worst  -73.3 dB @ 102
+   8x IIR 24 dB: worst  -74.6 dB @ 108
+Butterworth 16 @ 19500 Hz: 10k -0.00 dB, 15k -0.00, 18k -0.00, 23.7k -371.5
+   4x IIR 12 dB: worst  -60.5 dB @ 108
+   4x IIR 24 dB: worst  -59.7 dB @ 108
+   8x IIR 12 dB: worst  -74.5 dB @ 108
+   8x IIR 24 dB: worst  -71.2 dB @ 102
+
+## C. Cost of in-oscillator oversampling (single thread, osc + decimator only)
+cost 1x, 7 lanes, Sync 50%: 21.7 ns per output sample per voice-oscillator
+cost 2x, 7 lanes, Sync 50%: 48.9 ns per output sample per voice-oscillator
+cost 4x, 7 lanes, Sync 50%: 100.9 ns per output sample per voice-oscillator
+cost 8x, 7 lanes, Sync 50%: 199.4 ns per output sample per voice-oscillator

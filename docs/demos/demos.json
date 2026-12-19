@@ -1,0 +1,10 @@
+{
+  "sample_rate": 48000, "bits": 24, "channels": 2, "block": 512,
+  "note": "raw plug-in output at the preset's level, no normalisation or post-processing",
+  "clips": [
+    {"file": "anode_sub_808.wav", "preset": "Sub 808", "description": "808-style sub: pitch-drop attack, mono glide, Thermion 14 dB", "bpm": 140, "seconds": 7.71429, "peak_dbfs": -7.01411, "rms_dbfs": -16.5641},
+    {"file": "anode_reese_bass.wav", "preset": "Tube Reese Bass", "description": "Legato reese: detuned saws, wavetable B, Thermion 18 dB", "bpm": 120, "seconds": 8.5, "peak_dbfs": -6.19175, "rms_dbfs": -11.5599},
+    {"file": "anode_vowel_pad.wav", "preset": "Vowel Pad", "description": "Poly pad: four chords, formant wavetable sweep", "bpm": 90, "seconds": 12, "peak_dbfs": -5.20674, "rms_dbfs": -17.2871},
+    {"file": "anode_sync_lead.wav", "preset": "Sync Lead", "description": "Legato sync lead: glide, pitch bend, mod-wheel vibrato", "bpm": 128, "seconds": 7.96875, "peak_dbfs": -8.4812, "rms_dbfs": -16.1142}
+  ]
+}

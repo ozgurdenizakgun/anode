@@ -1,0 +1,19 @@
+Anode CPU benchmark - Apple M6, 512-sample blocks @ 48000 Hz (budget 10.667 ms), 2000 blocks per scenario
+scenario                                           mean ms    p99 ms    max ms % budget
+Init patch, 1 note                                   0.639     0.692     0.898     6.0%   (voices 1)
+Init patch, 12 notes                                 0.850     0.919     1.097     8.0%   (voices 12)
+Heavy 12 notes x (7+7 unison), Thermion off*         2.275     2.366     2.630    21.3%   (voices 12)
+Heavy 12 notes, Thermion on, Mix 0 (asleep)          2.292     2.384     2.646    21.5%   (voices 12)
+Heavy 12 notes, Thermion 1x                          2.496     2.606     3.210    23.4%   (voices 12)
+Heavy 12 notes, Thermion 4x IIR                      3.045     3.218     3.415    28.6%   (voices 12)
+Heavy 12 notes, Thermion 4x FIR                      3.037     3.177     3.384    28.5%   (voices 12)
+Heavy 12 notes, Thermion 8x IIR                      3.705     3.918     4.085    34.7%   (voices 12)
+Heavy 12 notes, Thermion 8x FIR                      3.661     3.868     3.953    34.3%   (voices 12)
+Heavy 12 notes, Thermion 8x IIR, Mix 0.5             3.724     3.919     4.749    34.9%   (voices 12)
+Heavy, Warp Off (plain osc), Thermion off            0.350     0.390     0.460     3.3%   (voices 12)
+Heavy, Warp Off (plain osc), Thermion 8x IIR         1.759     1.938     2.006    16.5%   (voices 12)
+
+Phase-matched dry path alone (stereo IIR up + down, 512 samples in 16-sample chunks):
+  4x IIR: 0.0327 ms per block = 0.31% of the budget
+  8x IIR: 0.0618 ms per block = 0.58% of the budget
+* Thermion off / Mix 0: the tube, tape and oversampler sleep; only the latency-aligned dry delay runs.

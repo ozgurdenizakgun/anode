@@ -1,0 +1,25 @@
+{
+  "sample_rate": 48000, "block": 512,
+  "input": "C3 E3 G3 C4 (mono presets: C4), velocity 0.8, held 2 s, released 1 s",
+  "level": "loudest 400 ms RMS window (100 ms hop) over 3 s, L/R power average; held RMS / DC over 0.25 - 2.0 s; peak over 3 s",
+  "median_loud_dbfs": -14.4393,
+  "presets": [
+    {"name": "Init", "loud_dbfs": -11.1372, "held_rms_dbfs": -11.293, "peak_dbfs": -6.33906, "dc": 0.000197052, "limiter_blocks_pct": 0, "loud_vs_median_db": 3.30212},
+    {"name": "Anode Supersaw", "loud_dbfs": -13.5798, "held_rms_dbfs": -13.8157, "peak_dbfs": -6.3777, "dc": 0.000203562, "limiter_blocks_pct": 0, "loud_vs_median_db": 0.859521},
+    {"name": "Tube Reese Bass", "loud_dbfs": -11.1271, "held_rms_dbfs": -11.6859, "peak_dbfs": -8.0619, "dc": -0.000151141, "limiter_blocks_pct": 0, "loud_vs_median_db": 3.31223},
+    {"name": "Glass Keys", "loud_dbfs": -18.4608, "held_rms_dbfs": -35.9121, "peak_dbfs": -6.01561, "dc": -3.26189e-05, "limiter_blocks_pct": 0, "loud_vs_median_db": -4.02145},
+    {"name": "Vowel Pad", "loud_dbfs": -15.5515, "held_rms_dbfs": -16.2804, "peak_dbfs": -4.99362, "dc": 3.76438e-05, "limiter_blocks_pct": 0, "loud_vs_median_db": -1.11221},
+    {"name": "Sync Lead", "loud_dbfs": -16.3482, "held_rms_dbfs": -17.3344, "peak_dbfs": -8.93169, "dc": -5.12063e-05, "limiter_blocks_pct": 0, "loud_vs_median_db": -1.90883},
+    {"name": "PWM Strings", "loud_dbfs": -10.3535, "held_rms_dbfs": -11.82, "peak_dbfs": -2.65115, "dc": 0.000163769, "limiter_blocks_pct": 0, "loud_vs_median_db": 4.08579},
+    {"name": "Fold Pluck", "loud_dbfs": -17.3315, "held_rms_dbfs": -67.1674, "peak_dbfs": -3.51834, "dc": -1.93473e-06, "limiter_blocks_pct": 0, "loud_vs_median_db": -2.89219},
+    {"name": "Harmonic Organ", "loud_dbfs": -10.8107, "held_rms_dbfs": -11.0581, "peak_dbfs": -4.95215, "dc": 0.000116188, "limiter_blocks_pct": 0, "loud_vs_median_db": 3.62865},
+    {"name": "Wobble Bass 1/8", "loud_dbfs": -16.2887, "held_rms_dbfs": -17.1527, "peak_dbfs": -11.8206, "dc": 2.12448e-05, "limiter_blocks_pct": 0, "loud_vs_median_db": -1.84941},
+    {"name": "Tape Choir", "loud_dbfs": -15.5325, "held_rms_dbfs": -16.9953, "peak_dbfs": -4.61, "dc": 1.22362e-05, "limiter_blocks_pct": 0, "loud_vs_median_db": -1.09321},
+    {"name": "Mirror Bell", "loud_dbfs": -14.255, "held_rms_dbfs": -28.8382, "peak_dbfs": -1.06777, "dc": -0.00015351, "limiter_blocks_pct": 0, "loud_vs_median_db": 0.184319},
+    {"name": "Acid Squelch", "loud_dbfs": -14.2175, "held_rms_dbfs": -14.6818, "peak_dbfs": -12.5366, "dc": -1.35788e-05, "limiter_blocks_pct": 0, "loud_vs_median_db": 0.221862},
+    {"name": "Dust Noise Sweep", "loud_dbfs": -19.214, "held_rms_dbfs": -22.2019, "peak_dbfs": -8.66408, "dc": 9.70901e-06, "limiter_blocks_pct": 0, "loud_vs_median_db": -4.77469},
+    {"name": "Analog Brass", "loud_dbfs": -9.76215, "held_rms_dbfs": -10.9422, "peak_dbfs": -5.94546, "dc": 9.07049e-05, "limiter_blocks_pct": 0, "loud_vs_median_db": 4.67718},
+    {"name": "Thermion Drive Demo", "loud_dbfs": -9.61412, "held_rms_dbfs": -9.84933, "peak_dbfs": -7.55861, "dc": -8.41533e-05, "limiter_blocks_pct": 0, "loud_vs_median_db": 4.82521},
+    {"name": "Sub 808", "loud_dbfs": -14.6236, "held_rms_dbfs": -33.9804, "peak_dbfs": -8.47338, "dc": -6.47107e-05, "limiter_blocks_pct": 0, "loud_vs_median_db": -0.184319}
+  ]
+}

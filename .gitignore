@@ -1,0 +1,24 @@
+# Build trees (CMake, JUCE FetchContent, test builds)
+build/
+build-*/
+cmake-build-*/
+
+# Built plug-ins, apps and archives: never commit binaries
+dist/
+*.component/
+*.vst3/
+*.app/
+*.zip
+*.dmg
+
+# Python / plotting caches
+__pycache__/
+*.pyc
+.venv/
+
+# Editors and macOS
+.DS_Store
+.vscode/
+.idea/
+*.xcuserstate
+xcuserdata/

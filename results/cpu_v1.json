@@ -1,0 +1,17 @@
+{
+  "cpu": "Apple M6",
+  "sample_rate": 48000,
+  "block": 512,
+  "budget_ms": 10.6667,
+  "blocks": 2000,
+  "scenarios": [
+    {"name": "Init patch, 1 note", "mean_ms": 0.613473, "p99_ms": 0.704, "max_ms": 0.79575, "budget_pct": 5.75131},
+    {"name": "Init patch, 12 notes", "mean_ms": 0.828791, "p99_ms": 0.91, "max_ms": 1.00758, "budget_pct": 7.76991},
+    {"name": "Heavy 12 notes x (7+7 unison), Thermion off*", "mean_ms": 1.07739, "p99_ms": 1.13617, "max_ms": 1.29204, "budget_pct": 10.1005},
+    {"name": "Heavy 12 notes, Thermion 1x", "mean_ms": 1.07855, "p99_ms": 1.12987, "max_ms": 1.39342, "budget_pct": 10.1114},
+    {"name": "Heavy 12 notes, Thermion 4x IIR", "mean_ms": 1.60126, "p99_ms": 1.71375, "max_ms": 1.86383, "budget_pct": 15.0118},
+    {"name": "Heavy 12 notes, Thermion 4x FIR", "mean_ms": 1.62179, "p99_ms": 1.73388, "max_ms": 1.92254, "budget_pct": 15.2043},
+    {"name": "Heavy 12 notes, Thermion 8x IIR", "mean_ms": 2.23827, "p99_ms": 2.43229, "max_ms": 2.95371, "budget_pct": 20.9838},
+    {"name": "Heavy 12 notes, Thermion 8x FIR", "mean_ms": 2.24254, "p99_ms": 2.43533, "max_ms": 2.70292, "budget_pct": 21.0238}
+  ]
+}

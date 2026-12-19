@@ -1,0 +1,23 @@
+{
+  "sample_rate": 48000,
+  "band_top_hz": 18000,
+  "fft_size": 65536,
+  "waveform": "Basic Shapes frame 42 (saw)",
+  "points": [
+    {"note": 24, "hz": 32.7032, "mip_alias_db": -87.1357, "mip_spur_dbc": -95.9898, "naive_alias_db": -41.8091, "naive_spur_dbc": -59.0205},
+    {"note": 30, "hz": 46.2493, "mip_alias_db": -87.7135, "mip_spur_dbc": -102.793, "naive_alias_db": -35.5559, "naive_spur_dbc": -56.224},
+    {"note": 36, "hz": 65.4064, "mip_alias_db": -91.7547, "mip_spur_dbc": -96.5493, "naive_alias_db": -31.4496, "naive_spur_dbc": -52.9554},
+    {"note": 42, "hz": 92.4986, "mip_alias_db": -93.0944, "mip_spur_dbc": -97.0971, "naive_alias_db": -30.1405, "naive_spur_dbc": -49.9688},
+    {"note": 48, "hz": 130.813, "mip_alias_db": -92.9531, "mip_spur_dbc": -94.8151, "naive_alias_db": -27.4518, "naive_spur_dbc": -46.8082},
+    {"note": 54, "hz": 184.997, "mip_alias_db": -92.8579, "mip_spur_dbc": -94.6323, "naive_alias_db": -25.6197, "naive_spur_dbc": -43.6647},
+    {"note": 60, "hz": 261.626, "mip_alias_db": -94.5157, "mip_spur_dbc": -99.5621, "naive_alias_db": -23.8939, "naive_spur_dbc": -41.1743},
+    {"note": 66, "hz": 369.994, "mip_alias_db": -95.233, "mip_spur_dbc": -101.379, "naive_alias_db": -22.2708, "naive_spur_dbc": -38.4146},
+    {"note": 72, "hz": 523.251, "mip_alias_db": -92.7292, "mip_spur_dbc": -94.7201, "naive_alias_db": -20.665, "naive_spur_dbc": -34.7352},
+    {"note": 78, "hz": 739.989, "mip_alias_db": -93.1001, "mip_spur_dbc": -95.9998, "naive_alias_db": -19.0695, "naive_spur_dbc": -32.1235},
+    {"note": 84, "hz": 1046.5, "mip_alias_db": -94.5896, "mip_spur_dbc": -100.929, "naive_alias_db": -17.4969, "naive_spur_dbc": -29.1741},
+    {"note": 90, "hz": 1479.98, "mip_alias_db": -92.8097, "mip_spur_dbc": -95.8998, "naive_alias_db": -16.0492, "naive_spur_dbc": -26.0907},
+    {"note": 96, "hz": 2093, "mip_alias_db": -92.2434, "mip_spur_dbc": -95.644, "naive_alias_db": -14.5511, "naive_spur_dbc": -23.3508},
+    {"note": 102, "hz": 2959.96, "mip_alias_db": -92.2007, "mip_spur_dbc": -96.1326, "naive_alias_db": -13.1254, "naive_spur_dbc": -21.0511},
+    {"note": 108, "hz": 4186.01, "mip_alias_db": -91.2465, "mip_spur_dbc": -94.9075, "naive_alias_db": -11.7038, "naive_spur_dbc": -18.2497}
+  ]
+}

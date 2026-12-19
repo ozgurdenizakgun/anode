@@ -1,0 +1,38 @@
+Anode plug-in tests (JUCE JUCE v8.0.18)
+
+[Factory presets: level, peak, DC and limiter activity for one fixed chord]
+    preset                 loud dBFS  held RMS    peak        DC  limiter %  vs med.
+    Init                       -11.1     -11.3    -6.3   0.00020       0.0%    +3.3
+    Anode Supersaw             -13.6     -13.8    -6.4   0.00020       0.0%    +0.9
+    Tube Reese Bass            -11.1     -11.7    -8.1  -0.00015       0.0%    +3.3
+    Glass Keys                 -18.5     -35.9    -6.0  -0.00003       0.0%    -4.0
+    Vowel Pad                  -15.6     -16.3    -5.0   0.00004       0.0%    -1.1
+    Sync Lead                  -16.3     -17.3    -8.9  -0.00005       0.0%    -1.9
+    PWM Strings                -10.4     -11.8    -2.7   0.00016       0.0%    +4.1
+    Fold Pluck                 -17.3     -67.2    -3.5  -0.00000       0.0%    -2.9
+    Harmonic Organ             -10.8     -11.1    -5.0   0.00012       0.0%    +3.6
+    Wobble Bass 1/8            -16.3     -17.2   -11.8   0.00002       0.0%    -1.8
+    Tape Choir                 -15.5     -17.0    -4.6   0.00001       0.0%    -1.1
+    Mirror Bell                -14.3     -28.8    -1.1  -0.00015       0.0%    +0.2
+    Acid Squelch               -14.2     -14.7   -12.5  -0.00001       0.0%    +0.2
+    Dust Noise Sweep           -19.2     -22.2    -8.7   0.00001       0.0%    -4.8
+    Analog Brass                -9.8     -10.9    -5.9   0.00009       0.0%    +4.7
+    Thermion Drive Demo         -9.6      -9.8    -7.6  -0.00008       0.0%    +4.8
+    Sub 808                    -14.6     -34.0    -8.5  -0.00006       0.0%    -0.2
+    median -14.4 dBFS. loud = loudest 400 ms RMS window; held RMS / DC = 0.25 - 2.0 s; L/R power average;
+    limiter % = blocks with > 0.1 dB gain reduction
+
+[Fast preset switching while the chord is held (every 5 blocks = 53 ms)]
+    35 switches; largest step in a switch window 0.6462; worst ratio to the surrounding signal 1.116 (Sync Lead -> PWM Strings)
+
+[Async .wav import: the request returns at once, the message thread keeps running]
+    requestWavetableFile() returned after 0.003 ms; table applied after 51.3 ms
+    message thread meanwhile: 22 timer callbacks, largest gap 3.8 ms (2 ms timer)
+    status: "Loaded "anode_test_table.wav" into OSC B", OSC B table: "anode_test_table"
+
+[Project state round trip: parameters + embedded user .wav -> fresh processor -> identical audio]
+    state: 90989 bytes (XML, user table base64-embedded); parameters differing by > 1e-6 after load: 0 of 94 (largest normalised difference 1.19e-07)
+    user table restored (name + all display frames equal): yes ("anode_test_table")
+    3 s phrase (legato, glide, pitch bend +-12): largest |a - b| = 1.19e-07 (output peak 0.453)
+
+61 checks, 0 failed

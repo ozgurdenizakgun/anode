@@ -1,0 +1,25 @@
+{
+  "cpu": "Apple M6",
+  "sample_rate": 48000,
+  "block": 512,
+  "budget_ms": 10.6667,
+  "blocks": 2000,
+  "scenarios": [
+    {"name": "Init patch, 1 note", "mean_ms": 0.639492, "p99_ms": 0.692042, "max_ms": 0.898459, "budget_pct": 5.99524},
+    {"name": "Init patch, 12 notes", "mean_ms": 0.849636, "p99_ms": 0.91925, "max_ms": 1.0965, "budget_pct": 7.96534},
+    {"name": "Heavy 12 notes x (7+7 unison), Thermion off*", "mean_ms": 2.27491, "p99_ms": 2.36621, "max_ms": 2.6295, "budget_pct": 21.3273},
+    {"name": "Heavy 12 notes, Thermion on, Mix 0 (asleep)", "mean_ms": 2.29201, "p99_ms": 2.38362, "max_ms": 2.64567, "budget_pct": 21.4876},
+    {"name": "Heavy 12 notes, Thermion 1x", "mean_ms": 2.49636, "p99_ms": 2.60613, "max_ms": 3.21, "budget_pct": 23.4034},
+    {"name": "Heavy 12 notes, Thermion 4x IIR", "mean_ms": 3.04544, "p99_ms": 3.21767, "max_ms": 3.41529, "budget_pct": 28.551},
+    {"name": "Heavy 12 notes, Thermion 4x FIR", "mean_ms": 3.03711, "p99_ms": 3.17717, "max_ms": 3.3835, "budget_pct": 28.4729},
+    {"name": "Heavy 12 notes, Thermion 8x IIR", "mean_ms": 3.70489, "p99_ms": 3.91775, "max_ms": 4.08525, "budget_pct": 34.7334},
+    {"name": "Heavy 12 notes, Thermion 8x FIR", "mean_ms": 3.66088, "p99_ms": 3.86813, "max_ms": 3.95254, "budget_pct": 34.3208},
+    {"name": "Heavy 12 notes, Thermion 8x IIR, Mix 0.5", "mean_ms": 3.72407, "p99_ms": 3.91942, "max_ms": 4.74871, "budget_pct": 34.9132},
+    {"name": "Heavy, Warp Off (plain osc), Thermion off", "mean_ms": 0.350228, "p99_ms": 0.389959, "max_ms": 0.460125, "budget_pct": 3.28339},
+    {"name": "Heavy, Warp Off (plain osc), Thermion 8x IIR", "mean_ms": 1.75886, "p99_ms": 1.93792, "max_ms": 2.00571, "budget_pct": 16.4893}
+  ],
+  "dry_match_round_trip": [
+    {"factor": 4, "mean_ms": 0.0327244, "budget_pct": 0.306792},
+    {"factor": 8, "mean_ms": 0.0617611, "budget_pct": 0.57901}
+  ]
+}

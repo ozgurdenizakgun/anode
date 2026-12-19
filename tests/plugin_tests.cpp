@@ -1,0 +1,403 @@
+// Tests that need the real AnodeAudioProcessor (JUCE): factory-preset level audit, fast preset
+// switching, project state round trip with an embedded user wavetable, and the asynchronous
+// .wav import.
+//
+//   plugin_tests <results-dir>
+//
+// Writes <results-dir>/presets_audit.json and <results-dir>/plugin_tests.json.
+// Exit code 0 only if every check passes.
+
+#include <algorithm>
+#include <chrono>
+#include <cmath>
+#include <cstdio>
+#include <fstream>
+#include <vector>
+
+#include "PluginProcessor.h"
+#include "Presets.h"
+
+static int gChecks = 0, gFailures = 0;
+
+#define CHECK(cond, ...)                                                       \
+    do {                                                                       \
+        ++gChecks;                                                             \
+        if (! (cond)) {                                                        \
+            ++gFailures;                                                       \
+            std::printf ("    FAIL %s:%d  %s  ", __FILE__, __LINE__, #cond);   \
+            std::printf (__VA_ARGS__);                                         \
+            std::printf ("\n");                                                \
+        }                                                                      \
+    } while (false)
+
+static void section (const char* name) { std::printf ("\n[%s]\n", name); }
+
+using Clock = std::chrono::steady_clock;
+static double msSince (Clock::time_point t) { return std::chrono::duration<double, std::milli> (Clock::now() - t).count(); }
+
+constexpr double kRate = 48000.0;
+constexpr int kBlock = 512;
+
+/** Renders `blocks` blocks; `midiAt (block, midi)` adds the events of a block. */
+template <typename MidiFn>
+static std::vector<float> render (anode::AnodeAudioProcessor& p, int blocks, MidiFn&& midiAt, std::vector<float>* right = nullptr,
+                                  std::vector<float>* limiterGain = nullptr)
+{
+    std::vector<float> out;
+    juce::AudioBuffer<float> buffer (2, kBlock);
+    juce::MidiBuffer midi;
+    for (int b = 0; b < blocks; ++b)
+    {
+        midi.clear();
+        midiAt (b, midi);
+        buffer.clear();
+        p.processBlock (buffer, midi);
+        out.insert (out.end(), buffer.getReadPointer (0), buffer.getReadPointer (0) + kBlock);
+        if (right != nullptr)
+            right->insert (right->end(), buffer.getReadPointer (1), buffer.getReadPointer (1) + kBlock);
+        if (limiterGain != nullptr)
+            limiterGain->push_back (p.getEngine().getLimiterGain());
+    }
+    return out;
+}
+
+static double maxStep (const std::vector<float>& x, size_t from, size_t to)
+{
+    double m = 0.0;
+    for (size_t i = std::max<size_t> (1, from); i < std::min (to, x.size()); ++i)
+        m = std::max (m, static_cast<double> (std::abs (x[i] - x[i - 1])));
+    return m;
+}
+
+static double db (double v) { return 20.0 * std::log10 (std::max (v, 1.0e-12)); }
+
+// The same test chord for every preset: C3 E3 G3 C4 (mono presets play the last key, C4),
+// velocity 0.8, held 2 s, then 1 s of release.
+static const int kChord[] = { 48, 52, 55, 60 };
+static void chordAt (int block, juce::MidiBuffer& midi)
+{
+    if (block == 0)
+        for (int n : kChord) midi.addEvent (juce::MidiMessage::noteOn (1, n, 0.8f), 0);
+    if (block == static_cast<int> (2.0 * kRate / kBlock))
+        for (int n : kChord) midi.addEvent (juce::MidiMessage::noteOff (1, n), 0);
+}
+
+//==================================================================================================
+struct PresetStats { std::string name; double loudDb, heldRmsDb, peakDb, dc, limiterPct, steadyStep, attackStep; };
+
+static std::vector<PresetStats> testPresetAudit (const juce::File& resultsDir)
+{
+    section ("Factory presets: level, peak, DC and limiter activity for one fixed chord");
+    std::vector<PresetStats> stats;
+    const auto& presets = anode::factoryPresets();
+    const int blocks = static_cast<int> (3.0 * kRate / kBlock);
+    const size_t heldFrom = static_cast<size_t> (0.25 * kRate), heldTo = static_cast<size_t> (2.0 * kRate);
+
+    for (int i = 0; i < static_cast<int> (presets.size()); ++i)
+    {
+        anode::AnodeAudioProcessor p;
+        p.setCurrentProgram (i);
+        p.prepareToPlay (kRate, kBlock);
+        std::vector<float> R, gains;
+        const auto L = render (p, blocks, chordAt, &R, &gains);
+
+        double e = 0.0, sum = 0.0, peak = 0.0;
+        for (size_t k = heldFrom; k < heldTo; ++k)
+        {
+            const double m = 0.5 * (L[k] + R[k]);
+            e += 0.5 * (double (L[k]) * L[k] + double (R[k]) * R[k]);
+            sum += m;
+        }
+        for (size_t k = 0; k < L.size(); ++k)
+            peak = std::max ({ peak, static_cast<double> (std::abs (L[k])), static_cast<double> (std::abs (R[k])) });
+
+        const size_t n = heldTo - heldFrom;
+
+        // loudest 400 ms window (100 ms hop) over the whole 3 s: fair to plucks and sweeps,
+        // whose held-part RMS says little about how loud they sound when played
+        const size_t win = static_cast<size_t> (0.4 * kRate), hop = static_cast<size_t> (0.1 * kRate);
+        double loud = 0.0;
+        for (size_t w = 0; w + win <= L.size(); w += hop)
+        {
+            double we = 0.0;
+            for (size_t k = w; k < w + win; ++k)
+                we += 0.5 * (double (L[k]) * L[k] + double (R[k]) * R[k]);
+            loud = std::max (loud, we / win);
+        }
+        int limiting = 0;
+        for (float g : gains)
+            if (g < 0.9886f) ++limiting; // more than 0.1 dB of gain reduction in that block
+
+        stats.push_back ({ presets[static_cast<size_t> (i)].name, db (std::sqrt (loud)), db (std::sqrt (e / n)), db (peak), sum / n,
+                           100.0 * limiting / gains.size(), maxStep (L, heldFrom, heldTo),
+                           maxStep (L, 0, static_cast<size_t> (0.3 * kRate)) });
+    }
+
+    std::vector<double> levels;
+    for (const auto& s : stats) levels.push_back (s.loudDb);
+    std::sort (levels.begin(), levels.end());
+    const double median = 0.5 * (levels[levels.size() / 2 - 1] + levels[levels.size() / 2]);
+
+    std::printf ("    %-22s %9s %9s %7s %9s %10s %8s\n", "preset", "loud dBFS", "held RMS", "peak", "DC", "limiter %", "vs med.");
+    for (const auto& s : stats)
+        std::printf ("    %-22s %9.1f %9.1f %7.1f %9.5f %9.1f%% %+7.1f\n", s.name.c_str(), s.loudDb, s.heldRmsDb, s.peakDb, s.dc,
+                     s.limiterPct, s.loudDb - median);
+    std::printf ("    median %.1f dBFS. loud = loudest 400 ms RMS window; held RMS / DC = 0.25 - 2.0 s; L/R power average;\n"
+                 "    limiter %% = blocks with > 0.1 dB gain reduction\n", median);
+
+    for (const auto& s : stats)
+    {
+        CHECK (std::abs (s.loudDb - median) <= 6.0, "%s is %.1f dB from the median level", s.name.c_str(), s.loudDb - median);
+        CHECK (std::abs (s.dc) < 1.0e-3, "%s has a DC offset of %.5f", s.name.c_str(), s.dc);
+        CHECK (s.peakDb <= -0.29, "%s peaks at %.2f dBFS", s.name.c_str(), s.peakDb);
+    }
+
+    std::ofstream json (resultsDir.getChildFile ("presets_audit.json").getFullPathName().toStdString());
+    json << "{\n  \"sample_rate\": " << kRate << ", \"block\": " << kBlock
+         << ",\n  \"input\": \"C3 E3 G3 C4 (mono presets: C4), velocity 0.8, held 2 s, released 1 s\""
+         << ",\n  \"level\": \"loudest 400 ms RMS window (100 ms hop) over 3 s, L/R power average; held RMS / DC over 0.25 - 2.0 s; peak over 3 s\""
+         << ",\n  \"median_loud_dbfs\": " << median << ",\n  \"presets\": [\n";
+    for (size_t i = 0; i < stats.size(); ++i)
+    {
+        const auto& s = stats[i];
+        json << (i ? ",\n" : "") << "    {\"name\": \"" << s.name << "\", \"loud_dbfs\": " << s.loudDb << ", \"held_rms_dbfs\": " << s.heldRmsDb
+             << ", \"peak_dbfs\": " << s.peakDb << ", \"dc\": " << s.dc << ", \"limiter_blocks_pct\": " << s.limiterPct
+             << ", \"loud_vs_median_db\": " << s.loudDb - median << "}";
+    }
+    json << "\n  ]\n}\n";
+    return stats;
+}
+
+//==================================================================================================
+static double testFastPresetSwitching (const std::vector<PresetStats>& stats)
+{
+    section ("Fast preset switching while the chord is held (every 5 blocks = 53 ms)");
+    anode::AnodeAudioProcessor p;
+    p.setCurrentProgram (0);
+    p.prepareToPlay (kRate, kBlock);
+    const int count = static_cast<int> (anode::factoryPresets().size());
+    const int every = 5, blocks = every * (count * 2 + 2);
+
+    juce::AudioBuffer<float> buffer (2, kBlock);
+    juce::MidiBuffer midi;
+    std::vector<float> out;
+    std::vector<int> programAt;
+    for (int b = 0; b < blocks; ++b)
+    {
+        midi.clear();
+        if (b == 0)
+            for (int n : kChord) midi.addEvent (juce::MidiMessage::noteOn (1, n, 0.8f), 0);
+        if (b > 0 && b % every == 0)
+        {
+            p.setCurrentProgram ((b / every) % count); // as a host would, between two blocks
+            for (int n : kChord) midi.addEvent (juce::MidiMessage::noteOn (1, n, 0.8f), 0); // mono presets released their key stack
+        }
+        programAt.push_back (p.getCurrentProgram());
+        buffer.clear();
+        p.processBlock (buffer, midi);
+        out.insert (out.end(), buffer.getReadPointer (0), buffer.getReadPointer (0) + kBlock);
+    }
+
+    // The switch mechanism acts in [switch, switch + 10 ms] (5 ms fade-out with the old preset,
+    // 5 ms fade-in with the new one). Its largest step is compared with the same signal's largest
+    // step in the 1500 samples before the switch and after the fade-in: a discontinuity caused by
+    // the switch stands out against both, while the signal's own content (attacks, the release
+    // tails of the previous preset's voices) is in the reference too.
+    const int fade = static_cast<int> (0.005 * kRate);
+    double worst = 0.0, rawMax = 0.0;
+    int worstAt = 0;
+    for (int b = every; b < blocks; b += every)
+    {
+        const auto sw = static_cast<size_t> (b * kBlock);
+        const auto mechEnd = sw + static_cast<size_t> (2 * fade + 16);
+        const double step = maxStep (out, sw, mechEnd);
+        const double reference = std::max (maxStep (out, sw - 1500, sw), maxStep (out, mechEnd, mechEnd + 1500));
+        rawMax = std::max (rawMax, step);
+        const double ratio = step / reference;
+        if (ratio > worst) { worst = ratio; worstAt = b; }
+    }
+    const auto& a = stats[static_cast<size_t> (programAt[static_cast<size_t> (worstAt - 1)])];
+    const auto& c = stats[static_cast<size_t> (programAt[static_cast<size_t> (worstAt)])];
+    std::printf ("    %d switches; largest step in a switch window %.4f; worst ratio to the surrounding signal %.3f (%s -> %s)\n",
+                 (blocks - 1) / every, rawMax, worst, a.name.c_str(), c.name.c_str());
+    CHECK (worst < 1.25, "preset switch click: %.3fx the surrounding steps (%s -> %s)", worst, a.name.c_str(), c.name.c_str());
+    return worst;
+}
+
+//==================================================================================================
+static bool writeTestWav (const juce::File& file, int frames)
+{
+    // `frames` single cycles of 2048 samples: a sine that gains odd harmonics frame by frame
+    juce::AudioBuffer<float> data (1, frames * 2048);
+    for (int f = 0; f < frames; ++f)
+        for (int i = 0; i < 2048; ++i)
+        {
+            double v = 0.0;
+            for (int h = 1; h <= 1 + 2 * f; h += 2)
+                v += std::sin (juce::MathConstants<double>::twoPi * h * i / 2048.0) / h;
+            data.setSample (0, f * 2048 + i, static_cast<float> (0.6 * v));
+        }
+    file.deleteFile();
+    juce::WavAudioFormat wav;
+    std::unique_ptr<juce::OutputStream> stream = std::make_unique<juce::FileOutputStream> (file);
+    const auto options = juce::AudioFormatWriterOptions{}.withSampleRate (48000.0).withNumChannels (1).withBitsPerSample (24);
+    auto writer = wav.createWriterFor (stream, options);
+    return writer != nullptr && writer->writeFromAudioSampleBuffer (data, 0, data.getNumSamples());
+}
+
+struct ImportTiming { double requestMs, readyMs, messageLoopMaxGapMs; int messageCallbacks; };
+
+static ImportTiming testAsyncImport (anode::AnodeAudioProcessor& p, const juce::File& wav)
+{
+    section ("Async .wav import: the request returns at once, the message thread keeps running");
+    ImportTiming t {};
+
+    // a "UI" tick every 2 ms on the message thread, to see whether it ever stalls
+    std::vector<double> ticks;
+    const auto start = Clock::now();
+    std::function<void()> tick;
+    std::atomic<bool> stop { false };
+    tick = [&]
+    {
+        ticks.push_back (msSince (start));
+        if (! stop.load())
+            juce::Timer::callAfterDelay (2, tick);
+    };
+    tick();
+
+    const auto r0 = Clock::now();
+    p.requestWavetableFile (1, wav);
+    t.requestMs = msSince (r0);
+
+    const auto w0 = Clock::now();
+    while (p.isImportRunning() && msSince (w0) < 10000.0)
+        juce::MessageManager::getInstance()->runDispatchLoopUntil (1); // the editor's timer would apply it
+    t.readyMs = msSince (w0);
+    stop = true;
+    juce::MessageManager::getInstance()->runDispatchLoopUntil (10);
+
+    double gap = 0.0;
+    for (size_t i = 1; i < ticks.size(); ++i)
+        gap = std::max (gap, ticks[i] - ticks[i - 1]);
+    t.messageLoopMaxGapMs = gap;
+    t.messageCallbacks = static_cast<int> (ticks.size());
+
+    std::printf ("    requestWavetableFile() returned after %.3f ms; table applied after %.1f ms\n", t.requestMs, t.readyMs);
+    std::printf ("    message thread meanwhile: %d timer callbacks, largest gap %.1f ms (2 ms timer)\n", t.messageCallbacks, gap);
+    std::printf ("    status: \"%s\", OSC B table: \"%s\"\n", p.getImportStatus().toRawUTF8(), p.getTableName (1).toRawUTF8());
+    CHECK (t.requestMs < 5.0, "the request blocked the caller for %.1f ms", t.requestMs);
+    CHECK (! p.isImportRunning(), "import did not finish");
+    CHECK (p.getTableName (1) == wav.getFileNameWithoutExtension(), "user table not installed");
+    CHECK (juce::roundToInt (p.plain (anode::Pid::bTable)) == anode::kUserTableIndex, "table parameter not switched to User WAV");
+    return t;
+}
+
+//==================================================================================================
+struct RoundTrip { double maxDiff; bool tableRestored; size_t stateBytes; };
+
+static RoundTrip testStateRoundTrip (anode::AnodeAudioProcessor& a)
+{
+    section ("Project state round trip: parameters + embedded user .wav -> fresh processor -> identical audio");
+    // a few non-default parameters on top of the preset
+    auto set = [&] (anode::Pid id, float v) { auto* q = a.param (id); q->setValueNotifyingHost (q->convertTo0to1 (v)); };
+    set (anode::Pid::bPos, 0.4f);
+    set (anode::Pid::bLevel, 0.8f);
+    set (anode::Pid::fltCutoff, 3500.0f);
+    set (anode::Pid::voiceMode, 2.0f);
+    set (anode::Pid::glide, 0.08f);
+    set (anode::Pid::bend, 12.0f);
+    set (anode::Pid::thOs, 2.0f);
+
+    juce::MemoryBlock state;
+    a.getStateInformation (state);
+
+    anode::AnodeAudioProcessor b;
+    b.setStateInformation (state.getData(), static_cast<int> (state.getSize()));
+
+    RoundTrip r {};
+    r.stateBytes = state.getSize();
+    r.tableRestored = b.getTableName (1) == a.getTableName (1) && b.getDisplayFrames (1) == a.getDisplayFrames (1);
+
+    // Normalised values are compared with a 1e-6 tolerance: APVTS stores plain values, and the
+    // float log mappings do not round-trip bit-exactly (measured: up to ~1.2e-7, e.g. amp_d).
+    int mismatched = 0;
+    double worstParam = 0.0;
+    for (int i = 0; i < anode::kNumParams; ++i)
+    {
+        auto* pa = a.param (static_cast<anode::Pid> (i));
+        auto* pb = b.param (static_cast<anode::Pid> (i));
+        const double d = std::abs (static_cast<double> (pa->getValue()) - pb->getValue());
+        worstParam = std::max (worstParam, d);
+        if (d > 1.0e-6)
+        {
+            ++mismatched;
+            std::printf ("    differs: %s  a = %.9g (%s), b = %.9g (%s)\n", anode::kParamIds[i], pa->getValue(),
+                         pa->getCurrentValueAsText().toRawUTF8(), pb->getValue(), pb->getCurrentValueAsText().toRawUTF8());
+        }
+    }
+
+    // same MIDI phrase through both, each from a freshly prepared engine
+    auto phrase = [] (int block, juce::MidiBuffer& m)
+    {
+        if (block == 0)  m.addEvent (juce::MidiMessage::noteOn (1, 48, 0.9f), 17);
+        if (block == 20) m.addEvent (juce::MidiMessage::noteOn (1, 55, 0.7f), 300);  // legato glide
+        if (block == 40) m.addEvent (juce::MidiMessage::pitchWheel (1, 12000), 0);
+        if (block == 60) m.addEvent (juce::MidiMessage::noteOff (1, 55), 0);
+        if (block == 80) m.addEvent (juce::MidiMessage::noteOff (1, 48), 0);
+    };
+    a.prepareToPlay (kRate, kBlock);
+    b.prepareToPlay (kRate, kBlock);
+    std::vector<float> ra, rb;
+    const auto la = render (a, 140, phrase, &ra);
+    const auto lb = render (b, 140, phrase, &rb);
+
+    double diff = 0.0, peak = 0.0;
+    for (size_t i = 0; i < la.size(); ++i)
+    {
+        diff = std::max ({ diff, static_cast<double> (std::abs (la[i] - lb[i])), static_cast<double> (std::abs (ra[i] - rb[i])) });
+        peak = std::max (peak, static_cast<double> (std::abs (la[i])));
+    }
+    r.maxDiff = diff;
+
+    std::printf ("    state: %zu bytes (XML, user table base64-embedded); parameters differing by > 1e-6 after load: %d of %d"
+                 " (largest normalised difference %.3g)\n", r.stateBytes, mismatched, anode::kNumParams, worstParam);
+    std::printf ("    user table restored (name + all display frames equal): %s (\"%s\")\n", r.tableRestored ? "yes" : "NO", b.getTableName (1).toRawUTF8());
+    std::printf ("    3 s phrase (legato, glide, pitch bend +-12): largest |a - b| = %.3g (output peak %.3f)\n", diff, peak);
+    CHECK (mismatched == 0, "%d parameters differ after the round trip", mismatched);
+    CHECK (r.tableRestored, "embedded user wavetable not restored");
+    CHECK (peak > 0.01, "the phrase rendered silence (peak %.4f)", peak);
+    CHECK (diff <= 1.0e-6, "restored processor renders differently (max diff %.3g)", diff);
+    return r;
+}
+
+//==================================================================================================
+int main (int argc, char** argv)
+{
+    juce::ScopedJuceInitialiser_GUI juce;
+    const juce::File resultsDir = juce::File::getCurrentWorkingDirectory().getChildFile (argc > 1 ? argv[1] : ".");
+    resultsDir.createDirectory();
+    std::printf ("Anode plug-in tests (JUCE %s)\n", juce::SystemStats::getJUCEVersion().toRawUTF8());
+
+    const auto stats = testPresetAudit (resultsDir);
+    const double switchRatio = testFastPresetSwitching (stats);
+
+    const auto wav = juce::File::getSpecialLocation (juce::File::tempDirectory).getChildFile ("anode_test_table.wav");
+    CHECK (writeTestWav (wav, 8), "could not write the test .wav");
+
+    anode::AnodeAudioProcessor a;
+    a.setCurrentProgram (4); // Vowel Pad
+    a.prepareToPlay (kRate, kBlock);
+    const auto timing = testAsyncImport (a, wav);
+    const auto trip = testStateRoundTrip (a);
+    wav.deleteFile();
+
+    std::ofstream json (resultsDir.getChildFile ("plugin_tests.json").getFullPathName().toStdString());
+    json << "{\n  \"fast_preset_switch_worst_ratio\": " << switchRatio
+         << ",\n  \"async_import\": {\"request_ms\": " << timing.requestMs << ", \"applied_after_ms\": " << timing.readyMs
+         << ", \"message_thread_max_gap_ms\": " << timing.messageLoopMaxGapMs << ", \"message_callbacks\": " << timing.messageCallbacks << "}"
+         << ",\n  \"state_round_trip\": {\"state_bytes\": " << trip.stateBytes << ", \"user_table_restored\": " << (trip.tableRestored ? "true" : "false")
+         << ", \"max_abs_diff\": " << trip.maxDiff << "}\n}\n";
+
+    std::printf ("\n%d checks, %d failed\n", gChecks, gFailures);
+    return gFailures == 0 ? 0 : 1;
+}

@@ -1,0 +1,1140 @@
+
+    AU Validation Tool
+    Version: 1.10.0 
+    Copyright 2003-2019, Apple Inc. All Rights Reserved.
+    Specify -h (-help) for command options
+
+--------------------------------------------------
+VALIDATING AUDIO UNIT: 'aumu' - 'Ande' - 'Ozda'
+--------------------------------------------------
+Manufacturer String: Ozda
+AudioUnit Name: Anode
+Component Version: 1.1.0 (0x10100)
+
+* * PASS
+--------------------------------------------------
+TESTING OPEN TIMES:
+COLD:
+Time to open AudioUnit:         310.686 ms
+WARM:
+Time to open AudioUnit:         0.384  ms
+This AudioUnit is a version 2 implementation.
+FIRST TIME:
+Time for initialization:        0.020 ms
+
+* * PASS
+--------------------------------------------------
+VERIFYING DEFAULT SCOPE FORMATS:
+Input Scope Bus Configuration:
+ Default Bus Count:0
+
+Output Scope Bus Configuration:
+ Default Bus Count:1
+    Bus Name: Output
+    Default Format: AudioStreamBasicDescription:  2 ch,  44100 Hz, Float32, deinterleaved
+    Has Channel Layouts: 0x650002 0x660002 0x670002 0x6A0002 
+    Default Layout:
+	Tag=0x650002, Num Chan Descs=0
+
+* * PASS
+--------------------------------------------------
+VERIFYING REQUIRED PROPERTIES:
+
+* * PASS
+--------------------------------------------------
+VERIFYING RECOMMENDED PROPERTIES:
+  VERIFYING PROPERTY: Latency
+    PASS
+
+* * PASS
+--------------------------------------------------
+VERIFYING OPTIONAL PROPERTIES:
+  VERIFYING PROPERTY: Tail Time
+    PASS
+  VERIFYING PROPERTY: Bypass Effect
+    PASS
+
+* * PASS
+--------------------------------------------------
+VERIFYING SPECIAL PROPERTIES:
+
+VERIFYING CUSTOM UI
+Cocoa Views Available: 1
+  JUCE_AUCocoaViewClass_12eae8e85ffe8a9e
+    PASS
+
+HAS FACTORY PRESETS
+    ID:   0    Name: Init
+    ID:   1    Name: Anode Supersaw
+    ID:   2    Name: Tube Reese Bass
+    ID:   3    Name: Glass Keys
+    ID:   4    Name: Vowel Pad
+    ID:   5    Name: Sync Lead
+    ID:   6    Name: PWM Strings
+    ID:   7    Name: Fold Pluck
+    ID:   8    Name: Harmonic Organ
+    ID:   9    Name: Wobble Bass 1/8
+    ID:  10    Name: Tape Choir
+    ID:  11    Name: Mirror Bell
+    ID:  12    Name: Acid Squelch
+    ID:  13    Name: Dust Noise Sweep
+    ID:  14    Name: Analog Brass
+    ID:  15    Name: Thermion Drive Demo
+    ID:  16    Name: Sub 808
+
+VERIFYING CLASS INFO
+    PASS
+
+TESTING HOST CALLBACKS
+    PASS
+
+* * PASS
+--------------------------------------------------
+PUBLISHED PARAMETER INFO:
+
+# # # 94 Global Scope Parameters:
+Parameter ID:2984573
+Name: Osc A On
+Parameter Type: Boolean
+Values: Minimum = Off, Default = On, Maximum = On
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:3014364
+Name: Osc B On
+Parameter Type: Boolean
+Values: Minimum = Off, Default = Off, Maximum = On
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:3952747
+Name: Filter Type
+Parameter Type: Indexed
+Values: Minimum = LP 12, Default = LP 24, Maximum = HP 12
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+Parameter has Value Strings
+Num Strings = 4
+Value: 0,  String: LP 12
+Value: 1,  String: LP 24
+Value: 2,  String: BP 12
+Value: 3,  String: HP 12
+  -parameter PASS
+
+Parameter ID:92521538
+Name: Osc A Octave
+Parameter Type: Generic
+Values: Minimum = -3, Default = 0, Maximum = 3
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:92522431
+Name: Osc A Pan
+Parameter Type: Generic
+Values: Minimum = 100 L, Default = C, Maximum = 100 R
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:92522870
+Name: Osc A WT Pos
+Parameter Type: Generic
+Values: Minimum = 0 %, Default = 0 %, Maximum = 100 %
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:92527634
+Name: Osc A Unison
+Parameter Type: Generic
+Values: Minimum = 1, Default = 1, Maximum = 7
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:92939430
+Name: Amp Attack
+Parameter Type: Generic
+Values: Minimum = 0 ms, Default = 3 ms, Maximum = 10.00 s
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:92939433
+Name: Amp Decay
+Parameter Type: Generic
+Values: Minimum = 5 ms, Default = 400 ms, Maximum = 10.00 s
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:92939447
+Name: Amp Release
+Parameter Type: Generic
+Values: Minimum = 5 ms, Default = 350 ms, Maximum = 15.00 s
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:92939448
+Name: Amp Sustain
+Parameter Type: Generic
+Values: Minimum = 0 %, Default = 80 %, Maximum = 100 %
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:93445059
+Name: Osc B Octave
+Parameter Type: Generic
+Values: Minimum = -3, Default = 0, Maximum = 3
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:93445952
+Name: Osc B Pan
+Parameter Type: Generic
+Values: Minimum = 100 L, Default = C, Maximum = 100 R
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:93446391
+Name: Osc B WT Pos
+Parameter Type: Generic
+Values: Minimum = 0 %, Default = 0 %, Maximum = 100 %
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:93451155
+Name: Osc B Unison
+Parameter Type: Generic
+Values: Minimum = 1, Default = 1, Maximum = 7
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:98444197
+Name: Glide
+Parameter Type: Generic
+Values: Minimum = 0 ms, Default = 0 ms, Maximum = 2.00 s
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:107544185
+Name: Filter Drive
+Parameter Type: Generic
+Values: Minimum = 0 %, Default = 0 %, Maximum = 100 %
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:110321546
+Name: Thermion On
+Parameter Type: Boolean
+Values: Minimum = Off, Default = On, Maximum = On
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:110321551
+Name: Oversampling
+Parameter Type: Indexed
+Values: Minimum = 1x, Default = 4x, Maximum = 8x
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+Parameter has Value Strings
+Num Strings = 3
+Value: 0,  String: 1x
+Value: 1,  String: 4x
+Value: 2,  String: 8x
+  -parameter PASS
+
+Parameter ID:113126854
+Name: Stereo Width
+Parameter Type: Generic
+Values: Minimum = 0 %, Default = 100 %, Maximum = 200 %
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:279280289
+Name: Sub Octave
+Parameter Type: Indexed
+Values: Minimum = -1 Oct, Default = -1 Oct, Maximum = -2 Oct
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+Parameter has Value Strings
+Num Strings = 2
+Value: 0,  String: -1 Oct
+Value: 1,  String: -2 Oct
+  -parameter PASS
+
+Parameter ID:298360675
+Name: Osc B Warp Amount
+Parameter Type: Generic
+Values: Minimum = 0 %, Default = 0 %, Maximum = 100 %
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:369987190
+Name: Osc B Detune
+Parameter Type: Generic
+Values: Minimum = 0 %, Default = 25 %, Maximum = 100 %
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:589532849
+Name: LFO 2 Retrigger
+Parameter Type: Boolean
+Values: Minimum = Off, Default = On, Maximum = On
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:632422544
+Name: Voice Mode
+Parameter Type: Indexed
+Values: Minimum = Poly, Default = Poly, Maximum = Legato
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+Parameter has Value Strings
+Num Strings = 3
+Value: 0,  String: Poly
+Value: 1,  String: Mono
+Value: 2,  String: Legato
+  -parameter PASS
+
+Parameter ID:654551662
+Name: LFO 1 Division
+Parameter Type: Indexed
+Values: Minimum = 8 bars, Default = 1/4, Maximum = 1/32
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+Parameter has Value Strings
+Num Strings = 15
+Value: 0,  String: 8 bars
+Value: 1,  String: 4 bars
+Value: 2,  String: 2 bars
+Value: 3,  String: 1 bar
+Value: 4,  String: 1/2
+Value: 5,  String: 1/4.
+Value: 6,  String: 1/2T
+Value: 7,  String: 1/4
+Value: 8,  String: 1/8.
+Value: 9,  String: 1/4T
+Value: 10,  String: 1/8
+Value: 11,  String: 1/8T
+Value: 12,  String: 1/16
+Value: 13,  String: 1/16T
+Value: 14,  String: 1/32
+  -parameter PASS
+
+Parameter ID:655475183
+Name: LFO 2 Division
+Parameter Type: Indexed
+Values: Minimum = 8 bars, Default = 1/4, Maximum = 1/32
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+Parameter has Value Strings
+Num Strings = 15
+Value: 0,  String: 8 bars
+Value: 1,  String: 4 bars
+Value: 2,  String: 2 bars
+Value: 3,  String: 1 bar
+Value: 4,  String: 1/2
+Value: 5,  String: 1/4.
+Value: 6,  String: 1/2T
+Value: 7,  String: 1/4
+Value: 8,  String: 1/8.
+Value: 9,  String: 1/4T
+Value: 10,  String: 1/8
+Value: 11,  String: 1/8T
+Value: 12,  String: 1/16
+Value: 13,  String: 1/16T
+Value: 14,  String: 1/32
+  -parameter PASS
+
+Parameter ID:712748415
+Name: LFO 2 Shape
+Parameter Type: Indexed
+Values: Minimum = Sine, Default = Sine, Maximum = S&H
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+Parameter has Value Strings
+Num Strings = 6
+Value: 0,  String: Sine
+Value: 1,  String: Triangle
+Value: 2,  String: Saw Up
+Value: 3,  String: Saw Down
+Value: 4,  String: Square
+Value: 5,  String: S&H
+  -parameter PASS
+
+Parameter ID:720421592
+Name: Osc A Fine
+Parameter Type: Generic
+Values: Minimum = -100 ct, Default = 0 ct, Maximum = 100 ct
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:720805004
+Name: Osc A Semi
+Parameter Type: Generic
+Values: Minimum = -12, Default = 0, Maximum = 12
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:720920486
+Name: Osc A Warp
+Parameter Type: Indexed
+Values: Minimum = Off, Default = Off, Maximum = Asym
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+Parameter has Value Strings
+Num Strings = 5
+Value: 0,  String: Off
+Value: 1,  String: Bend
+Value: 2,  String: Sync
+Value: 3,  String: Mirror
+Value: 4,  String: Asym
+  -parameter PASS
+
+Parameter ID:737210490
+Name: Chorus Rate
+Parameter Type: Generic
+Values: Minimum = 0.05 Hz, Default = 0.40 Hz, Maximum = 5.00 Hz
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:749050743
+Name: Osc B Fine
+Parameter Type: Generic
+Values: Minimum = -100 ct, Default = 0 ct, Maximum = 100 ct
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:749434155
+Name: Osc B Semi
+Parameter Type: Generic
+Values: Minimum = -12, Default = 0, Maximum = 12
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:749549637
+Name: Osc B Warp
+Parameter Type: Indexed
+Values: Minimum = Off, Default = Off, Maximum = Asym
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+Parameter has Value Strings
+Num Strings = 5
+Value: 0,  String: Off
+Value: 1,  String: Bend
+Value: 2,  String: Sync
+Value: 3,  String: Mirror
+Value: 4,  String: Asym
+  -parameter PASS
+
+Parameter ID:774660503
+Name: Osc A Detune
+Parameter Type: Generic
+Values: Minimum = 0 %, Default = 25 %, Maximum = 100 %
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:785786754
+Name: Chorus Mix
+Parameter Type: Generic
+Values: Minimum = 0 %, Default = 0 %, Maximum = 100 %
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:791917988
+Name: Thermion Bias
+Parameter Type: Generic
+Values: Minimum = -100 %, Default = 0 %, Maximum = +100 %
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:792446989
+Name: Thermion Tape
+Parameter Type: Generic
+Values: Minimum = 0 %, Default = 30 %, Maximum = 100 %
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:863662630
+Name: Osc A Level
+Parameter Type: Generic
+Values: Minimum = 0 %, Default = 75 %, Maximum = 100 %
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:870912624
+Name: Osc A Table
+Parameter Type: Indexed
+Values: Minimum = Basic Shapes, Default = Basic Shapes, Maximum = User WAV
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+Parameter has Value Strings
+Num Strings = 9
+Value: 0,  String: Basic Shapes
+Value: 1,  String: PWM
+Value: 2,  String: Saw Sync
+Value: 3,  String: Harmonic Sweep
+Value: 4,  String: FM Glass
+Value: 5,  String: Vowel Formants
+Value: 6,  String: Sine Fold
+Value: 7,  String: Thermion Tube
+Value: 8,  String: User WAV
+  -parameter PASS
+
+Parameter ID:873923688
+Name: Osc A Width
+Parameter Type: Generic
+Values: Minimum = 0 %, Default = 60 %, Maximum = 100 %
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:875980624
+Name: Filter On
+Parameter Type: Boolean
+Values: Minimum = Off, Default = On, Maximum = On
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:929260543
+Name: Thermion Drive
+Parameter Type: Generic
+Values: Minimum = 0.0 dB, Default = 6.0 dB, Maximum = 36.0 dB
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:964158115
+Name: LFO 1 Rate
+Parameter Type: Generic
+Values: Minimum = 0.01 Hz, Default = 2.00 Hz, Maximum = 30 Hz
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:964210782
+Name: LFO 1 Sync
+Parameter Type: Boolean
+Values: Minimum = Off, Default = Off, Maximum = On
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:992787266
+Name: LFO 2 Rate
+Parameter Type: Generic
+Values: Minimum = 0.01 Hz, Default = 0.50 Hz, Maximum = 30 Hz
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:992839933
+Name: LFO 2 Sync
+Parameter Type: Boolean
+Values: Minimum = Off, Default = Off, Maximum = On
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:994206162
+Name: LFO 1 Retrigger
+Parameter Type: Boolean
+Values: Minimum = Off, Default = On, Maximum = On
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:1021273197
+Name: Mod 1 Amount
+Parameter Type: Generic
+Values: Minimum = -100 %, Default = 0 %, Maximum = +100 %
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:1021276266
+Name: Mod 1 Destination
+Parameter Type: Indexed
+Values: Minimum = -, Default = -, Maximum = LFO2 Rate
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+Parameter has Value Strings
+Num Strings = 20
+Value: 0,  String: -
+Value: 1,  String: A WT Pos
+Value: 2,  String: A Pitch
+Value: 3,  String: A Warp
+Value: 4,  String: A Level
+Value: 5,  String: A Pan
+Value: 6,  String: B WT Pos
+Value: 7,  String: B Pitch
+Value: 8,  String: B Warp
+Value: 9,  String: B Level
+Value: 10,  String: B Pan
+Value: 11,  String: Detune
+Value: 12,  String: Sub Level
+Value: 13,  String: Noise Level
+Value: 14,  String: Cutoff
+Value: 15,  String: Resonance
+Value: 16,  String: Flt Drive
+Value: 17,  String: Amp
+Value: 18,  String: LFO1 Rate
+Value: 19,  String: LFO2 Rate
+  -parameter PASS
+
+Parameter ID:1021290633
+Name: Mod 1 Source
+Parameter Type: Indexed
+Values: Minimum = -, Default = -, Maximum = Random
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+Parameter has Value Strings
+Num Strings = 10
+Value: 0,  String: -
+Value: 1,  String: LFO 1
+Value: 2,  String: LFO 2
+Value: 3,  String: Mod Env
+Value: 4,  String: Amp Env
+Value: 5,  String: Velocity
+Value: 6,  String: Note
+Value: 7,  String: Mod Wheel
+Value: 8,  String: Aftertouch
+Value: 9,  String: Random
+  -parameter PASS
+
+Parameter ID:1022196718
+Name: Mod 2 Amount
+Parameter Type: Generic
+Values: Minimum = -100 %, Default = 0 %, Maximum = +100 %
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:1022199787
+Name: Mod 2 Destination
+Parameter Type: Indexed
+Values: Minimum = -, Default = -, Maximum = LFO2 Rate
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+Parameter has Value Strings
+Num Strings = 20
+Value: 0,  String: -
+Value: 1,  String: A WT Pos
+Value: 2,  String: A Pitch
+Value: 3,  String: A Warp
+Value: 4,  String: A Level
+Value: 5,  String: A Pan
+Value: 6,  String: B WT Pos
+Value: 7,  String: B Pitch
+Value: 8,  String: B Warp
+Value: 9,  String: B Level
+Value: 10,  String: B Pan
+Value: 11,  String: Detune
+Value: 12,  String: Sub Level
+Value: 13,  String: Noise Level
+Value: 14,  String: Cutoff
+Value: 15,  String: Resonance
+Value: 16,  String: Flt Drive
+Value: 17,  String: Amp
+Value: 18,  String: LFO1 Rate
+Value: 19,  String: LFO2 Rate
+  -parameter PASS
+
+Parameter ID:1022214154
+Name: Mod 2 Source
+Parameter Type: Indexed
+Values: Minimum = -, Default = -, Maximum = Random
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+Parameter has Value Strings
+Num Strings = 10
+Value: 0,  String: -
+Value: 1,  String: LFO 1
+Value: 2,  String: LFO 2
+Value: 3,  String: Mod Env
+Value: 4,  String: Amp Env
+Value: 5,  String: Velocity
+Value: 6,  String: Note
+Value: 7,  String: Mod Wheel
+Value: 8,  String: Aftertouch
+Value: 9,  String: Random
+  -parameter PASS
+
+Parameter ID:1022624711
+Name: OS Filter
+Parameter Type: Indexed
+Values: Minimum = Low Latency (IIR), Default = Low Latency (IIR), Maximum = Linear Phase (FIR)
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+Parameter has Value Strings
+Num Strings = 2
+Value: 0,  String: Low Latency (IIR)
+Value: 1,  String: Linear Phase (FIR)
+  -parameter PASS
+
+Parameter ID:1023120239
+Name: Mod 3 Amount
+Parameter Type: Generic
+Values: Minimum = -100 %, Default = 0 %, Maximum = +100 %
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:1023123308
+Name: Mod 3 Destination
+Parameter Type: Indexed
+Values: Minimum = -, Default = -, Maximum = LFO2 Rate
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+Parameter has Value Strings
+Num Strings = 20
+Value: 0,  String: -
+Value: 1,  String: A WT Pos
+Value: 2,  String: A Pitch
+Value: 3,  String: A Warp
+Value: 4,  String: A Level
+Value: 5,  String: A Pan
+Value: 6,  String: B WT Pos
+Value: 7,  String: B Pitch
+Value: 8,  String: B Warp
+Value: 9,  String: B Level
+Value: 10,  String: B Pan
+Value: 11,  String: Detune
+Value: 12,  String: Sub Level
+Value: 13,  String: Noise Level
+Value: 14,  String: Cutoff
+Value: 15,  String: Resonance
+Value: 16,  String: Flt Drive
+Value: 17,  String: Amp
+Value: 18,  String: LFO1 Rate
+Value: 19,  String: LFO2 Rate
+  -parameter PASS
+
+Parameter ID:1023137675
+Name: Mod 3 Source
+Parameter Type: Indexed
+Values: Minimum = -, Default = -, Maximum = Random
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+Parameter has Value Strings
+Num Strings = 10
+Value: 0,  String: -
+Value: 1,  String: LFO 1
+Value: 2,  String: LFO 2
+Value: 3,  String: Mod Env
+Value: 4,  String: Amp Env
+Value: 5,  String: Velocity
+Value: 6,  String: Note
+Value: 7,  String: Mod Wheel
+Value: 8,  String: Aftertouch
+Value: 9,  String: Random
+  -parameter PASS
+
+Parameter ID:1024043760
+Name: Mod 4 Amount
+Parameter Type: Generic
+Values: Minimum = -100 %, Default = 0 %, Maximum = +100 %
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:1024046829
+Name: Mod 4 Destination
+Parameter Type: Indexed
+Values: Minimum = -, Default = -, Maximum = LFO2 Rate
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+Parameter has Value Strings
+Num Strings = 20
+Value: 0,  String: -
+Value: 1,  String: A WT Pos
+Value: 2,  String: A Pitch
+Value: 3,  String: A Warp
+Value: 4,  String: A Level
+Value: 5,  String: A Pan
+Value: 6,  String: B WT Pos
+Value: 7,  String: B Pitch
+Value: 8,  String: B Warp
+Value: 9,  String: B Level
+Value: 10,  String: B Pan
+Value: 11,  String: Detune
+Value: 12,  String: Sub Level
+Value: 13,  String: Noise Level
+Value: 14,  String: Cutoff
+Value: 15,  String: Resonance
+Value: 16,  String: Flt Drive
+Value: 17,  String: Amp
+Value: 18,  String: LFO1 Rate
+Value: 19,  String: LFO2 Rate
+  -parameter PASS
+
+Parameter ID:1024061196
+Name: Mod 4 Source
+Parameter Type: Indexed
+Values: Minimum = -, Default = -, Maximum = Random
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+Parameter has Value Strings
+Num Strings = 10
+Value: 0,  String: -
+Value: 1,  String: LFO 1
+Value: 2,  String: LFO 2
+Value: 3,  String: Mod Env
+Value: 4,  String: Amp Env
+Value: 5,  String: Velocity
+Value: 6,  String: Note
+Value: 7,  String: Mod Wheel
+Value: 8,  String: Aftertouch
+Value: 9,  String: Random
+  -parameter PASS
+
+Parameter ID:1024967281
+Name: Mod 5 Amount
+Parameter Type: Generic
+Values: Minimum = -100 %, Default = 0 %, Maximum = +100 %
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:1024970350
+Name: Mod 5 Destination
+Parameter Type: Indexed
+Values: Minimum = -, Default = -, Maximum = LFO2 Rate
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+Parameter has Value Strings
+Num Strings = 20
+Value: 0,  String: -
+Value: 1,  String: A WT Pos
+Value: 2,  String: A Pitch
+Value: 3,  String: A Warp
+Value: 4,  String: A Level
+Value: 5,  String: A Pan
+Value: 6,  String: B WT Pos
+Value: 7,  String: B Pitch
+Value: 8,  String: B Warp
+Value: 9,  String: B Level
+Value: 10,  String: B Pan
+Value: 11,  String: Detune
+Value: 12,  String: Sub Level
+Value: 13,  String: Noise Level
+Value: 14,  String: Cutoff
+Value: 15,  String: Resonance
+Value: 16,  String: Flt Drive
+Value: 17,  String: Amp
+Value: 18,  String: LFO1 Rate
+Value: 19,  String: LFO2 Rate
+  -parameter PASS
+
+Parameter ID:1024984717
+Name: Mod 5 Source
+Parameter Type: Indexed
+Values: Minimum = -, Default = -, Maximum = Random
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+Parameter has Value Strings
+Num Strings = 10
+Value: 0,  String: -
+Value: 1,  String: LFO 1
+Value: 2,  String: LFO 2
+Value: 3,  String: Mod Env
+Value: 4,  String: Amp Env
+Value: 5,  String: Velocity
+Value: 6,  String: Note
+Value: 7,  String: Mod Wheel
+Value: 8,  String: Aftertouch
+Value: 9,  String: Random
+  -parameter PASS
+
+Parameter ID:1025890802
+Name: Mod 6 Amount
+Parameter Type: Generic
+Values: Minimum = -100 %, Default = 0 %, Maximum = +100 %
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:1025893871
+Name: Mod 6 Destination
+Parameter Type: Indexed
+Values: Minimum = -, Default = -, Maximum = LFO2 Rate
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+Parameter has Value Strings
+Num Strings = 20
+Value: 0,  String: -
+Value: 1,  String: A WT Pos
+Value: 2,  String: A Pitch
+Value: 3,  String: A Warp
+Value: 4,  String: A Level
+Value: 5,  String: A Pan
+Value: 6,  String: B WT Pos
+Value: 7,  String: B Pitch
+Value: 8,  String: B Warp
+Value: 9,  String: B Level
+Value: 10,  String: B Pan
+Value: 11,  String: Detune
+Value: 12,  String: Sub Level
+Value: 13,  String: Noise Level
+Value: 14,  String: Cutoff
+Value: 15,  String: Resonance
+Value: 16,  String: Flt Drive
+Value: 17,  String: Amp
+Value: 18,  String: LFO1 Rate
+Value: 19,  String: LFO2 Rate
+  -parameter PASS
+
+Parameter ID:1025908238
+Name: Mod 6 Source
+Parameter Type: Indexed
+Values: Minimum = -, Default = -, Maximum = Random
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+Parameter has Value Strings
+Num Strings = 10
+Value: 0,  String: -
+Value: 1,  String: LFO 1
+Value: 2,  String: LFO 2
+Value: 3,  String: Mod Env
+Value: 4,  String: Amp Env
+Value: 5,  String: Velocity
+Value: 6,  String: Note
+Value: 7,  String: Mod Wheel
+Value: 8,  String: Aftertouch
+Value: 9,  String: Random
+  -parameter PASS
+
+Parameter ID:1066216034
+Name: Master
+Parameter Type: Generic
+Values: Minimum = -36.0 dB, Default = -6.0 dB, Maximum = 6.0 dB
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:1069762882
+Name: Mod Attack
+Parameter Type: Generic
+Values: Minimum = 0 ms, Default = 5 ms, Maximum = 10.00 s
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:1069762885
+Name: Mod Decay
+Parameter Type: Generic
+Values: Minimum = 5 ms, Default = 500 ms, Maximum = 10.00 s
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:1069762899
+Name: Mod Release
+Parameter Type: Generic
+Values: Minimum = 5 ms, Default = 400 ms, Maximum = 15.00 s
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:1069762900
+Name: Mod Sustain
+Parameter Type: Generic
+Values: Minimum = 0 %, Default = 0 %, Maximum = 100 %
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:1160848606
+Name: Cutoff
+Parameter Type: Generic
+Values: Minimum = 20 Hz, Default = 9.00 kHz, Maximum = 20.00 kHz
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:1255935038
+Name: Sub On
+Parameter Type: Boolean
+Values: Minimum = Off, Default = Off, Maximum = On
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:1267986082
+Name: Velocity
+Parameter Type: Generic
+Values: Minimum = 0 %, Default = 50 %, Maximum = 100 %
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:1272482321
+Name: Thermion Mix
+Parameter Type: Generic
+Values: Minimum = 0 %, Default = 100 %, Maximum = 100 %
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:1279638820
+Name: Noise On
+Parameter Type: Boolean
+Values: Minimum = Off, Default = Off, Maximum = On
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:1336493441
+Name: Voices
+Parameter Type: Generic
+Values: Minimum = 1, Default = 12, Maximum = 12
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:1365875305
+Name: Chorus Depth
+Parameter Type: Generic
+Values: Minimum = 0 %, Default = 50 %, Maximum = 100 %
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:1372412791
+Name: Noise Tone
+Parameter Type: Generic
+Values: Minimum = 200 Hz, Default = 9.00 kHz, Maximum = 20.00 kHz
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:1372422463
+Name: Noise Type
+Parameter Type: Indexed
+Values: Minimum = White, Default = White, Maximum = Pink
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+Parameter has Value Strings
+Num Strings = 2
+Value: 0,  String: White
+Value: 1,  String: Pink
+  -parameter PASS
+
+Parameter ID:1385586076
+Name: Filter Env
+Parameter Type: Generic
+Values: Minimum = -100 %, Default = 0 %, Maximum = +100 %
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:1385591566
+Name: Keytrack
+Parameter Type: Generic
+Values: Minimum = 0 %, Default = 30 %, Maximum = 100 %
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:1385598287
+Name: Resonance
+Parameter Type: Generic
+Values: Minimum = 0 %, Default = 15 %, Maximum = 100 %
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:1734928927
+Name: Noise Level
+Parameter Type: Generic
+Values: Minimum = 0 %, Default = 20 %, Maximum = 100 %
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:1751166311
+Name: Osc B Level
+Parameter Type: Generic
+Values: Minimum = 0 %, Default = 60 %, Maximum = 100 %
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:1758416305
+Name: Osc B Table
+Parameter Type: Indexed
+Values: Minimum = Basic Shapes, Default = Saw Sync, Maximum = User WAV
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+Parameter has Value Strings
+Num Strings = 9
+Value: 0,  String: Basic Shapes
+Value: 1,  String: PWM
+Value: 2,  String: Saw Sync
+Value: 3,  String: Harmonic Sweep
+Value: 4,  String: FM Glass
+Value: 5,  String: Vowel Formants
+Value: 6,  String: Sine Fold
+Value: 7,  String: Thermion Tube
+Value: 8,  String: User WAV
+  -parameter PASS
+
+Parameter ID:1761427369
+Name: Osc B Width
+Parameter Type: Generic
+Values: Minimum = 0 %, Default = 60 %, Maximum = 100 %
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:1972728382
+Name: LFO 1 Shape
+Parameter Type: Indexed
+Values: Minimum = Sine, Default = Sine, Maximum = S&H
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+Parameter has Value Strings
+Num Strings = 6
+Value: 0,  String: Sine
+Value: 1,  String: Triangle
+Value: 2,  String: Saw Up
+Value: 3,  String: Saw Down
+Value: 4,  String: Square
+Value: 5,  String: S&H
+  -parameter PASS
+
+Parameter ID:2019435191
+Name: Bend Range
+Parameter Type: Generic
+Values: Minimum = 0, Default = 2, Maximum = 24
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:2097679557
+Name: Sub Level
+Parameter Type: Generic
+Values: Minimum = 0 %, Default = 50 %, Maximum = 100 %
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:2104213730
+Name: Sub Shape
+Parameter Type: Indexed
+Values: Minimum = Sine, Default = Sine, Maximum = Square
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+Parameter has Value Strings
+Num Strings = 2
+Value: 0,  String: Sine
+Value: 1,  String: Square
+  -parameter PASS
+
+Parameter ID:2105815138
+Name: Osc A Warp Amount
+Parameter Type: Generic
+Values: Minimum = 0 %, Default = 0 %, Maximum = 100 %
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Testing that parameters retain value across reset and initialization
+  PASS
+
+* * PASS
+--------------------------------------------------
+FORMAT TESTS:
+
+Reported Channel Capabilities (explicit):
+      [0, 2]  
+
+No Input, Output Chans:
+0-1   0-2   0-4   0-5   0-6   0-7   0-8
+      X                                   
+
+# # AudioChannelLayouts (4), Output Scope:
+ChannelLayout is Writable: T
+The Unit publishes the following Channel Layouts:
+  0x650002, 0x660002, 0x670002, 0x6A0002, 
+
+Is Audio Channel Layout Available:
+Mono    Stereo  Binau.  AU_4    Ambi.   AU_5    AU_5_0  AU_6    AU_6_0  AU_7_0  AU_7_0F AU_8    AU_5_1  AU_6_1  AU_7_1  AU_7_1F 
+        X       X                                                                                                               
+
+Current Format:AudioStreamBasicDescription:  2 ch,  44100 Hz, Float32, deinterleaved
+Current Format Tag = 0x650002, New Format Tag = 0x650002, Successsful
+
+Current Format:AudioStreamBasicDescription:  2 ch,  44100 Hz, Float32, deinterleaved
+Current Format Tag = 0x650002, New Format Tag = 0x6A0002, Successsful
+
+* * PASS
+--------------------------------------------------
+RENDER TESTS:
+
+Output Format: AudioStreamBasicDescription:  2 ch,  44100 Hz, Float32, deinterleaved
+Render Test at 512 frames
+Slicing Render Test at 64 frames
+  PASS
+
+
+Render Test at 64 frames, sample rate: 22050 Hz
+Render Test at 137 frames, sample rate: 96000 Hz
+Render Test at 4096 frames, sample rate: 48000 Hz
+Render Test at 4096 frames, sample rate: 192000 Hz
+Render Test at 4096 frames, sample rate: 11025 Hz
+Render Test at 512 frames, sample rate: 44100 Hz
+  PASS
+
+Bad Max Frames - Render should fail
+  PASS
+
+Checking parameter setting
+Using AudioUnitSetParameter
+Using AudioUnitScheduleParameter
+  PASS
+
+Checking ramped parameter scheduling
+  PASS
+
+Test MIDI
+  PASS
+
+* * PASS
+--------------------------------------------------
+AU VALIDATION SUCCEEDED.
+--------------------------------------------------
