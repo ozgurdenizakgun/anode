@@ -8,7 +8,7 @@
   "scripts": {
     "wasm": "bash dsp/build.sh",
     "dev": "vite",
-    "prebuild": "node -e \"try{require('fs').accessSync('public/anode.wasm')}catch{console.error('public/anode.wasm is missing: run npm run wasm first (needs Emscripten)');process.exit(1)}\"",
+    "prebuild": "node -e \"try{require('fs').accessSync('public/anode.wasm');require('fs').accessSync('public/studio.wasm')}catch{console.error('public/anode.wasm or public/studio.wasm is missing: run npm run wasm first (needs Emscripten)');process.exit(1)}\"",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "bench": "node dsp/bench-node.mjs",
