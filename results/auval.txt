@@ -9,18 +9,18 @@ VALIDATING AUDIO UNIT: 'aumu' - 'Ande' - 'Ozda'
 --------------------------------------------------
 Manufacturer String: Ozda
 AudioUnit Name: Anode
-Component Version: 1.1.0 (0x10100)
+Component Version: 1.2.0 (0x10200)
 
 * * PASS
 --------------------------------------------------
 TESTING OPEN TIMES:
 COLD:
-Time to open AudioUnit:         310.686 ms
+Time to open AudioUnit:         73.309 ms
 WARM:
-Time to open AudioUnit:         0.384  ms
+Time to open AudioUnit:         0.417  ms
 This AudioUnit is a version 2 implementation.
 FIRST TIME:
-Time for initialization:        0.020 ms
+Time for initialization:        0.021 ms
 
 * * PASS
 --------------------------------------------------
@@ -60,7 +60,7 @@ VERIFYING SPECIAL PROPERTIES:
 
 VERIFYING CUSTOM UI
 Cocoa Views Available: 1
-  JUCE_AUCocoaViewClass_12eae8e85ffe8a9e
+  JUCE_AUCocoaViewClass_d206f618fcbdd4e1
     PASS
 
 HAS FACTORY PRESETS
@@ -81,6 +81,46 @@ HAS FACTORY PRESETS
     ID:  14    Name: Analog Brass
     ID:  15    Name: Thermion Drive Demo
     ID:  16    Name: Sub 808
+    ID:  17    Name: Deep Sine Sub
+    ID:  18    Name: Growl Bass
+    ID:  19    Name: Square Pluck Bass
+    ID:  20    Name: Rubber Bass
+    ID:  21    Name: Thermion Screamer
+    ID:  22    Name: Square Lead
+    ID:  23    Name: FM Glass Lead
+    ID:  24    Name: Vowel Lead
+    ID:  25    Name: Mirror Lead
+    ID:  26    Name: Warm Saw Pad
+    ID:  27    Name: Glass Atmosphere
+    ID:  28    Name: Harmonic Drift
+    ID:  29    Name: Tube Swell
+    ID:  30    Name: PWM Dream
+    ID:  31    Name: Dark Choir
+    ID:  32    Name: Saw Pluck
+    ID:  33    Name: Glass Pluck
+    ID:  34    Name: Sync Pluck
+    ID:  35    Name: Mallet
+    ID:  36    Name: Harp Pluck
+    ID:  37    Name: Kalimba
+    ID:  38    Name: Tube Pluck
+    ID:  39    Name: Electric Keys
+    ID:  40    Name: Soft Piano
+    ID:  41    Name: Tine Bell
+    ID:  42    Name: Drawbar Organ
+    ID:  43    Name: Clav Funk
+    ID:  44    Name: Analog Strings
+    ID:  45    Name: Slow Strings
+    ID:  46    Name: Brass Stab
+    ID:  47    Name: Horn Section
+    ID:  48    Name: Synth Cello
+    ID:  49    Name: Octave Brass
+    ID:  50    Name: Riser Sweep
+    ID:  51    Name: Wind
+    ID:  52    Name: Random Bleeps
+    ID:  53    Name: Tape Warble
+    ID:  54    Name: Metallic Drone
+    ID:  55    Name: Sub Drop
+    ID:  56    Name: Glitch Gate
 
 VERIFYING CLASS INFO
     PASS

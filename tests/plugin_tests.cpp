@@ -12,6 +12,8 @@
 #include <cmath>
 #include <cstdio>
 #include <fstream>
+#include <set>
+#include <string>
 #include <vector>
 
 #include "PluginProcessor.h"
@@ -172,31 +174,38 @@ static std::vector<PresetStats> testPresetAudit (const juce::File& resultsDir)
 static double testFastPresetSwitching (const std::vector<PresetStats>& stats)
 {
     section ("Fast preset switching while the chord is held (every 5 blocks = 53 ms)");
-    anode::AnodeAudioProcessor p;
-    p.setCurrentProgram (0);
-    p.prepareToPlay (kRate, kBlock);
     const int count = static_cast<int> (anode::factoryPresets().size());
     const int every = 5, blocks = every * (count * 2 + 2);
 
-    juce::AudioBuffer<float> buffer (2, kBlock);
-    juce::MidiBuffer midi;
-    std::vector<float> out;
-    std::vector<int> programAt;
-    for (int b = 0; b < blocks; ++b)
+    // Renders the whole switching sequence; `skipBlock` (if > 0) leaves out that one program
+    // change, so the same signal can be compared with and without it.
+    auto run = [&] (int skipBlock, std::vector<int>& programAt)
     {
-        midi.clear();
-        if (b == 0)
-            for (int n : kChord) midi.addEvent (juce::MidiMessage::noteOn (1, n, 0.8f), 0);
-        if (b > 0 && b % every == 0)
+        anode::AnodeAudioProcessor p;
+        p.setCurrentProgram (0);
+        p.prepareToPlay (kRate, kBlock);
+        juce::AudioBuffer<float> buffer (2, kBlock);
+        juce::MidiBuffer midi;
+        std::vector<float> out;
+        programAt.clear();
+        for (int b = 0; b < blocks; ++b)
         {
-            p.setCurrentProgram ((b / every) % count); // as a host would, between two blocks
-            for (int n : kChord) midi.addEvent (juce::MidiMessage::noteOn (1, n, 0.8f), 0); // mono presets released their key stack
+            midi.clear();
+            if (b == 0)
+                for (int n : kChord) midi.addEvent (juce::MidiMessage::noteOn (1, n, 0.8f), 0);
+            if (b > 0 && b % every == 0)
+            {
+                if (b != skipBlock)
+                    p.setCurrentProgram ((b / every) % count); // as a host would, between two blocks
+                for (int n : kChord) midi.addEvent (juce::MidiMessage::noteOn (1, n, 0.8f), 0); // mono presets released their key stack
+            }
+            programAt.push_back (p.getCurrentProgram());
+            buffer.clear();
+            p.processBlock (buffer, midi);
+            out.insert (out.end(), buffer.getReadPointer (0), buffer.getReadPointer (0) + kBlock);
         }
-        programAt.push_back (p.getCurrentProgram());
-        buffer.clear();
-        p.processBlock (buffer, midi);
-        out.insert (out.end(), buffer.getReadPointer (0), buffer.getReadPointer (0) + kBlock);
-    }
+        return out;
+    };
 
     // The switch mechanism acts in [switch, switch + 10 ms] (5 ms fade-out with the old preset,
     // 5 ms fade-in with the new one). Its largest step is compared with the same signal's largest
@@ -204,23 +213,46 @@ static double testFastPresetSwitching (const std::vector<PresetStats>& stats)
     // the switch stands out against both, while the signal's own content (attacks, the release
     // tails of the previous preset's voices) is in the reference too.
     const int fade = static_cast<int> (0.005 * kRate);
-    double worst = 0.0, rawMax = 0.0;
-    int worstAt = 0;
-    for (int b = every; b < blocks; b += every)
+    auto window = [&] (const std::vector<float>& out, int b, double& step, double& reference)
     {
         const auto sw = static_cast<size_t> (b * kBlock);
         const auto mechEnd = sw + static_cast<size_t> (2 * fade + 16);
-        const double step = maxStep (out, sw, mechEnd);
-        const double reference = std::max (maxStep (out, sw - 1500, sw), maxStep (out, mechEnd, mechEnd + 1500));
+        step = maxStep (out, sw, mechEnd);
+        reference = std::max (maxStep (out, sw - 1500, sw), maxStep (out, mechEnd, mechEnd + 1500));
+    };
+
+    std::vector<int> programAt;
+    const auto out = run (0, programAt);
+    double worst = 0.0, rawMax = 0.0;
+    int worstAt = every;
+    std::vector<int> flagged;
+    for (int b = every; b < blocks; b += every)
+    {
+        double step, reference;
+        window (out, b, step, reference);
         rawMax = std::max (rawMax, step);
         const double ratio = step / reference;
         if (ratio > worst) { worst = ratio; worstAt = b; }
+        if (ratio >= 1.25) flagged.push_back (b);
     }
-    const auto& a = stats[static_cast<size_t> (programAt[static_cast<size_t> (worstAt - 1)])];
-    const auto& c = stats[static_cast<size_t> (programAt[static_cast<size_t> (worstAt)])];
+    auto name = [&] (const std::vector<int>& at, int b) { return stats[static_cast<size_t> (at[static_cast<size_t> (b)])].name; };
     std::printf ("    %d switches; largest step in a switch window %.4f; worst ratio to the surrounding signal %.3f (%s -> %s)\n",
-                 (blocks - 1) / every, rawMax, worst, a.name.c_str(), c.name.c_str());
-    CHECK (worst < 1.25, "preset switch click: %.3fx the surrounding steps (%s -> %s)", worst, a.name.c_str(), c.name.c_str());
+                 (blocks - 1) / every, rawMax, worst, name (programAt, worstAt - 1).c_str(), name (programAt, worstAt).c_str());
+
+    // A window over the limit is a click only if the switch made it: the same sequence is rendered
+    // again without that one program change, and the step in the same window is compared.
+    for (int b : flagged)
+    {
+        std::vector<int> unusedProgramAt;
+        const auto without = run (b, unusedProgramAt);
+        double step, reference, stepWithout, referenceWithout;
+        window (out, b, step, reference);
+        window (without, b, stepWithout, referenceWithout);
+        std::printf ("    %s -> %s: ratio %.3f; step %.4f with the switch, %.4f in the same window without it\n",
+                     name (programAt, b - 1).c_str(), name (programAt, b).c_str(), step / reference, step, stepWithout);
+        CHECK (step <= 1.05 * stepWithout, "preset switch click: %.3fx the surrounding steps and %.2fx the same window without the switch (%s -> %s)",
+               step / reference, step / stepWithout, name (programAt, b - 1).c_str(), name (programAt, b).c_str());
+    }
     return worst;
 }
 
@@ -371,6 +403,65 @@ static RoundTrip testStateRoundTrip (anode::AnodeAudioProcessor& a)
 }
 
 //==================================================================================================
+// Every preset value must name a real parameter and lie inside its range: setCurrentProgram()
+// skips unknown ids silently, so a typo would otherwise go unnoticed.
+static void testPresetDefinitions()
+{
+    section ("Factory preset definitions: parameter ids, ranges, categories, program numbers");
+    anode::AnodeAudioProcessor p;
+    const auto& presets = anode::factoryPresets();
+    int badIds = 0, outOfRange = 0, duplicates = 0, badCategories = 0;
+    std::set<std::string> names;
+    for (const auto& preset : presets)
+    {
+        CHECK (names.insert (preset.name).second, "duplicate preset name %s", preset.name);
+        if (anode::presetCategoryIndex (preset) >= anode::kNumPresetCategories)
+        {
+            ++badCategories;
+            std::printf ("    %s: unknown category '%s'\n", preset.name, preset.category);
+        }
+        std::set<std::string> ids;
+        for (const auto& [id, value] : preset.values)
+        {
+            if (! ids.insert (id).second) { ++duplicates; std::printf ("    %s: %s set twice\n", preset.name, id); }
+            auto* ranged = dynamic_cast<juce::RangedAudioParameter*> (p.apvts.getParameter (id));
+            if (ranged == nullptr) { ++badIds; std::printf ("    %s: unknown parameter '%s'\n", preset.name, id); continue; }
+            const auto& range = ranged->getNormalisableRange();
+            if (value < range.start - 1.0e-6f || value > range.end + 1.0e-6f)
+            {
+                ++outOfRange;
+                std::printf ("    %s: %s = %g outside [%g, %g]\n", preset.name, id, value, range.start, range.end);
+            }
+        }
+    }
+    std::printf ("    %d presets in %d categories\n", static_cast<int> (presets.size()), anode::kNumPresetCategories);
+    for (int c = 0; c < anode::kNumPresetCategories; ++c)
+    {
+        int n = 0;
+        for (const auto& preset : presets) n += anode::presetCategoryIndex (preset) == c ? 1 : 0;
+        std::printf ("      %-16s %d\n", anode::kPresetCategories[c], n);
+    }
+    CHECK (badIds == 0, "%d unknown parameter ids", badIds);
+    CHECK (outOfRange == 0, "%d values outside their parameter's range", outOfRange);
+    CHECK (duplicates == 0, "%d parameters set twice within one preset", duplicates);
+    CHECK (badCategories == 0, "%d presets with an unknown category", badCategories);
+
+    auto order = anode::presetBrowseOrder();
+    std::sort (order.begin(), order.end());
+    bool permutation = order.size() == presets.size();
+    for (size_t i = 0; permutation && i < order.size(); ++i) permutation = order[i] == static_cast<int> (i);
+    CHECK (permutation, "the browse order is not a permutation of the program numbers");
+
+    // Program numbers of v1.1 must not move: hosts and projects may refer to them.
+    static const char* const v11[] = { "Init", "Anode Supersaw", "Tube Reese Bass", "Glass Keys", "Vowel Pad", "Sync Lead",
+                                       "PWM Strings", "Fold Pluck", "Harmonic Organ", "Wobble Bass 1/8", "Tape Choir",
+                                       "Mirror Bell", "Acid Squelch", "Dust Noise Sweep", "Analog Brass", "Thermion Drive Demo", "Sub 808" };
+    bool stable = presets.size() >= 17;
+    for (int i = 0; stable && i < 17; ++i) stable = std::string (presets[static_cast<size_t> (i)].name) == v11[i];
+    CHECK (stable, "the first 17 program numbers no longer match v1.1");
+}
+
+//==================================================================================================
 int main (int argc, char** argv)
 {
     juce::ScopedJuceInitialiser_GUI juce;
@@ -378,6 +469,7 @@ int main (int argc, char** argv)
     resultsDir.createDirectory();
     std::printf ("Anode plug-in tests (JUCE %s)\n", juce::SystemStats::getJUCEVersion().toRawUTF8());
 
+    testPresetDefinitions();
     const auto stats = testPresetAudit (resultsDir);
     const double switchRatio = testFastPresetSwitching (stats);
 
