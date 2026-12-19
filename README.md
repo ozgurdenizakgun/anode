@@ -1,8 +1,8 @@
 # ANODE
 ### powered by thermion dsp
 
-Anode is a hybrid wavetable synthesizer for Apple Silicon macOS, built as AU, VST3 and
-Standalone. It has:
+Anode is a hybrid wavetable synthesizer for Apple Silicon macOS (AU, VST3, Standalone), with a
+Windows x64 build (VST3, Standalone) produced by GitHub Actions. It has:
 - two morphing wavetable oscillators with unison;
 - a ZDF filter and visible modulation;
 - an analog character stage built on **Thermion DSP**: a 12AX7 triode solved in the time domain,
@@ -67,8 +67,10 @@ limits. Highlights (Apple M6):
 
 ## Install (prebuilt or self-built)
 
-- **Apple Silicon only.** The build is arm64-only and has not been built or tested for Intel
-  Macs.
+### macOS
+
+- **Apple Silicon only.** The macOS build is arm64-only and has not been built or tested for
+  Intel Macs.
 - **The bundles carry an ad-hoc signature, not a Developer ID, and are not notarised.** On the
   Mac that built them they load normally.
 - **On another Mac**, Gatekeeper will warn or refuse to load them. If you trust the files, clear
@@ -84,10 +86,31 @@ xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/Components/Anode.compone
   and add it as a generator.
 - **To load a wavetable**, drop a `.wav` onto OSC A or OSC B, or press **LOAD**.
 
+### Windows x64
+
+- **Where it comes from:** `Anode-v<version>-Windows-x64.zip`, built by the
+  [`build-windows`](.github/workflows/build-windows.yml) workflow. It is attached to the run as
+  an artifact and, for `v*` tags, to the GitHub Release.
+- **VST3:** copy the **whole `Anode.vst3` folder** (it contains
+  `Contents\x86_64-win\Anode.vst3`) to **`C:\Program Files\Common Files\VST3\`**, then rescan
+  plug-ins in the host.
+- **Standalone:** run `Anode.exe`.
+- **The Windows files are not code-signed.** SmartScreen or the browser may warn ("unknown
+  publisher") before `Anode.exe` runs or the zip is opened.
+- **What is checked on Windows:** the workflow compiles with MSVC and runs the headless
+  `dsp_tests` on the runner. The plug-in itself has not been validated or played in a Windows
+  host; `auval`, `plugin_tests` and the RESULTS.md measurements are macOS-only.
+
 ## Build
 
-Requirements: macOS 11+, Xcode command-line tools, CMake ≥ 3.22. JUCE 8.0.18 is fetched
-automatically, or point CMake at a local checkout to build offline.
+Requirements:
+- **macOS:** macOS 11+, Xcode command-line tools, CMake ≥ 3.22.
+- **Windows:** Visual Studio with the C++ workload (x64), CMake ≥ 3.22. Configure with
+  `cmake -S . -B build -A x64`, then build with
+  `cmake --build build --config Release --target Anode_VST3 Anode_Standalone`.
+
+JUCE (`8.0.18-security`, set with `ANODE_JUCE_GIT_TAG`) is shallow-cloned from the official
+repository automatically, or point CMake at a local checkout to build offline.
 
 ```bash
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
@@ -97,8 +120,8 @@ cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build --config Release -j 10
 ```
 
-The AU, VST3 and app land in `build/Anode_artefacts/Release/`, each signed ad-hoc as a whole
-bundle by a post-build step.
+The plug-ins land in `build/Anode_artefacts/Release/`. On macOS each bundle is signed ad-hoc
+by a post-build step; Windows builds are not signed.
 
 Optional flags:
 - `-DFETCHCONTENT_SOURCE_DIR_JUCE=/path/to/JUCE` uses a local JUCE.
