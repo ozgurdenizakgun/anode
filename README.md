@@ -13,6 +13,38 @@ Windows x64 build (VST3, Standalone) produced by GitHub Actions. It has:
 *Rendered off-screen by `ui_snapshot` while four notes play "Wobble Bass 1/8".
 More: [Init](docs/ui_init.png), [Tube Reese Bass (Legato + glide)](docs/ui_reese_legato.png).*
 
+## Tarayıcıda Dene
+
+**<https://ozgurdenizakgun.github.io/anode/>**: Anode in the browser, nothing to install.
+
+The page runs the same `src/dsp/` engine as the plug-ins, compiled to single-threaded
+WebAssembly and played through an AudioWorklet. It has the 57 presets with a category menu,
+8 voices (12 optional), Thermion oversampling 1x/4x (8x with a CPU warning), a 3D wavetable view,
+an oscilloscope, and `.wav` wavetable import by drag and drop onto Osc A or Osc B. Click
+**Ses Motorunu Başlat** first: browsers only start audio after a click.
+
+Four ways to play:
+- **Demo loops:** Bass / Reese, Pad and Lead buttons start a sequenced pattern; Durdur stops it.
+- **Computer keyboard:** `A`–`K` are the white keys, `W` `E` `T` `Y` `U` the black keys, `Z` / `X`
+  change the octave.
+- **On-screen piano:** mouse or touch, with glissando; the vertical position sets the velocity.
+- **Web MIDI:** "MIDI klavye bağla" connects a MIDI keyboard where the browser supports Web MIDI;
+  elsewhere the page shows a short notice instead.
+
+Limits, stated plainly:
+- **Tested:** only in a Chromium-based browser on an Apple Silicon Mac. Checked there: loading
+  from the `/anode/` sub-path, presets, polyphony, the computer keyboard, the on-screen piano
+  (including a 375 px narrow layout) and `.wav` import. The sound itself was not judged by ear in
+  the browser.
+- **Not tested:** Safari, Firefox, real phones and tablets (touch, iOS audio unlock), and real MIDI
+  hardware.
+- **CPU:** measured in Node 22 on Apple Silicon, not in a browser. The worst preset averaged
+  0.607 ms per 128-sample block (22.8 % of the 2.667 ms budget at 48 kHz); the worst single block
+  was 1.583 ms ([results/wasm_bench.txt](results/wasm_bench.txt)). Slower devices may crackle at 8x
+  or with 12 voices.
+- **Same models, same limits:** the Thermion triode and tape models are not calibrated against
+  measurements of a specific physical device. The web page is AGPLv3, like the rest of Anode.
+
 ## Listen
 
 These clips are rendered offline by `anode_render_demo` through the real plug-in processor:
@@ -147,6 +179,20 @@ Optional flags:
   happens before the bundle is signed, so prefer copying the signed bundles from the artefacts
   folder.
 
+### Browser version (`web/`)
+
+Requires Emscripten 7.0.5 and Node 22. `web/dsp/build.sh` writes `web/public/anode.wasm`; Vite
+builds the page into `web/dist/`, with relative paths so it works from any sub-path.
+
+```bash
+cd web && npm ci && npm run wasm && npm run build && npx vite preview --base /anode/
+```
+
+The page is then at `http://localhost:4173/anode/`. On every push to `main` that touches `web/`,
+`src/dsp/` or `src/plugin/Presets.h`, `.github/workflows/deploy-pages.yml` does the same build
+with emsdk 7.0.5 and publishes `web/dist/` to GitHub Pages. `npm run bench` reruns the Node
+measurement in `results/wasm_bench.txt`.
+
 ### Tests, benchmark, demos, plots
 
 The core tests and benchmark need no JUCE:
@@ -234,9 +280,10 @@ unchanged.
 Anode is free software under the **GNU Affero General Public License v3**; see [LICENSE](LICENSE).
 
 It includes the **Thermion DSP** headers from the author's own `thermion-dsp` project
-(`src/dsp/thermion/`, commit `07917cd`, AGPLv3). Eight of those files are unchanged. One,
-`AnalogEngine.h`, carries Anode-specific patches, marked `ANODE PATCH` and described in
-[src/dsp/thermion/README.md](src/dsp/thermion/README.md). Anode is built with JUCE 8 under its
+(`src/dsp/thermion/`, commit `07917cd`, AGPLv3). Seven of those files are unchanged.
+`AnalogEngine.h` carries Anode-specific patches. `HalfBandFilters.h` carries one more, a
+subnormal flush that is compiled only into the WebAssembly build (`ANODE_FLUSH_DENORMALS`). Both
+are marked `ANODE PATCH` and described in [src/dsp/thermion/README.md](src/dsp/thermion/README.md). Anode is built with JUCE 8 under its
 AGPLv3 option.
 
 The Thermion triode and tape models are **not calibrated against measurements of a specific

@@ -10,7 +10,8 @@ adapts parameters, smoothing, buffer sizes and the sleep / wake logic.
 | `TriodeStage.h` | Common-cathode stage, trapezoidal rule, damped Newton-Raphson (≤ 8 iterations) | unchanged |
 | `JilesAthertonTape.h` | Jiles-Atherton hysteresis integrated with RK4, self-demagnetisation | unchanged |
 | `EmphasisFilter.h` | Matched pre/de-emphasis shelves around the tape | unchanged |
-| `HalfBandFilters.h`, `Oversampler.h` | Kaiser FIR (linear phase) and elliptic polyphase IIR half-band cascades | unchanged; Anode's warp oscillator also uses the IIR designs |
+| `HalfBandFilters.h` | Kaiser FIR (linear phase) and elliptic polyphase IIR half-band cascades | **web build only**: subnormal flush (see below); native code unchanged. Anode's warp oscillator also uses the IIR designs |
+| `Oversampler.h` | Half-band cascade for 2x ... 8x | unchanged |
 | `AutoGain.h`, `MathUtils.h` | Slow dry/wet loudness matching; helpers | unchanged |
 | `AnalogEngine.h` | Full chain, latency-aligned dry path, 5 ms fade on oversampling changes | **patched for Anode** (see below) |
 
@@ -34,6 +35,18 @@ Every changed line is marked `// ANODE PATCH`. Measurements are in `RESULTS.md` 
    that crossfade has finished, so the stage can go to sleep. This removes the −14 to −20 dB
    notch at 16–17 kHz that Mix 0.5 had in the IIR modes, a notch that was already present in
    v1.
+
+## Web build patch (`ANODE_FLUSH_DENORMALS`)
+
+WebAssembly has no flush-to-zero mode. Without it, and without the fused multiply-add that the
+native arm64 build uses, the recursive IIR half-band all-pass sections (`HalfBandFilters.h`) and
+the Butterworth pre-filter biquads (`AnalogEngine.h`) settle into a subnormal limit cycle once
+the input is silent: measured with `web/dsp/bench-node.mjs`, 11 to 1321 subnormal words were
+rewritten by every silent block, 10 s after the last note. `web/dsp/build.sh` defines
+`ANODE_FLUSH_DENORMALS=1`, which sets those filter states to 0 below 1e-30 (-600 dBFS); after
+that, 3 to 21 remain, the same pattern as the native build. The macro defaults to 0, so the
+native plug-in compiles to identical machine code (checked by disassembly on 2026-12-20). Lines
+marked `// ANODE PATCH`.
 
 ## Calibration
 

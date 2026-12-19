@@ -1,0 +1,77 @@
+anode.wasm: 150639 B, gzip -9 65142 B   (node v22.24.0, arm64)
+  table 0 Basic Shapes    57.7 ms
+  table 1 PWM             28.0 ms
+  table 2 Saw Sync        28.2 ms
+  table 3 Harmonic Sweep  19.7 ms
+  table 4 FM Glass        33.7 ms
+  table 5 Vowel Formants  19.8 ms
+  table 6 Sine Fold       32.9 ms
+  table 7 Thermion Tube   34.3 ms
+  total 254.3 ms; memory 96.0 MiB -> 96.0 MiB, memory.grow events: 0
+
+baseline (never played, silence): mean 0.1208 ms/block, budget 2.667 ms; subnormal words rewritten by one block: 3
+
+.wav import: 16 frames built in 20.8 ms; transfer 5.01 MiB; Worker path vs one-call path max |diff| = 0
+
+preset                play mean/max ms    silence mean/max    sil 1st/10th s    active sub   nonfinite peak
+Init                  0.281 / 0.389       0.1096 / 0.165      0.1088 / 0.1095   3            0         0.590
+Anode Supersaw        0.362 / 0.385       0.1365 / 1.716      0.1648 / 0.1300   7            0         0.624
+Tube Reese Bass       0.287 / 0.423       0.1224 / 0.215      0.1222 / 0.1222   3            0         0.467
+Glass Keys            0.200 / 0.363       0.1126 / 0.195      0.1135 / 0.1127   3            0         0.483
+Vowel Pad             0.345 / 0.517       0.1200 / 0.236      0.1237 / 0.1187   3            0         0.620
+Sync Lead             0.297 / 0.392       0.1167 / 0.208      0.1188 / 0.1161   5            0         0.665
+PWM Strings           0.374 / 1.583       0.1178 / 0.200      0.1180 / 0.1176   9            0         0.879
+Fold Pluck            0.153 / 0.384       0.1320 / 0.522      0.1230 / 0.1263   7            0         0.962
+Harmonic Organ        0.328 / 0.477       0.1145 / 0.250      0.1205 / 0.1128   3            0         0.829
+Wobble Bass 1/8       0.539 / 1.167       0.2405 / 0.570      0.2452 / 0.2418   7            0         0.268
+Tape Choir            0.342 / 0.752       0.1178 / 0.394      0.1666 / 0.1119   7            0         0.694
+Mirror Bell           0.277 / 0.463       0.1124 / 0.212      0.1130 / 0.1115   7            0         0.947
+Acid Squelch          0.314 / 0.341       0.1103 / 0.155      0.1097 / 0.1100   9            0         0.912
+Dust Noise Sweep      0.384 / 0.502       0.1145 / 0.208      0.1319 / 0.1129   7            0         0.964
+Analog Brass          0.333 / 0.408       0.1099 / 0.139      0.1099 / 0.1100   9            0         0.713
+Thermion Drive Demo   0.535 / 0.744       0.2112 / 0.281      0.2110 / 0.2113   21           0         0.477
+Sub 808               0.172 / 0.312       0.1099 / 0.135      0.1100 / 0.1099   7            0         0.332
+Deep Sine Sub         0.294 / 0.373       0.1221 / 0.138      0.1220 / 0.1223   7            0         0.315
+Growl Bass            0.317 / 0.356       0.1224 / 0.186      0.1229 / 0.1220   11           0         0.398
+Square Pluck Bass     0.232 / 0.305       0.1226 / 0.183      0.1230 / 0.1227   7            0         0.465
+Rubber Bass           0.237 / 0.337       0.1099 / 0.134      0.1098 / 0.1100   11           0         0.345
+Thermion Screamer     0.607 / 0.745       0.2386 / 0.299      0.2383 / 0.2383   7            0         0.220
+Square Lead           0.263 / 0.315       0.1121 / 0.152      0.1121 / 0.1135   11           0         0.231
+FM Glass Lead         0.308 / 0.349       0.1119 / 0.144      0.1118 / 0.1121   9            0         0.307
+Vowel Lead            0.278 / 0.307       0.1236 / 0.186      0.1241 / 0.1237   9            0         0.719
+Mirror Lead           0.303 / 0.330       0.1227 / 0.192      0.1223 / 0.1219   7            0         0.313
+Warm Saw Pad          0.314 / 0.378       0.1242 / 0.180      0.1225 / 0.1238   7            0         0.467
+Glass Atmosphere      0.313 / 0.344       0.1223 / 0.203      0.1587 / 0.1196   8            0         0.491
+Harmonic Drift        0.290 / 0.346       0.1190 / 0.160      0.1281 / 0.1183   9            0         0.373
+Tube Swell            0.325 / 0.402       0.1237 / 0.148      0.1208 / 0.1240   12           0         0.346
+PWM Dream             0.313 / 0.355       0.1137 / 0.181      0.1293 / 0.1119   7            0         0.624
+Dark Choir            0.329 / 0.387       0.1198 / 0.179      0.1352 / 0.1182   11           0         0.442
+Saw Pluck             0.156 / 0.340       0.1244 / 0.178      0.1243 / 0.1249   9            0         0.956
+Glass Pluck           0.158 / 0.356       0.1240 / 0.187      0.1235 / 0.1239   7            0         0.730
+Sync Pluck            0.150 / 0.343       0.1243 / 0.159      0.1256 / 0.1240   7            0         0.966
+Mallet                0.166 / 0.346       0.1246 / 0.195      0.1239 / 0.1253   9            0         0.643
+Harp Pluck            0.167 / 0.299       0.1164 / 0.398      0.1120 / 0.1565   9            0         0.898
+Kalimba               0.163 / 0.466       0.1143 / 0.293      0.1262 / 0.1125   11           0         0.865
+Tube Pluck            0.166 / 0.359       0.1291 / 0.535      0.1246 / 0.1293   9            0         0.966
+Electric Keys         0.303 / 0.415       0.1128 / 0.199      0.1127 / 0.1122   7            0         0.490
+Soft Piano            0.210 / 0.311       0.1246 / 0.182      0.1261 / 0.1240   7            0         0.507
+Tine Bell             0.244 / 0.360       0.1245 / 0.185      0.1242 / 0.1243   7            0         0.701
+Drawbar Organ         0.321 / 0.352       0.1122 / 0.162      0.1122 / 0.1121   7            0         0.546
+Clav Funk             0.243 / 0.320       0.1103 / 0.140      0.1103 / 0.1104   7            0         0.965
+Analog Strings        0.312 / 0.352       0.1246 / 0.191      0.1263 / 0.1244   10           0         0.679
+Slow Strings          0.317 / 0.351       0.1126 / 0.162      0.1130 / 0.1122   7            0         0.495
+Brass Stab            0.295 / 0.351       0.1164 / 0.142      0.1166 / 0.1164   8            0         0.883
+Horn Section          0.325 / 0.442       0.1120 / 0.129      0.1120 / 0.1121   9            0         0.398
+Synth Cello           0.310 / 0.338       0.1243 / 0.149      0.1244 / 0.1244   7            0         0.499
+Octave Brass          0.331 / 0.364       0.1107 / 0.173      0.1103 / 0.1103   7            0         0.436
+Riser Sweep           0.239 / 0.280       0.1291 / 0.228      0.1701 / 0.1246   7            0         0.694
+Wind                  0.337 / 0.375       0.1141 / 0.149      0.1304 / 0.1121   7            0         0.877
+Random Bleeps         0.141 / 0.327       0.1242 / 0.187      0.1242 / 0.1244   7            0         0.945
+Tape Warble           0.334 / 0.370       0.1122 / 0.158      0.1132 / 0.1119   9            0         0.351
+Metallic Drone        0.448 / 0.489       0.1604 / 0.806      0.3093 / 0.1189   9            0         0.528
+Sub Drop              0.178 / 0.399       0.1125 / 0.192      0.1109 / 0.1119   7            0         0.310
+Glitch Gate           0.301 / 0.650       0.1297 / 0.358      0.1268 / 0.1275   7            0         0.526
+
+presets: 57; worst mean while playing 6 notes: 0.607 ms (Thermion Screamer) = 22.8 % of the 2.667 ms block budget
+worst single block: 1.583 ms (PWM Strings); most subnormal words rewritten by one block after 10 s of silence: 21 (Thermion Drive Demo); non-finite samples: 0
+memory.grow events in total: 0; final memory 96.0 MiB

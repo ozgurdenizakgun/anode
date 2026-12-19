@@ -22,3 +22,11 @@ __pycache__/
 .idea/
 *.xcuserstate
 xcuserdata/
+
+# Web build (web/): dependencies, Vite output, generated WebAssembly, Emscripten cache
+web/node_modules/
+web/dist/
+web/public/anode.wasm
+*.wasm.map
+.emsdk-cache/
+emsdk-cache/
