@@ -1,5 +1,7 @@
-# Browser version of Anode on GitHub Pages: src/dsp/ compiled to single-threaded WebAssembly
-# (web/dsp/build.sh), the Vite page in web/, published from web/dist/.
+# Browser versions of Anode on GitHub Pages, both built from src/dsp/ (web/dsp/build.sh):
+#   index.html   Anode, single synth          (web/public/anode.wasm)
+#   studio.html  Anode Studio, mini groovebox (web/public/studio.wasm: 3 engines, one table pool)
+# One Vite build with two entry points, published together from web/dist/.
 # Single-threaded, no SharedArrayBuffer, relative paths only: no COOP/COEP headers needed, works
 # under https://<user>.github.io/anode/.
 #
@@ -43,7 +45,7 @@ jobs:
 
       - name: Check DSP sources used by the web build
         run: |
-          for f in src/dsp/ParamSpec.h src/dsp/SynthEngine.h src/plugin/Presets.h web/dsp/anode_wasm.cpp web/dsp/build.sh web/package-lock.json; do
+          for f in src/dsp/ParamSpec.h src/dsp/SynthEngine.h src/plugin/Presets.h web/dsp/anode_wasm.cpp web/dsp/studio_wasm.cpp web/dsp/build.sh web/index.html web/studio.html web/package-lock.json; do
             test -f "$f" || { echo "missing: $f"; exit 1; }
           done
 
@@ -64,16 +66,26 @@ jobs:
         working-directory: web
         run: npm ci
 
-      - name: Build anode.wasm (web/dsp/build.sh)
+      - name: Build anode.wasm and studio.wasm (web/dsp/build.sh)
         working-directory: web
         run: npm run wasm
+
+      - name: Studio check (studio.wasm vs anode.wasm on all presets, memory.grow, CPU)
+        working-directory: web
+        run: node dsp/bench-studio.mjs --json studio-bench.json
+
+      - name: Fail if Studio channels differ from the single engine
+        working-directory: web
+        run: node -e "const r=require('./studio-bench.json'); if(r.equivalence.maxAbsDiff!==0){console.error('studio.wasm differs from anode.wasm:',r.equivalence);process.exit(1)} console.log('bit-identical on',r.equivalence.presets,'presets; memory.grow events:',r.growthsTotal)"
 
       - name: Type-check and build the page (web/dist/)
         working-directory: web
         run: npm run build
 
       - name: List web/dist/
-        run: find web/dist -type f -exec ls -l {} \; | awk '{print $5, $9}'
+        run: |
+          find web/dist -type f -exec ls -l {} \; | awk '{print $5, $9}'
+          for f in index.html studio.html anode.wasm studio.wasm; do test -f "web/dist/$f" || { echo "missing in dist: $f"; exit 1; }; done
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v5

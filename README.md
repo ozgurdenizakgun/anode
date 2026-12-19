@@ -45,6 +45,56 @@ Limits, stated plainly:
 - **Same models, same limits:** the Thermion triode and tape models are not calibrated against
   measurements of a specific physical device. The web page is AGPLv3, like the rest of Anode.
 
+## Anode Studio (browser groovebox)
+
+**<https://ozgurdenizakgun.github.io/anode/studio.html>**: a light, FL Studio-style groovebox
+around three Anode engines. Click **Stüdyoyu Başlat**, then **Play**: the last project (or the
+first starter beat) plays at once.
+
+- **3 Anode channels** (Bass, Chords, Lead) in **one** WebAssembly module (`web/dsp/studio_wasm.cpp`
+  → `studio.wasm`) that shares **one** pool of the 8 built-in wavetables. Every channel has the 57
+  presets and every `ParamSpec.h` parameter. Polyphony limits: Bass 2, Chords 6, Lead 4 (changeable).
+  Thermion defaults to 4x; presets that ask for 8x are capped at 4x; 8x can be chosen, with a CPU
+  warning. A silent channel goes to sleep after ~1 s and costs nothing until its next note.
+- **6 procedural drum channels** (Kick, Snare, Clap, Closed Hat, Open Hat, Rim/Perc), synthesised at
+  start-up, nothing downloaded: **98 sounds** (16–18 per channel), 3 kit characters (**Trap / 808**,
+  **909 Punch**, **Lo-Fi Dusty**), closed hat chokes open hat, Volume / Pan / Pitch / Decay per channel.
+- **Timing:** a lookahead scheduler on the AudioContext clock. Drums start with
+  `AudioBufferSourceNode.start(when)`; synth notes reach the AudioWorklet stamped with a frame number
+  and are applied at that sample inside the block. Swing 50–70 %. Live playback and the `.wav`
+  export read the same timeline evaluator (`web/src/studio/timeline.ts`).
+- **Channel Rack** (16 or 32 steps, paint by dragging, right-click / Shift for accents),
+  **Piano Roll** (C2–C6, move, resize, delete, velocity lane, live playhead), **Synth** panel,
+  **Mixer** (9 strips: fader, pan, mute/solo, peak meter, post-fader sends; BPM-synced delay,
+  convolution reverb with a procedural impulse, soft limiter), **8 patterns** and a **16-slot song
+  chain**, 3 starter projects, Save / Load JSON and `localStorage` autosave.
+- **Export WAV** (16-bit with TPDF dither, or 24-bit, 48 kHz stereo): a Worker renders the three Anode
+  channels with its own `studio.wasm` faster than real time, then an `OfflineAudioContext` mixes them
+  with the drums, sends and limiter through the same mixer graph.
+- **Keyboard:** `A`–`K` / `W` `E` `T` `Y` `U` play the selected Anode channel, `Z` / `X` octave,
+  `Space` Play / Stop.
+
+Measured in Node 22 on Apple Silicon ([results/studio_wasm_bench.txt](results/studio_wasm_bench.txt)):
+`studio.wasm` is 152 kB (66 kB gzip); after the 8 shared tables the heap ends at 40.8 MiB (one
+`anode.wasm` alone: 40.4 MiB, so three separate instances would need ~121 MiB); 0 `memory.grow`
+events with 120 MiB initial memory. All 57 presets rendered by a Studio channel are bit-identical to
+`anode.wasm`. Three channels playing heavy patches (2 + 6 + 4 notes) average 11.8 % of the 2.667 ms
+block budget at Thermion 1x, 35.5 % at 4x and 64.8 % at 8x; three sleeping channels ~0 % (13.9 %
+if they were rendered).
+
+Limits, stated plainly:
+- **Tested:** only in the Chromium-based browser on an Apple Silicon
+  Mac, served from an `/anode/` sub-path: start-up, the three starter projects, Play / Stop, Pattern
+  and Song mode, the Channel Rack, adding and moving notes in the Piano Roll, the Synth and Mixer
+  panels, Save / Load JSON, and Export WAV (pattern 16-bit, song 24-bit: headers, length and level
+  checked in code). The worklet load shown in the page there was about 26–43 %.
+- **Not tested / not judged:** nothing was listened to by ear (mix balance, drum sound quality,
+  timing feel), and the drum kits were designed by reasoning, not tuned by listening. Safari, Firefox,
+  phones and tablets (touch, iOS audio unlock) and output latency on other devices were not tried.
+- The export starts the engines fresh, so free-running LFOs can start at a different phase than in
+  the live take. User `.wav` wavetables are not stored in the JSON project.
+- Thermion models are not calibrated against measurements of a real device. Licence: AGPLv3.
+
 ## Listen
 
 These clips are rendered offline by `anode_render_demo` through the real plug-in processor:
@@ -181,17 +231,20 @@ Optional flags:
 
 ### Browser version (`web/`)
 
-Requires Emscripten 7.0.5 and Node 22. `web/dsp/build.sh` writes `web/public/anode.wasm`; Vite
-builds the page into `web/dist/`, with relative paths so it works from any sub-path.
+Requires Emscripten 7.0.5 and Node 22. `web/dsp/build.sh` writes `web/public/anode.wasm` and
+`web/public/studio.wasm`; Vite builds both pages (`index.html`, `studio.html`) into `web/dist/`,
+with relative paths so they work from any sub-path.
 
 ```bash
 cd web && npm ci && npm run wasm && npm run build && npx vite preview --base /anode/
 ```
 
-The page is then at `http://localhost:4173/anode/`. On every push to `main` that touches `web/`,
+The pages are then at `http://localhost:4173/anode/` and `http://localhost:4173/anode/studio.html`. On every push to `main` that touches `web/`,
 `src/dsp/` or `src/plugin/Presets.h`, `.github/workflows/deploy-pages.yml` does the same build
 with emsdk 7.0.5 and publishes `web/dist/` to GitHub Pages. `npm run bench` reruns the Node
-measurement in `results/wasm_bench.txt`.
+measurement in `results/wasm_bench.txt`, `npm run bench:studio` the one in
+`results/studio_wasm_bench.txt` (the workflow also runs it and fails if a Studio channel is not
+bit-identical to `anode.wasm`).
 
 ### Tests, benchmark, demos, plots
 
