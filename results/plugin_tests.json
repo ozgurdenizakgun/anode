@@ -1,5 +1,5 @@
 {
   "fast_preset_switch_worst_ratio": 1.36115,
-  "async_import": {"request_ms": 0.002, "applied_after_ms": 54.008, "message_thread_max_gap_ms": 2.54537, "message_callbacks": 24},
+  "async_import": {"request_ms": 0.002125, "applied_after_ms": 51.5015, "message_thread_max_gap_ms": 3.76854, "message_callbacks": 23},
   "state_round_trip": {"state_bytes": 90989, "user_table_restored": true, "max_abs_diff": 1.19209e-07}
 }

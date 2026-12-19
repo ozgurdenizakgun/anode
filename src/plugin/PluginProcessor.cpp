@@ -58,9 +58,35 @@ namespace
         l.add (std::make_unique<juce::AudioParameterInt> (juce::ParameterID { kParamIds[static_cast<int> (id)], 1 }, name, lo, hi, def));
     }
 
+    // An on/off parameter whose value is always exactly 0 or 1. juce::AudioParameterBool keeps the
+    // raw value a host writes (0.85 stays 0.85 although the switch acts as "on"); the saved state
+    // holds 1, so after a state restore the host could read 0.85 back (pluginval "Plugin state
+    // restoration"). A two-entry choice snaps every edit to 0 or 1. isBoolean() keeps the AU unit
+    // kAudioUnitParameterUnit_Boolean, the step count (VST3) and the stored state (0 / 1) are the
+    // same as before, so projects and automation from earlier versions load unchanged.
+    class OnOffParameter final : public juce::AudioParameterChoice
+    {
+    public:
+        OnOffParameter (const juce::ParameterID& pid, const juce::String& paramName, bool def)
+            : juce::AudioParameterChoice (pid, paramName, juce::StringArray { "Off", "On" }, def ? 1 : 0) {}
+
+        bool isBoolean() const override { return true; }
+
+    private:
+        float getValueForText (const juce::String& text) const override
+        {
+            const auto t = text.trim().toLowerCase();
+            if (t == "on" || t == "yes" || t == "true")
+                return 1.0f;
+            if (t == "off" || t == "no" || t == "false")
+                return 0.0f;
+            return t.getFloatValue() >= 0.5f ? 1.0f : 0.0f;
+        }
+    };
+
     void addBool (Layout& l, Pid id, const char* name, bool def)
     {
-        l.add (std::make_unique<juce::AudioParameterBool> (juce::ParameterID { kParamIds[static_cast<int> (id)], 1 }, name, def));
+        l.add (std::make_unique<OnOffParameter> (juce::ParameterID { kParamIds[static_cast<int> (id)], 1 }, name, def));
     }
 
     void addChoice (Layout& l, Pid id, const char* name, const juce::StringArray& choices, int def)
