@@ -462,6 +462,60 @@ static void testPresetDefinitions()
 }
 
 //==================================================================================================
+// The sequence of pluginval's "Plugin state restoration" test: read the state, set one parameter
+// to a random normalised value, restore the state, expect the parameter's value back. Host edits
+// reach the processor as setValueNotifyingHost (that is what the JUCE VST3 wrapper calls), so the
+// test uses it too. A discrete parameter must also report a quantised value after any edit.
+static void testHostParameterRestore()
+{
+    section ("Host parameter restore: random host edit, then setStateInformation (pluginval sequence)");
+
+    anode::AnodeAudioProcessor p;
+    p.prepareToPlay (kRate, kBlock);
+    p.setCurrentProgram (1);
+
+    juce::MemoryBlock state;
+    p.getStateInformation (state);
+
+    juce::Random rng (20261219);
+    int notRestored = 0, unquantised = 0;
+    for (auto* param : p.getParameters())
+    {
+        const float original = param->getValue();
+        for (int trial = 0; trial < 8; ++trial)
+        {
+            const float v = rng.nextFloat();
+            param->setValueNotifyingHost (v);
+
+            if (param->isDiscrete())
+            {
+                const float got = param->getValue();
+                const int steps = param->getNumSteps();
+                const float snapped = std::round (got * (float) (steps - 1)) / (float) (steps - 1);
+                if (std::abs (got - snapped) > 1.0e-6f)
+                {
+                    ++unquantised;
+                    CHECK (false, "%s: an edit to %.3f left the unquantised value %.3f",
+                           param->getName (64).toRawUTF8(), v, got);
+                    break;
+                }
+            }
+
+            p.setStateInformation (state.getData(), (int) state.getSize());
+            if (std::abs (param->getValue() - original) > 1.0e-6f)
+            {
+                ++notRestored;
+                CHECK (false, "%s not restored: %.3f instead of %.3f",
+                       param->getName (64).toRawUTF8(), param->getValue(), original);
+                break;
+            }
+        }
+    }
+    CHECK (unquantised == 0, "%d discrete parameters keep unquantised values", unquantised);
+    CHECK (notRestored == 0, "%d parameters not restored by setStateInformation", notRestored);
+}
+
+//==================================================================================================
 int main (int argc, char** argv)
 {
     juce::ScopedJuceInitialiser_GUI juce;
@@ -470,6 +524,7 @@ int main (int argc, char** argv)
     std::printf ("Anode plug-in tests (JUCE %s)\n", juce::SystemStats::getJUCEVersion().toRawUTF8());
 
     testPresetDefinitions();
+    testHostParameterRestore();
     const auto stats = testPresetAudit (resultsDir);
     const double switchRatio = testFastPresetSwitching (stats);
 

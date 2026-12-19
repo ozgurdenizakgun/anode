@@ -61,11 +61,12 @@ limits. Highlights (Apple M6):
   - Heaviest patch (12 voices × 14 unison lanes, Warp Bend on both oscillators, Thermion 8x):
     34.7 %.
   - The same patch with Warp Off: 16.5 %.
-- **Tests:** 56 core DSP checks and 244 plug-in-level checks, 0 failed. The plug-in count grew
+- **Tests:** 56 core DSP checks and 246 plug-in-level checks, 0 failed. The plug-in count grew
   with the presets: each preset is checked for level, DC and peak, and every preset value for a
   valid parameter id and range.
-- `auval -strict`: passed. `pluginval` and Steinberg's VST3 `validator` were **not installed**
-  and have not been run.
+- **Validators:** `auval -strict` passed. `pluginval` 1.0.4 at strictness 10 passes on the AU and
+  the VST3 (macOS arm64) and on the VST3 (Windows x64); both run in GitHub Actions on every push
+  and pull request. Steinberg's own VST3 `validator` has not been run.
 
 ## Install (prebuilt or self-built)
 
@@ -113,9 +114,10 @@ xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/Components/Anode.compone
 - **Standalone:** run `Anode.exe`.
 - **The Windows files are not code-signed.** SmartScreen or the browser may warn ("unknown
   publisher") before `Anode.exe` runs or the zip is opened.
-- **What is checked on Windows:** the workflow compiles with MSVC and runs the headless
-  `dsp_tests` on the runner. The plug-in itself has not been validated or played in a Windows
-  host; `auval`, `plugin_tests` and the RESULTS.md measurements are macOS-only.
+- **What is checked on Windows:** the workflow compiles with MSVC, runs the headless
+  `dsp_tests` and validates the VST3 with pluginval (strictness 10) on the runner. The plug-in
+  has not been played by hand in a Windows host; `auval`, `plugin_tests` and the RESULTS.md
+  measurements are macOS-only.
 
 ## Build
 
@@ -221,7 +223,9 @@ unchanged.
   off) the phase is locked to the bar grid, so rate modulation has no effect.
 - **The editor** has a fixed size of 1060 × 660.
 - **Validation:** loaded in GarageBand, but not systematically tested by hand in GarageBand or
-  FL Studio; pluginval and the Steinberg VST3 validator have not been run.
+  FL Studio. pluginval passes (see above); the Steinberg VST3 validator has not been run. In the
+  AU, pluginval warns once that the current program is -1: the AU reports no preset ("Untitled")
+  until the host picks one.
 - **The 40 presets added in v1.2** were set up from their parameters and level-checked by
   `plugin_tests`; they were not auditioned by ear before release.
 

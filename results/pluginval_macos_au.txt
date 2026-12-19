@@ -1,0 +1,2308 @@
+Started validating: /Users/runner/Library/Audio/Plug-Ins/Components/Anode.component
+Random seed: 0x13e00e6
+Validation started
+	19 Dec 2026 5:25:52pm
+
+Strictness level: 10
+-----------------------------------------------------------------
+Starting tests in: pluginval / Scan for plugins located in: /Users/runner/Library/Audio/Plug-Ins/Components/Anode.component...
+Num plugins found: 1
+
+Testing plugin: AudioUnit-Anode-63575f6e-6f616d71
+Ozda: Anode v1.2.0
+Completed tests in pluginval / Scan for plugins located in: /Users/runner/Library/Audio/Plug-Ins/Components/Anode.component
+-----------------------------------------------------------------
+Starting tests in: pluginval / Open plugin (cold)...
+
+Time taken to open plugin (cold): 373 ms
+Completed tests in pluginval / Open plugin (cold)
+-----------------------------------------------------------------
+Starting tests in: pluginval / Open plugin (warm)...
+
+Time taken to open plugin (warm): 104 ms
+Running tests 1 times
+Completed tests in pluginval / Open plugin (warm)
+-----------------------------------------------------------------
+Starting tests in: pluginval / Plugin info...
+
+Plugin name: Anode
+Alternative names: Anode
+SupportsDoublePrecision: no
+Reported latency: 0
+Reported taillength: 2
+
+Time taken to run test: 0
+Completed tests in pluginval / Plugin info
+-----------------------------------------------------------------
+Starting tests in: pluginval / Plugin programs...
+Num programs: 57
+Program 0 name: Init
+Program 1 name: Anode Supersaw
+Program 2 name: Tube Reese Bass
+Program 3 name: Glass Keys
+Program 4 name: Vowel Pad
+Program 5 name: Sync Lead
+Program 6 name: PWM Strings
+Program 7 name: Fold Pluck
+Program 8 name: Harmonic Organ
+Program 9 name: Wobble Bass 1/8
+Program 10 name: Tape Choir
+Program 11 name: Mirror Bell
+Program 12 name: Acid Squelch
+Program 13 name: Dust Noise Sweep
+Program 14 name: Analog Brass
+Program 15 name: Thermion Drive Demo
+Program 16 name: Sub 808
+Program 17 name: Deep Sine Sub
+Program 18 name: Growl Bass
+Program 19 name: Square Pluck Bass
+Program 20 name: Rubber Bass
+Program 21 name: Thermion Screamer
+Program 22 name: Square Lead
+Program 23 name: FM Glass Lead
+Program 24 name: Vowel Lead
+Program 25 name: Mirror Lead
+Program 26 name: Warm Saw Pad
+Program 27 name: Glass Atmosphere
+Program 28 name: Harmonic Drift
+Program 29 name: Tube Swell
+Program 30 name: PWM Dream
+Program 31 name: Dark Choir
+Program 32 name: Saw Pluck
+Program 33 name: Glass Pluck
+Program 34 name: Sync Pluck
+Program 35 name: Mallet
+Program 36 name: Harp Pluck
+Program 37 name: Kalimba
+Program 38 name: Tube Pluck
+Program 39 name: Electric Keys
+Program 40 name: Soft Piano
+Program 41 name: Tine Bell
+Program 42 name: Drawbar Organ
+Program 43 name: Clav Funk
+Program 44 name: Analog Strings
+Program 45 name: Slow Strings
+Program 46 name: Brass Stab
+Program 47 name: Horn Section
+Program 48 name: Synth Cello
+Program 49 name: Octave Brass
+Program 50 name: Riser Sweep
+Program 51 name: Wind
+Program 52 name: Random Bleeps
+Program 53 name: Tape Warble
+Program 54 name: Metallic Drone
+Program 55 name: Sub Drop
+Program 56 name: Glitch Gate
+All program names checked
+
+Changing program
+Changing program to: 53
+Changing program to: 10
+Changing program to: 49
+Changing program to: 54
+Changing program to: 25
+!!! WARNING: Current program is -1... Is this correct?
+
+Time taken to run test: 55 ms
+Completed tests in pluginval / Plugin programs
+-----------------------------------------------------------------
+Starting tests in: pluginval / Editor...
+
+Time taken to open editor (cold): 260 ms
+Time taken to open editor (warm): 202 ms
+
+Time taken to run test: 468 ms
+Completed tests in pluginval / Editor
+-----------------------------------------------------------------
+Starting tests in: pluginval / Open editor whilst processing...
+
+Time taken to run test: 215 ms
+Completed tests in pluginval / Open editor whilst processing
+-----------------------------------------------------------------
+Starting tests in: pluginval / Audio processing...
+Testing with sample rate [44100] and block size [64]
+Testing with sample rate [44100] and block size [128]
+Testing with sample rate [44100] and block size [256]
+Testing with sample rate [44100] and block size [512]
+Testing with sample rate [44100] and block size [1024]
+Testing with sample rate [48000] and block size [64]
+Testing with sample rate [48000] and block size [128]
+Testing with sample rate [48000] and block size [256]
+Testing with sample rate [48000] and block size [512]
+Testing with sample rate [48000] and block size [1024]
+Testing with sample rate [96000] and block size [64]
+Testing with sample rate [96000] and block size [128]
+Testing with sample rate [96000] and block size [256]
+Testing with sample rate [96000] and block size [512]
+Testing with sample rate [96000] and block size [1024]
+
+Time taken to run test: 295 ms
+Completed tests in pluginval / Audio processing
+-----------------------------------------------------------------
+Starting tests in: pluginval / Non-releasing audio processing...
+Testing with sample rate [44100] and block size [64]
+Testing with sample rate [44100] and block size [128]
+Testing with sample rate [44100] and block size [256]
+Testing with sample rate [44100] and block size [512]
+Testing with sample rate [44100] and block size [1024]
+Testing with sample rate [48000] and block size [64]
+Testing with sample rate [48000] and block size [128]
+Testing with sample rate [48000] and block size [256]
+Testing with sample rate [48000] and block size [512]
+Testing with sample rate [48000] and block size [1024]
+Testing with sample rate [96000] and block size [64]
+Testing with sample rate [96000] and block size [128]
+Testing with sample rate [96000] and block size [256]
+Testing with sample rate [96000] and block size [512]
+Testing with sample rate [96000] and block size [1024]
+
+Time taken to run test: 203 ms
+Completed tests in pluginval / Non-releasing audio processing
+-----------------------------------------------------------------
+Starting tests in: pluginval / Plugin state...
+
+Time taken to run test: 0
+Completed tests in pluginval / Plugin state
+-----------------------------------------------------------------
+Starting tests in: pluginval / Plugin state restoration...
+
+Time taken to run test: 15 ms
+Completed tests in pluginval / Plugin state restoration
+-----------------------------------------------------------------
+Starting tests in: pluginval / Automation...
+Testing with sample rate [44100] and block size [64] and sub-block size [32]
+Testing with sample rate [44100] and block size [128] and sub-block size [32]
+Testing with sample rate [44100] and block size [256] and sub-block size [32]
+Testing with sample rate [44100] and block size [512] and sub-block size [32]
+Testing with sample rate [44100] and block size [1024] and sub-block size [32]
+Testing with sample rate [48000] and block size [64] and sub-block size [32]
+Testing with sample rate [48000] and block size [128] and sub-block size [32]
+Testing with sample rate [48000] and block size [256] and sub-block size [32]
+Testing with sample rate [48000] and block size [512] and sub-block size [32]
+Testing with sample rate [48000] and block size [1024] and sub-block size [32]
+Testing with sample rate [96000] and block size [64] and sub-block size [32]
+Testing with sample rate [96000] and block size [128] and sub-block size [32]
+Testing with sample rate [96000] and block size [256] and sub-block size [32]
+Testing with sample rate [96000] and block size [512] and sub-block size [32]
+Testing with sample rate [96000] and block size [1024] and sub-block size [32]
+
+Time taken to run test: 12 ms
+Completed tests in pluginval / Automation
+-----------------------------------------------------------------
+Starting tests in: pluginval / Editor Automation...
+
+Time taken to run test: 56 secs
+Completed tests in pluginval / Editor Automation
+-----------------------------------------------------------------
+Starting tests in: pluginval / Automatable Parameters...
+
+Testing parameter: 0 - Osc A On
+Parameter info: index - 0, paramName - Osc A On, defaultValue - 1, label - , numSteps - 2, isDiscrete - 1, isBoolean - 1, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - Off|On
+Testing accessors
+
+Testing parameter: 1 - Osc B On
+Parameter info: index - 1, paramName - Osc B On, defaultValue - 0, label - , numSteps - 2, isDiscrete - 1, isBoolean - 1, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - Off|On
+Testing accessors
+
+Testing parameter: 2 - Filter Type
+Parameter info: index - 2, paramName - Filter Type, defaultValue - 0.333333, label - , numSteps - 4, isDiscrete - 1, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - LP 12|LP 24|BP 12|HP 12
+Testing accessors
+
+Testing parameter: 3 - Osc A Octave
+Parameter info: index - 3, paramName - Osc A Octave, defaultValue - 0.5, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 4 - Osc A Pan
+Parameter info: index - 4, paramName - Osc A Pan, defaultValue - 0.5, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 5 - Osc A WT Pos
+Parameter info: index - 5, paramName - Osc A WT Pos, defaultValue - 0, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 6 - Osc A Unison
+Parameter info: index - 6, paramName - Osc A Unison, defaultValue - 0, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 7 - Amp Attack
+Parameter info: index - 7, paramName - Amp Attack, defaultValue - 0.180922, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 8 - Amp Decay
+Parameter info: index - 8, paramName - Amp Decay, defaultValue - 0.576514, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 9 - Amp Release
+Parameter info: index - 9, paramName - Amp Release, defaultValue - 0.53064, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 10 - Amp Sustain
+Parameter info: index - 10, paramName - Amp Sustain, defaultValue - 0.8, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 11 - Osc B Octave
+Parameter info: index - 11, paramName - Osc B Octave, defaultValue - 0.5, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 12 - Osc B Pan
+Parameter info: index - 12, paramName - Osc B Pan, defaultValue - 0.5, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 13 - Osc B WT Pos
+Parameter info: index - 13, paramName - Osc B WT Pos, defaultValue - 0, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 14 - Osc B Unison
+Parameter info: index - 14, paramName - Osc B Unison, defaultValue - 0, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 15 - Glide
+Parameter info: index - 15, paramName - Glide, defaultValue - 0, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 16 - Filter Drive
+Parameter info: index - 16, paramName - Filter Drive, defaultValue - 0, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 17 - Thermion On
+Parameter info: index - 17, paramName - Thermion On, defaultValue - 1, label - , numSteps - 2, isDiscrete - 1, isBoolean - 1, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - Off|On
+Testing accessors
+
+Testing parameter: 18 - Oversampling
+Parameter info: index - 18, paramName - Oversampling, defaultValue - 0.5, label - , numSteps - 3, isDiscrete - 1, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 1x|4x|8x
+Testing accessors
+
+Testing parameter: 19 - Stereo Width
+Parameter info: index - 19, paramName - Stereo Width, defaultValue - 0.5, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 20 - Sub Octave
+Parameter info: index - 20, paramName - Sub Octave, defaultValue - 0, label - , numSteps - 2, isDiscrete - 1, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - -1 Oct|-2 Oct
+Testing accessors
+
+Testing parameter: 21 - Osc B Warp Amount
+Parameter info: index - 21, paramName - Osc B Warp Amount, defaultValue - 0, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 22 - Osc B Detune
+Parameter info: index - 22, paramName - Osc B Detune, defaultValue - 0.25, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 23 - LFO 2 Retrigger
+Parameter info: index - 23, paramName - LFO 2 Retrigger, defaultValue - 1, label - , numSteps - 2, isDiscrete - 1, isBoolean - 1, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - Off|On
+Testing accessors
+
+Testing parameter: 24 - Voice Mode
+Parameter info: index - 24, paramName - Voice Mode, defaultValue - 0, label - , numSteps - 3, isDiscrete - 1, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - Poly|Mono|Legato
+Testing accessors
+
+Testing parameter: 25 - LFO 1 Division
+Parameter info: index - 25, paramName - LFO 1 Division, defaultValue - 0.5, label - , numSteps - 15, isDiscrete - 1, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 8 bars|4 bars|2 bars|1 bar|1/2|1/4.|1/2T|1/4|1/8.|1/4T|1/8|1/8T|1/16|1/16T|1/32
+Testing accessors
+
+Testing parameter: 26 - LFO 2 Division
+Parameter info: index - 26, paramName - LFO 2 Division, defaultValue - 0.5, label - , numSteps - 15, isDiscrete - 1, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 8 bars|4 bars|2 bars|1 bar|1/2|1/4.|1/2T|1/4|1/8.|1/4T|1/8|1/8T|1/16|1/16T|1/32
+Testing accessors
+
+Testing parameter: 27 - LFO 2 Shape
+Parameter info: index - 27, paramName - LFO 2 Shape, defaultValue - 0, label - , numSteps - 6, isDiscrete - 1, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - Sine|Triangle|Saw Up|Saw Down|Square|S&H
+Testing accessors
+
+Testing parameter: 28 - Osc A Fine
+Parameter info: index - 28, paramName - Osc A Fine, defaultValue - 0.5, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 29 - Osc A Semi
+Parameter info: index - 29, paramName - Osc A Semi, defaultValue - 0.5, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 30 - Osc A Warp
+Parameter info: index - 30, paramName - Osc A Warp, defaultValue - 0, label - , numSteps - 5, isDiscrete - 1, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - Off|Bend|Sync|Mirror|Asym
+Testing accessors
+
+Testing parameter: 31 - Chorus Rate
+Parameter info: index - 31, paramName - Chorus Rate, defaultValue - 0.451545, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 32 - Osc B Fine
+Parameter info: index - 32, paramName - Osc B Fine, defaultValue - 0.5, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 33 - Osc B Semi
+Parameter info: index - 33, paramName - Osc B Semi, defaultValue - 0.5, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 34 - Osc B Warp
+Parameter info: index - 34, paramName - Osc B Warp, defaultValue - 0, label - , numSteps - 5, isDiscrete - 1, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - Off|Bend|Sync|Mirror|Asym
+Testing accessors
+
+Testing parameter: 35 - Osc A Detune
+Parameter info: index - 35, paramName - Osc A Detune, defaultValue - 0.25, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 36 - Chorus Mix
+Parameter info: index - 36, paramName - Chorus Mix, defaultValue - 0, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 37 - Thermion Bias
+Parameter info: index - 37, paramName - Thermion Bias, defaultValue - 0.5, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 38 - Thermion Tape
+Parameter info: index - 38, paramName - Thermion Tape, defaultValue - 0.3, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 39 - Osc A Level
+Parameter info: index - 39, paramName - Osc A Level, defaultValue - 0.75, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 40 - Osc A Table
+Parameter info: index - 40, paramName - Osc A Table, defaultValue - 0, label - , numSteps - 9, isDiscrete - 1, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - Basic Shapes|PWM|Saw Sync|Harmonic Sweep|FM Glass|Vowel Formants|Sine Fold|Thermion Tube|User WAV
+Testing accessors
+
+Testing parameter: 41 - Osc A Width
+Parameter info: index - 41, paramName - Osc A Width, defaultValue - 0.6, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 42 - Filter On
+Parameter info: index - 42, paramName - Filter On, defaultValue - 1, label - , numSteps - 2, isDiscrete - 1, isBoolean - 1, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - Off|On
+Testing accessors
+
+Testing parameter: 43 - Thermion Drive
+Parameter info: index - 43, paramName - Thermion Drive, defaultValue - 0.166667, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 44 - LFO 1 Rate
+Parameter info: index - 44, paramName - LFO 1 Rate, defaultValue - 0.661763, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 45 - LFO 1 Sync
+Parameter info: index - 45, paramName - LFO 1 Sync, defaultValue - 0, label - , numSteps - 2, isDiscrete - 1, isBoolean - 1, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - Off|On
+Testing accessors
+
+Testing parameter: 46 - LFO 2 Rate
+Parameter info: index - 46, paramName - LFO 2 Rate, defaultValue - 0.488614, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 47 - LFO 2 Sync
+Parameter info: index - 47, paramName - LFO 2 Sync, defaultValue - 0, label - , numSteps - 2, isDiscrete - 1, isBoolean - 1, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - Off|On
+Testing accessors
+
+Testing parameter: 48 - LFO 1 Retrigger
+Parameter info: index - 48, paramName - LFO 1 Retrigger, defaultValue - 1, label - , numSteps - 2, isDiscrete - 1, isBoolean - 1, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - Off|On
+Testing accessors
+
+Testing parameter: 49 - Mod 1 Amount
+Parameter info: index - 49, paramName - Mod 1 Amount, defaultValue - 0.5, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 50 - Mod 1 Destination
+Parameter info: index - 50, paramName - Mod 1 Destination, defaultValue - 0, label - , numSteps - 20, isDiscrete - 1, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - -|A WT Pos|A Pitch|A Warp|A Level|A Pan|B WT Pos|B Pitch|B Warp|B Level|B Pan|Detune|Sub Level|Noise Level|Cutoff|Resonance|Flt Drive|Amp|LFO1 Rate|LFO2 Rate
+Testing accessors
+
+Testing parameter: 51 - Mod 1 Source
+Parameter info: index - 51, paramName - Mod 1 Source, defaultValue - 0, label - , numSteps - 10, isDiscrete - 1, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - -|LFO 1|LFO 2|Mod Env|Amp Env|Velocity|Note|Mod Wheel|Aftertouch|Random
+Testing accessors
+
+Testing parameter: 52 - Mod 2 Amount
+Parameter info: index - 52, paramName - Mod 2 Amount, defaultValue - 0.5, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 53 - Mod 2 Destination
+Parameter info: index - 53, paramName - Mod 2 Destination, defaultValue - 0, label - , numSteps - 20, isDiscrete - 1, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - -|A WT Pos|A Pitch|A Warp|A Level|A Pan|B WT Pos|B Pitch|B Warp|B Level|B Pan|Detune|Sub Level|Noise Level|Cutoff|Resonance|Flt Drive|Amp|LFO1 Rate|LFO2 Rate
+Testing accessors
+
+Testing parameter: 54 - Mod 2 Source
+Parameter info: index - 54, paramName - Mod 2 Source, defaultValue - 0, label - , numSteps - 10, isDiscrete - 1, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - -|LFO 1|LFO 2|Mod Env|Amp Env|Velocity|Note|Mod Wheel|Aftertouch|Random
+Testing accessors
+
+Testing parameter: 55 - OS Filter
+Parameter info: index - 55, paramName - OS Filter, defaultValue - 0, label - , numSteps - 2, isDiscrete - 1, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - Low Latency (IIR)|Linear Phase (FIR)
+Testing accessors
+
+Testing parameter: 56 - Mod 3 Amount
+Parameter info: index - 56, paramName - Mod 3 Amount, defaultValue - 0.5, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 57 - Mod 3 Destination
+Parameter info: index - 57, paramName - Mod 3 Destination, defaultValue - 0, label - , numSteps - 20, isDiscrete - 1, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - -|A WT Pos|A Pitch|A Warp|A Level|A Pan|B WT Pos|B Pitch|B Warp|B Level|B Pan|Detune|Sub Level|Noise Level|Cutoff|Resonance|Flt Drive|Amp|LFO1 Rate|LFO2 Rate
+Testing accessors
+
+Testing parameter: 58 - Mod 3 Source
+Parameter info: index - 58, paramName - Mod 3 Source, defaultValue - 0, label - , numSteps - 10, isDiscrete - 1, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - -|LFO 1|LFO 2|Mod Env|Amp Env|Velocity|Note|Mod Wheel|Aftertouch|Random
+Testing accessors
+
+Testing parameter: 59 - Mod 4 Amount
+Parameter info: index - 59, paramName - Mod 4 Amount, defaultValue - 0.5, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 60 - Mod 4 Destination
+Parameter info: index - 60, paramName - Mod 4 Destination, defaultValue - 0, label - , numSteps - 20, isDiscrete - 1, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - -|A WT Pos|A Pitch|A Warp|A Level|A Pan|B WT Pos|B Pitch|B Warp|B Level|B Pan|Detune|Sub Level|Noise Level|Cutoff|Resonance|Flt Drive|Amp|LFO1 Rate|LFO2 Rate
+Testing accessors
+
+Testing parameter: 61 - Mod 4 Source
+Parameter info: index - 61, paramName - Mod 4 Source, defaultValue - 0, label - , numSteps - 10, isDiscrete - 1, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - -|LFO 1|LFO 2|Mod Env|Amp Env|Velocity|Note|Mod Wheel|Aftertouch|Random
+Testing accessors
+
+Testing parameter: 62 - Mod 5 Amount
+Parameter info: index - 62, paramName - Mod 5 Amount, defaultValue - 0.5, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 63 - Mod 5 Destination
+Parameter info: index - 63, paramName - Mod 5 Destination, defaultValue - 0, label - , numSteps - 20, isDiscrete - 1, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - -|A WT Pos|A Pitch|A Warp|A Level|A Pan|B WT Pos|B Pitch|B Warp|B Level|B Pan|Detune|Sub Level|Noise Level|Cutoff|Resonance|Flt Drive|Amp|LFO1 Rate|LFO2 Rate
+Testing accessors
+
+Testing parameter: 64 - Mod 5 Source
+Parameter info: index - 64, paramName - Mod 5 Source, defaultValue - 0, label - , numSteps - 10, isDiscrete - 1, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - -|LFO 1|LFO 2|Mod Env|Amp Env|Velocity|Note|Mod Wheel|Aftertouch|Random
+Testing accessors
+
+Testing parameter: 65 - Mod 6 Amount
+Parameter info: index - 65, paramName - Mod 6 Amount, defaultValue - 0.5, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 66 - Mod 6 Destination
+Parameter info: index - 66, paramName - Mod 6 Destination, defaultValue - 0, label - , numSteps - 20, isDiscrete - 1, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - -|A WT Pos|A Pitch|A Warp|A Level|A Pan|B WT Pos|B Pitch|B Warp|B Level|B Pan|Detune|Sub Level|Noise Level|Cutoff|Resonance|Flt Drive|Amp|LFO1 Rate|LFO2 Rate
+Testing accessors
+
+Testing parameter: 67 - Mod 6 Source
+Parameter info: index - 67, paramName - Mod 6 Source, defaultValue - 0, label - , numSteps - 10, isDiscrete - 1, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - -|LFO 1|LFO 2|Mod Env|Amp Env|Velocity|Note|Mod Wheel|Aftertouch|Random
+Testing accessors
+
+Testing parameter: 68 - Master
+Parameter info: index - 68, paramName - Master, defaultValue - 0.714286, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 69 - Mod Attack
+Parameter info: index - 69, paramName - Mod Attack, defaultValue - 0.232502, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 70 - Mod Decay
+Parameter info: index - 70, paramName - Mod Decay, defaultValue - 0.605871, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 71 - Mod Release
+Parameter info: index - 71, paramName - Mod Release, defaultValue - 0.547318, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 72 - Mod Sustain
+Parameter info: index - 72, paramName - Mod Sustain, defaultValue - 0, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 73 - Cutoff
+Parameter info: index - 73, paramName - Cutoff, defaultValue - 0.884404, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 74 - Sub On
+Parameter info: index - 74, paramName - Sub On, defaultValue - 0, label - , numSteps - 2, isDiscrete - 1, isBoolean - 1, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - Off|On
+Testing accessors
+
+Testing parameter: 75 - Velocity
+Parameter info: index - 75, paramName - Velocity, defaultValue - 0.5, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 76 - Thermion Mix
+Parameter info: index - 76, paramName - Thermion Mix, defaultValue - 1, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 77 - Noise On
+Parameter info: index - 77, paramName - Noise On, defaultValue - 0, label - , numSteps - 2, isDiscrete - 1, isBoolean - 1, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - Off|On
+Testing accessors
+
+Testing parameter: 78 - Voices
+Parameter info: index - 78, paramName - Voices, defaultValue - 1, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 79 - Chorus Depth
+Parameter info: index - 79, paramName - Chorus Depth, defaultValue - 0.5, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 80 - Noise Tone
+Parameter info: index - 80, paramName - Noise Tone, defaultValue - 0.826606, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 81 - Noise Type
+Parameter info: index - 81, paramName - Noise Type, defaultValue - 0, label - , numSteps - 2, isDiscrete - 1, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - White|Pink
+Testing accessors
+
+Testing parameter: 82 - Filter Env
+Parameter info: index - 82, paramName - Filter Env, defaultValue - 0.5, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 83 - Keytrack
+Parameter info: index - 83, paramName - Keytrack, defaultValue - 0.3, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 84 - Resonance
+Parameter info: index - 84, paramName - Resonance, defaultValue - 0.15, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 85 - Noise Level
+Parameter info: index - 85, paramName - Noise Level, defaultValue - 0.2, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 86 - Osc B Level
+Parameter info: index - 86, paramName - Osc B Level, defaultValue - 0.6, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 87 - Osc B Table
+Parameter info: index - 87, paramName - Osc B Table, defaultValue - 0.25, label - , numSteps - 9, isDiscrete - 1, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - Basic Shapes|PWM|Saw Sync|Harmonic Sweep|FM Glass|Vowel Formants|Sine Fold|Thermion Tube|User WAV
+Testing accessors
+
+Testing parameter: 88 - Osc B Width
+Parameter info: index - 88, paramName - Osc B Width, defaultValue - 0.6, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 89 - LFO 1 Shape
+Parameter info: index - 89, paramName - LFO 1 Shape, defaultValue - 0, label - , numSteps - 6, isDiscrete - 1, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - Sine|Triangle|Saw Up|Saw Down|Square|S&H
+Testing accessors
+
+Testing parameter: 90 - Bend Range
+Parameter info: index - 90, paramName - Bend Range, defaultValue - 0.0833333, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 91 - Sub Level
+Parameter info: index - 91, paramName - Sub Level, defaultValue - 0.5, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 92 - Sub Shape
+Parameter info: index - 92, paramName - Sub Shape, defaultValue - 0, label - , numSteps - 2, isDiscrete - 1, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - Sine|Square
+Testing accessors
+
+Testing parameter: 93 - Osc A Warp Amount
+Parameter info: index - 93, paramName - Osc A Warp Amount, defaultValue - 0, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Time taken to run test: 1 ms
+Completed tests in pluginval / Automatable Parameters
+-----------------------------------------------------------------
+Starting tests in: pluginval / Parameters...
+
+Testing parameter: 0 - Osc A On
+Parameter info: index - 0, paramName - Osc A On, defaultValue - 1, label - , numSteps - 2, isDiscrete - 1, isBoolean - 1, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - Off|On
+Testing accessors
+
+Testing parameter: 1 - Osc B On
+Parameter info: index - 1, paramName - Osc B On, defaultValue - 0, label - , numSteps - 2, isDiscrete - 1, isBoolean - 1, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - Off|On
+Testing accessors
+
+Testing parameter: 2 - Filter Type
+Parameter info: index - 2, paramName - Filter Type, defaultValue - 0.333333, label - , numSteps - 4, isDiscrete - 1, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - LP 12|LP 24|BP 12|HP 12
+Testing accessors
+
+Testing parameter: 3 - Osc A Octave
+Parameter info: index - 3, paramName - Osc A Octave, defaultValue - 0.5, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 4 - Osc A Pan
+Parameter info: index - 4, paramName - Osc A Pan, defaultValue - 0.5, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 5 - Osc A WT Pos
+Parameter info: index - 5, paramName - Osc A WT Pos, defaultValue - 0, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 6 - Osc A Unison
+Parameter info: index - 6, paramName - Osc A Unison, defaultValue - 0, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 7 - Amp Attack
+Parameter info: index - 7, paramName - Amp Attack, defaultValue - 0.180922, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 8 - Amp Decay
+Parameter info: index - 8, paramName - Amp Decay, defaultValue - 0.576514, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 9 - Amp Release
+Parameter info: index - 9, paramName - Amp Release, defaultValue - 0.53064, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 10 - Amp Sustain
+Parameter info: index - 10, paramName - Amp Sustain, defaultValue - 0.8, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 11 - Osc B Octave
+Parameter info: index - 11, paramName - Osc B Octave, defaultValue - 0.5, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 12 - Osc B Pan
+Parameter info: index - 12, paramName - Osc B Pan, defaultValue - 0.5, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 13 - Osc B WT Pos
+Parameter info: index - 13, paramName - Osc B WT Pos, defaultValue - 0, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 14 - Osc B Unison
+Parameter info: index - 14, paramName - Osc B Unison, defaultValue - 0, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 15 - Glide
+Parameter info: index - 15, paramName - Glide, defaultValue - 0, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 16 - Filter Drive
+Parameter info: index - 16, paramName - Filter Drive, defaultValue - 0, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 17 - Thermion On
+Parameter info: index - 17, paramName - Thermion On, defaultValue - 1, label - , numSteps - 2, isDiscrete - 1, isBoolean - 1, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - Off|On
+Testing accessors
+
+Testing parameter: 18 - Oversampling
+Parameter info: index - 18, paramName - Oversampling, defaultValue - 0.5, label - , numSteps - 3, isDiscrete - 1, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 1x|4x|8x
+Testing accessors
+
+Testing parameter: 19 - Stereo Width
+Parameter info: index - 19, paramName - Stereo Width, defaultValue - 0.5, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 20 - Sub Octave
+Parameter info: index - 20, paramName - Sub Octave, defaultValue - 0, label - , numSteps - 2, isDiscrete - 1, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - -1 Oct|-2 Oct
+Testing accessors
+
+Testing parameter: 21 - Osc B Warp Amount
+Parameter info: index - 21, paramName - Osc B Warp Amount, defaultValue - 0, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 22 - Osc B Detune
+Parameter info: index - 22, paramName - Osc B Detune, defaultValue - 0.25, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 23 - LFO 2 Retrigger
+Parameter info: index - 23, paramName - LFO 2 Retrigger, defaultValue - 1, label - , numSteps - 2, isDiscrete - 1, isBoolean - 1, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - Off|On
+Testing accessors
+
+Testing parameter: 24 - Voice Mode
+Parameter info: index - 24, paramName - Voice Mode, defaultValue - 0, label - , numSteps - 3, isDiscrete - 1, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - Poly|Mono|Legato
+Testing accessors
+
+Testing parameter: 25 - LFO 1 Division
+Parameter info: index - 25, paramName - LFO 1 Division, defaultValue - 0.5, label - , numSteps - 15, isDiscrete - 1, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 8 bars|4 bars|2 bars|1 bar|1/2|1/4.|1/2T|1/4|1/8.|1/4T|1/8|1/8T|1/16|1/16T|1/32
+Testing accessors
+
+Testing parameter: 26 - LFO 2 Division
+Parameter info: index - 26, paramName - LFO 2 Division, defaultValue - 0.5, label - , numSteps - 15, isDiscrete - 1, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 8 bars|4 bars|2 bars|1 bar|1/2|1/4.|1/2T|1/4|1/8.|1/4T|1/8|1/8T|1/16|1/16T|1/32
+Testing accessors
+
+Testing parameter: 27 - LFO 2 Shape
+Parameter info: index - 27, paramName - LFO 2 Shape, defaultValue - 0, label - , numSteps - 6, isDiscrete - 1, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - Sine|Triangle|Saw Up|Saw Down|Square|S&H
+Testing accessors
+
+Testing parameter: 28 - Osc A Fine
+Parameter info: index - 28, paramName - Osc A Fine, defaultValue - 0.5, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 29 - Osc A Semi
+Parameter info: index - 29, paramName - Osc A Semi, defaultValue - 0.5, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 30 - Osc A Warp
+Parameter info: index - 30, paramName - Osc A Warp, defaultValue - 0, label - , numSteps - 5, isDiscrete - 1, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - Off|Bend|Sync|Mirror|Asym
+Testing accessors
+
+Testing parameter: 31 - Chorus Rate
+Parameter info: index - 31, paramName - Chorus Rate, defaultValue - 0.451545, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 32 - Osc B Fine
+Parameter info: index - 32, paramName - Osc B Fine, defaultValue - 0.5, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 33 - Osc B Semi
+Parameter info: index - 33, paramName - Osc B Semi, defaultValue - 0.5, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 34 - Osc B Warp
+Parameter info: index - 34, paramName - Osc B Warp, defaultValue - 0, label - , numSteps - 5, isDiscrete - 1, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - Off|Bend|Sync|Mirror|Asym
+Testing accessors
+
+Testing parameter: 35 - Osc A Detune
+Parameter info: index - 35, paramName - Osc A Detune, defaultValue - 0.25, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 36 - Chorus Mix
+Parameter info: index - 36, paramName - Chorus Mix, defaultValue - 0, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 37 - Thermion Bias
+Parameter info: index - 37, paramName - Thermion Bias, defaultValue - 0.5, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 38 - Thermion Tape
+Parameter info: index - 38, paramName - Thermion Tape, defaultValue - 0.3, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 39 - Osc A Level
+Parameter info: index - 39, paramName - Osc A Level, defaultValue - 0.75, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 40 - Osc A Table
+Parameter info: index - 40, paramName - Osc A Table, defaultValue - 0, label - , numSteps - 9, isDiscrete - 1, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - Basic Shapes|PWM|Saw Sync|Harmonic Sweep|FM Glass|Vowel Formants|Sine Fold|Thermion Tube|User WAV
+Testing accessors
+
+Testing parameter: 41 - Osc A Width
+Parameter info: index - 41, paramName - Osc A Width, defaultValue - 0.6, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 42 - Filter On
+Parameter info: index - 42, paramName - Filter On, defaultValue - 1, label - , numSteps - 2, isDiscrete - 1, isBoolean - 1, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - Off|On
+Testing accessors
+
+Testing parameter: 43 - Thermion Drive
+Parameter info: index - 43, paramName - Thermion Drive, defaultValue - 0.166667, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 44 - LFO 1 Rate
+Parameter info: index - 44, paramName - LFO 1 Rate, defaultValue - 0.661763, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 45 - LFO 1 Sync
+Parameter info: index - 45, paramName - LFO 1 Sync, defaultValue - 0, label - , numSteps - 2, isDiscrete - 1, isBoolean - 1, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - Off|On
+Testing accessors
+
+Testing parameter: 46 - LFO 2 Rate
+Parameter info: index - 46, paramName - LFO 2 Rate, defaultValue - 0.488614, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 47 - LFO 2 Sync
+Parameter info: index - 47, paramName - LFO 2 Sync, defaultValue - 0, label - , numSteps - 2, isDiscrete - 1, isBoolean - 1, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - Off|On
+Testing accessors
+
+Testing parameter: 48 - LFO 1 Retrigger
+Parameter info: index - 48, paramName - LFO 1 Retrigger, defaultValue - 1, label - , numSteps - 2, isDiscrete - 1, isBoolean - 1, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - Off|On
+Testing accessors
+
+Testing parameter: 49 - Mod 1 Amount
+Parameter info: index - 49, paramName - Mod 1 Amount, defaultValue - 0.5, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 50 - Mod 1 Destination
+Parameter info: index - 50, paramName - Mod 1 Destination, defaultValue - 0, label - , numSteps - 20, isDiscrete - 1, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - -|A WT Pos|A Pitch|A Warp|A Level|A Pan|B WT Pos|B Pitch|B Warp|B Level|B Pan|Detune|Sub Level|Noise Level|Cutoff|Resonance|Flt Drive|Amp|LFO1 Rate|LFO2 Rate
+Testing accessors
+
+Testing parameter: 51 - Mod 1 Source
+Parameter info: index - 51, paramName - Mod 1 Source, defaultValue - 0, label - , numSteps - 10, isDiscrete - 1, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - -|LFO 1|LFO 2|Mod Env|Amp Env|Velocity|Note|Mod Wheel|Aftertouch|Random
+Testing accessors
+
+Testing parameter: 52 - Mod 2 Amount
+Parameter info: index - 52, paramName - Mod 2 Amount, defaultValue - 0.5, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 53 - Mod 2 Destination
+Parameter info: index - 53, paramName - Mod 2 Destination, defaultValue - 0, label - , numSteps - 20, isDiscrete - 1, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - -|A WT Pos|A Pitch|A Warp|A Level|A Pan|B WT Pos|B Pitch|B Warp|B Level|B Pan|Detune|Sub Level|Noise Level|Cutoff|Resonance|Flt Drive|Amp|LFO1 Rate|LFO2 Rate
+Testing accessors
+
+Testing parameter: 54 - Mod 2 Source
+Parameter info: index - 54, paramName - Mod 2 Source, defaultValue - 0, label - , numSteps - 10, isDiscrete - 1, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - -|LFO 1|LFO 2|Mod Env|Amp Env|Velocity|Note|Mod Wheel|Aftertouch|Random
+Testing accessors
+
+Testing parameter: 55 - OS Filter
+Parameter info: index - 55, paramName - OS Filter, defaultValue - 0, label - , numSteps - 2, isDiscrete - 1, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - Low Latency (IIR)|Linear Phase (FIR)
+Testing accessors
+
+Testing parameter: 56 - Mod 3 Amount
+Parameter info: index - 56, paramName - Mod 3 Amount, defaultValue - 0.5, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 57 - Mod 3 Destination
+Parameter info: index - 57, paramName - Mod 3 Destination, defaultValue - 0, label - , numSteps - 20, isDiscrete - 1, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - -|A WT Pos|A Pitch|A Warp|A Level|A Pan|B WT Pos|B Pitch|B Warp|B Level|B Pan|Detune|Sub Level|Noise Level|Cutoff|Resonance|Flt Drive|Amp|LFO1 Rate|LFO2 Rate
+Testing accessors
+
+Testing parameter: 58 - Mod 3 Source
+Parameter info: index - 58, paramName - Mod 3 Source, defaultValue - 0, label - , numSteps - 10, isDiscrete - 1, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - -|LFO 1|LFO 2|Mod Env|Amp Env|Velocity|Note|Mod Wheel|Aftertouch|Random
+Testing accessors
+
+Testing parameter: 59 - Mod 4 Amount
+Parameter info: index - 59, paramName - Mod 4 Amount, defaultValue - 0.5, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 60 - Mod 4 Destination
+Parameter info: index - 60, paramName - Mod 4 Destination, defaultValue - 0, label - , numSteps - 20, isDiscrete - 1, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - -|A WT Pos|A Pitch|A Warp|A Level|A Pan|B WT Pos|B Pitch|B Warp|B Level|B Pan|Detune|Sub Level|Noise Level|Cutoff|Resonance|Flt Drive|Amp|LFO1 Rate|LFO2 Rate
+Testing accessors
+
+Testing parameter: 61 - Mod 4 Source
+Parameter info: index - 61, paramName - Mod 4 Source, defaultValue - 0, label - , numSteps - 10, isDiscrete - 1, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - -|LFO 1|LFO 2|Mod Env|Amp Env|Velocity|Note|Mod Wheel|Aftertouch|Random
+Testing accessors
+
+Testing parameter: 62 - Mod 5 Amount
+Parameter info: index - 62, paramName - Mod 5 Amount, defaultValue - 0.5, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 63 - Mod 5 Destination
+Parameter info: index - 63, paramName - Mod 5 Destination, defaultValue - 0, label - , numSteps - 20, isDiscrete - 1, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - -|A WT Pos|A Pitch|A Warp|A Level|A Pan|B WT Pos|B Pitch|B Warp|B Level|B Pan|Detune|Sub Level|Noise Level|Cutoff|Resonance|Flt Drive|Amp|LFO1 Rate|LFO2 Rate
+Testing accessors
+
+Testing parameter: 64 - Mod 5 Source
+Parameter info: index - 64, paramName - Mod 5 Source, defaultValue - 0, label - , numSteps - 10, isDiscrete - 1, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - -|LFO 1|LFO 2|Mod Env|Amp Env|Velocity|Note|Mod Wheel|Aftertouch|Random
+Testing accessors
+
+Testing parameter: 65 - Mod 6 Amount
+Parameter info: index - 65, paramName - Mod 6 Amount, defaultValue - 0.5, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 66 - Mod 6 Destination
+Parameter info: index - 66, paramName - Mod 6 Destination, defaultValue - 0, label - , numSteps - 20, isDiscrete - 1, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - -|A WT Pos|A Pitch|A Warp|A Level|A Pan|B WT Pos|B Pitch|B Warp|B Level|B Pan|Detune|Sub Level|Noise Level|Cutoff|Resonance|Flt Drive|Amp|LFO1 Rate|LFO2 Rate
+Testing accessors
+
+Testing parameter: 67 - Mod 6 Source
+Parameter info: index - 67, paramName - Mod 6 Source, defaultValue - 0, label - , numSteps - 10, isDiscrete - 1, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - -|LFO 1|LFO 2|Mod Env|Amp Env|Velocity|Note|Mod Wheel|Aftertouch|Random
+Testing accessors
+
+Testing parameter: 68 - Master
+Parameter info: index - 68, paramName - Master, defaultValue - 0.714286, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 69 - Mod Attack
+Parameter info: index - 69, paramName - Mod Attack, defaultValue - 0.232502, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 70 - Mod Decay
+Parameter info: index - 70, paramName - Mod Decay, defaultValue - 0.605871, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 71 - Mod Release
+Parameter info: index - 71, paramName - Mod Release, defaultValue - 0.547318, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 72 - Mod Sustain
+Parameter info: index - 72, paramName - Mod Sustain, defaultValue - 0, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 73 - Cutoff
+Parameter info: index - 73, paramName - Cutoff, defaultValue - 0.884404, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 74 - Sub On
+Parameter info: index - 74, paramName - Sub On, defaultValue - 0, label - , numSteps - 2, isDiscrete - 1, isBoolean - 1, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - Off|On
+Testing accessors
+
+Testing parameter: 75 - Velocity
+Parameter info: index - 75, paramName - Velocity, defaultValue - 0.5, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 76 - Thermion Mix
+Parameter info: index - 76, paramName - Thermion Mix, defaultValue - 1, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 77 - Noise On
+Parameter info: index - 77, paramName - Noise On, defaultValue - 0, label - , numSteps - 2, isDiscrete - 1, isBoolean - 1, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - Off|On
+Testing accessors
+
+Testing parameter: 78 - Voices
+Parameter info: index - 78, paramName - Voices, defaultValue - 1, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 79 - Chorus Depth
+Parameter info: index - 79, paramName - Chorus Depth, defaultValue - 0.5, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 80 - Noise Tone
+Parameter info: index - 80, paramName - Noise Tone, defaultValue - 0.826606, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 81 - Noise Type
+Parameter info: index - 81, paramName - Noise Type, defaultValue - 0, label - , numSteps - 2, isDiscrete - 1, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - White|Pink
+Testing accessors
+
+Testing parameter: 82 - Filter Env
+Parameter info: index - 82, paramName - Filter Env, defaultValue - 0.5, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 83 - Keytrack
+Parameter info: index - 83, paramName - Keytrack, defaultValue - 0.3, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 84 - Resonance
+Parameter info: index - 84, paramName - Resonance, defaultValue - 0.15, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 85 - Noise Level
+Parameter info: index - 85, paramName - Noise Level, defaultValue - 0.2, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 86 - Osc B Level
+Parameter info: index - 86, paramName - Osc B Level, defaultValue - 0.6, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 87 - Osc B Table
+Parameter info: index - 87, paramName - Osc B Table, defaultValue - 0.25, label - , numSteps - 9, isDiscrete - 1, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - Basic Shapes|PWM|Saw Sync|Harmonic Sweep|FM Glass|Vowel Formants|Sine Fold|Thermion Tube|User WAV
+Testing accessors
+
+Testing parameter: 88 - Osc B Width
+Parameter info: index - 88, paramName - Osc B Width, defaultValue - 0.6, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 89 - LFO 1 Shape
+Parameter info: index - 89, paramName - LFO 1 Shape, defaultValue - 0, label - , numSteps - 6, isDiscrete - 1, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - Sine|Triangle|Saw Up|Saw Down|Square|S&H
+Testing accessors
+
+Testing parameter: 90 - Bend Range
+Parameter info: index - 90, paramName - Bend Range, defaultValue - 0.0833333, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 91 - Sub Level
+Parameter info: index - 91, paramName - Sub Level, defaultValue - 0.5, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Testing parameter: 92 - Sub Shape
+Parameter info: index - 92, paramName - Sub Shape, defaultValue - 0, label - , numSteps - 2, isDiscrete - 1, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - Sine|Square
+Testing accessors
+
+Testing parameter: 93 - Osc A Warp Amount
+Parameter info: index - 93, paramName - Osc A Warp Amount, defaultValue - 0, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
+Testing accessors
+
+Time taken to run test: 1 ms
+Completed tests in pluginval / Parameters
+-----------------------------------------------------------------
+Starting tests in: pluginval / Background thread state...
+
+Time taken to run test: 2 secs
+Completed tests in pluginval / Background thread state
+-----------------------------------------------------------------
+Starting tests in: pluginval / Parameter thread safety...
+
+Time taken to run test: 100 ms
+Completed tests in pluginval / Parameter thread safety
+-----------------------------------------------------------------
+Starting tests in: pluginval / auval...
+
+    AU Validation Tool
+    Version: 1.10.0 
+    Copyright 2003-2019, Apple Inc. All Rights Reserved.
+    Specify -h (-help) for command options
+
+--------------------------------------------------
+VALIDATING AUDIO UNIT: 'aumu' - 'Ande' - 'Ozda'
+--------------------------------------------------
+Manufacturer String: Ozda
+AudioUnit Name: Anode
+Component Version: 1.2.0 (0x10200)
+
+* * PASS
+--------------------------------------------------
+TESTING OPEN TIMES:
+COLD:
+Time to open AudioUnit:         86.905 ms
+WARM:
+Time to open AudioUnit:         1.799  ms
+This AudioUnit is a version 2 implementation.
+FIRST TIME:
+Time for initialization:        0.032 ms
+
+* * PASS
+--------------------------------------------------
+VERIFYING DEFAULT SCOPE FORMATS:
+Input Scope Bus Configuration:
+ Default Bus Count:0
+
+Output Scope Bus Configuration:
+ Default Bus Count:1
+    Bus Name: Output
+    Default Format: AudioStreamBasicDescription:  2 ch,  44100 Hz, Float32, deinterleaved
+    Has Channel Layouts: 0x650002 0x660002 0x670002 0x6A0002 
+    Default Layout:
+	Tag=0x650002, Num Chan Descs=0
+
+* * PASS
+--------------------------------------------------
+VERIFYING REQUIRED PROPERTIES:
+
+* * PASS
+--------------------------------------------------
+VERIFYING RECOMMENDED PROPERTIES:
+  VERIFYING PROPERTY: Latency
+    PASS
+
+* * PASS
+--------------------------------------------------
+VERIFYING OPTIONAL PROPERTIES:
+  VERIFYING PROPERTY: Tail Time
+    PASS
+  VERIFYING PROPERTY: Bypass Effect
+    PASS
+
+* * PASS
+--------------------------------------------------
+VERIFYING SPECIAL PROPERTIES:
+
+VERIFYING CUSTOM UI
+Cocoa Views Available: 1
+  JUCE_AUCocoaViewClass_fdd7db77be7afcdd
+    PASS
+
+HAS FACTORY PRESETS
+    ID:   0    Name: Init
+    ID:   1    Name: Anode Supersaw
+    ID:   2    Name: Tube Reese Bass
+    ID:   3    Name: Glass Keys
+    ID:   4    Name: Vowel Pad
+    ID:   5    Name: Sync Lead
+    ID:   6    Name: PWM Strings
+    ID:   7    Name: Fold Pluck
+    ID:   8    Name: Harmonic Organ
+    ID:   9    Name: Wobble Bass 1/8
+    ID:  10    Name: Tape
+ Choir
+    ID:  11    Name: Mirror Bell
+    ID:  12    Name: Acid Squelch
+    ID:  13    Name: Dust Noise Sweep
+    ID:  14    Name: Analog Brass
+    ID:  15    Name: Thermion Drive Demo
+    ID:  16    Name: Sub 808
+    ID:  17    Name: Deep Sine Sub
+    ID:  18    Name: Growl Bass
+    ID:  19    Name: Square Pluck Bass
+    ID:  20    Name: Rubber Bass
+    ID:  21    Name: Thermion Screamer
+    ID:  22    Name: Square Lead
+    ID:  23    Name: FM Glass Lead
+    ID:  24    Name: Vowel Lead
+    ID:  25    Name: Mirror Lead
+    ID:  26    Name: Warm Saw Pad
+    ID:  27    Name: Glass Atmosphere
+    ID:  28    Name: Harmonic Drift
+    ID:  29    Name: Tube Swell
+    ID:  30    Name: PWM Dream
+    ID:  31    Name: Dark Choir
+    ID:  32    Name: Saw Pluck
+    ID:  33    Name: Glass Pluck
+    ID:  34    Name: Sync Pluck
+    ID:  35    Name: Mallet
+    ID:  36    Name: Harp Pluck
+    ID:  37    Name: Kalimba
+    ID:  38    Name: Tube Pluck
+    ID:  39    Name: Electric Keys
+    ID:  40    Name: Soft Piano
+    ID:  41    Name: Tine Bell
+    ID:  42    Name: Drawbar Organ
+    ID:  43    Name: Clav Funk
+    ID:  44    Name: Analog Strings
+    ID:  45    Name: Slow Strings
+    ID:  46    Name: Brass Stab
+    ID:  47    Name: Horn Section
+    ID:  48    Name: Synth Cello
+    ID:  49    Name: Octave Brass
+    ID:  50    Name: Riser Sweep
+    ID:  51    Name: Wind
+    ID:  52    Name: Random Bleeps
+    ID:  53    Name: Tape Warble
+    ID:  54    Name: Metallic Drone
+    ID:  55    Name: Sub Drop
+    ID:  56    Name: Glitch Gate
+
+VERIFYING CLASS INFO
+    PASS
+
+TESTING HOST CALLBACKS
+    PASS
+
+* * PASS
+--------------------------------------------------
+PUBLISHED PARAMETER INFO:
+
+# # # 94 Global Scope Parameters:
+Parameter ID:2984573
+Name: Osc A On
+Parameter Type: Boolean
+Values: Minimum = Off, Default = On, Maximum = On
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:3014364
+Name: Osc B On
+Parameter Type: Boolean
+Values: Minimum = Off, Default = Off, Maximum = On
+Flags: Values Hav
+e Strings, High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:3952747
+Name: Filter Type
+Parameter Type: Indexed
+Values: Minimum = LP 12, Default = LP 24, Maximum = HP 12
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+Parameter has Value Strings
+Num Strings = 4
+Value: 0,  String: LP 12
+Value: 1,  String: LP 24
+Value: 2,  String: BP 12
+Value: 3,  String: HP 12
+  -parameter PASS
+
+Parameter ID:92521538
+Name: Osc A Octave
+Parameter Type: Generic
+Values: Minimum = -3, Default = 0, Maximum = 3
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:92522431
+Name: Osc A Pan
+Parameter Type: Generic
+Values: Minimum = 100 L, Default = C, Maximum = 100 R
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:92522870
+Name: Osc A WT Pos
+Parameter Type: Generic
+Values: Minimum = 0 %, Default = 0 %, Maximum = 100 %
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:92527634
+Name: Osc A Unison
+Parameter Type: Generic
+Values: Minimum = 1, Default = 1, Maximum = 7
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:92939430
+Name: Amp Attack
+Parameter Type: Generic
+Values: Minimum = 0 ms, Default = 3 ms, Maximum = 10.00 s
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:92939433
+Name: Amp Decay
+Parameter Type: Generic
+Values: Minimum = 5 ms, Default = 400 ms, Maximum = 10.00 s
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:92939447
+Name: Amp Release
+Parameter Type: Generic
+Values: Minimum = 5 ms, Default = 350 ms, Maximum = 15.00 s
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:92939448
+Name: Amp Sustain
+Parameter Type: Generic
+Values: Minimum = 0 %, Default = 80 %, Maximum = 100 %
+Flags: Values Have Strings, Hi
+gh Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:93445059
+Name: Osc B Octave
+Parameter Type: Generic
+Values: Minimum = -3, Default = 0, Maximum = 3
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:93445952
+Name: Osc B Pan
+Parameter Type: Generic
+Values: Minimum = 100 L, Default = C, Maximum = 100 R
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:93446391
+Name: Osc B WT Pos
+Parameter Type: Generic
+Values: Minimum = 0 %, Default = 0 %, Maximum = 100 %
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:93451155
+Name: Osc B Unison
+Parameter Type: Generic
+Values: Minimum = 1, Default = 1, Maximum = 7
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:98444197
+Name: Glide
+Parameter Type: Generic
+Values: Minimum = 0 ms, Default = 0 ms, Maximum = 2.00 s
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:107544185
+Name: Filter Drive
+Parameter Type: Generic
+Values: Minimum = 0 %, Default = 0 %, Maximum = 100 %
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:110321546
+Name: Thermion On
+Parameter Type: Boolean
+Values: Minimum = Off, Default = On, Maximum = On
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:110321551
+Name: Oversampling
+Parameter Type: Indexed
+Values: Minimum = 1x, Default = 4x, Maximum = 8x
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+Parameter has Value Strings
+Num Strings = 3
+Value: 0,  String: 1x
+Value: 1,  String: 4x
+Value: 2,  String: 8x
+  -parameter PASS
+
+Parameter ID:113126854
+Name: Stereo Width
+Parameter Type: Generic
+Values: Minimum = 0 %, Default = 100 %, Maximum = 200 %
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Par
+ameter ID:279280289
+Name: Sub Octave
+Parameter Type: Indexed
+Values: Minimum = -1 Oct, Default = -1 Oct, Maximum = -2 Oct
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+Parameter has Value Strings
+Num Strings = 2
+Value: 0,  String: -1 Oct
+Value: 1,  String: -2 Oct
+  -parameter PASS
+
+Parameter ID:298360675
+Name: Osc B Warp Amount
+Parameter Type: Generic
+Values: Minimum = 0 %, Default = 0 %, Maximum = 100 %
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:369987190
+Name: Osc B Detune
+Parameter Type: Generic
+Values: Minimum = 0 %, Default = 25 %, Maximum = 100 %
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:589532849
+Name: LFO 2 Retrigger
+Parameter Type: Boolean
+Values: Minimum = Off, Default = On, Maximum = On
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:632422544
+Name: Voice Mode
+Parameter Type: Indexed
+Values: Minimum = Poly, Default = Poly, Maximum = Legato
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+Parameter has Value Strings
+Num Strings = 3
+Value: 0,  String: Poly
+Value: 1,  String: Mono
+Value: 2,  String: Legato
+  -parameter PASS
+
+Parameter ID:654551662
+Name: LFO 1 Division
+Parameter Type: Indexed
+Values: Minimum = 8 bars, Default = 1/4, Maximum = 1/32
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+Parameter has Value Strings
+Num Strings = 15
+Value: 0,  String: 8 bars
+Value: 1,  String: 4 bars
+Value: 2,  String: 2 bars
+Value: 3,  String: 1 bar
+Value: 4,  String: 1/2
+Value: 5,  String: 1/4.
+Value: 6,  String: 1/2T
+Value: 7,  String: 1/4
+Value: 8,  String: 1/8.
+Value: 9,  String: 1/4T
+Value: 10,  String: 1/8
+Value: 11,  String: 1/8T
+Value: 12,  String: 1/16
+Value: 13,  String: 1/16T
+Value: 14,  String: 1/32
+  -parameter PASS
+
+Parameter ID:655475183
+Name: LFO 2 Division
+Parameter Type: Indexed
+Values: Minimum = 8 bars, Default = 1/4, Maximum = 1/32
+Flags: Values Have Strings, High Resolu
+tion, Readable, Writable 
+Parameter has Value Strings
+Num Strings = 15
+Value: 0,  String: 8 bars
+Value: 1,  String: 4 bars
+Value: 2,  String: 2 bars
+Value: 3,  String: 1 bar
+Value: 4,  String: 1/2
+Value: 5,  String: 1/4.
+Value: 6,  String: 1/2T
+Value: 7,  String: 1/4
+Value: 8,  String: 1/8.
+Value: 9,  String: 1/4T
+Value: 10,  String: 1/8
+Value: 11,  String: 1/8T
+Value: 12,  String: 1/16
+Value: 13,  String: 1/16T
+Value: 14,  String: 1/32
+  -parameter PASS
+
+Parameter ID:712748415
+Name: LFO 2 Shape
+Parameter Type: Indexed
+Values: Minimum = Sine, Default = Sine, Maximum = S&H
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+Parameter has Value Strings
+Num Strings = 6
+Value: 0,  String: Sine
+Value: 1,  String: Triangle
+Value: 2,  String: Saw Up
+Value: 3,  String: Saw Down
+Value: 4,  String: Square
+Value: 5,  String: S&H
+  -parameter PASS
+
+Parameter ID:720421592
+Name: Osc A Fine
+Parameter Type: Generic
+Values: Minimum = -100 ct, Default = 0 ct, Maximum = 100 ct
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:720805004
+Name: Osc A Semi
+Parameter Type: Generic
+Values: Minimum = -12, Default = 0, Maximum = 12
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:720920486
+Name: Osc A Warp
+Parameter Type: Indexed
+Values: Minimum = Off, Default = Off, Maximum = Asym
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+Parameter has Value Strings
+Num Strings = 5
+Value: 0,  String: Off
+Value: 1,  String: Bend
+Value: 2,  String: Sync
+Value: 3,  String: Mirror
+Value: 4,  String: Asym
+  -parameter PASS
+
+Parameter ID:737210490
+Name: Chorus Rate
+Parameter Type: Generic
+Values: Minimum = 0.05 Hz, Default = 0.40 Hz, Maximum = 5.00 Hz
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:749050743
+Name: Osc B Fine
+Parameter Type: Generic
+Values: Minimum = -100 ct, Default = 0 ct, Maximum = 100 ct
+Flags: Values Have Strings, High Resolution, Can
+ Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:749434155
+Name: Osc B Semi
+Parameter Type: Generic
+Values: Minimum = -12, Default = 0, Maximum = 12
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:749549637
+Name: Osc B Warp
+Parameter Type: Indexed
+Values: Minimum = Off, Default = Off, Maximum = Asym
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+Parameter has Value Strings
+Num Strings = 5
+Value: 0,  String: Off
+Value: 1,  String: Bend
+Value: 2,  String: Sync
+Value: 3,  String: Mirror
+Value: 4,  String: Asym
+  -parameter PASS
+
+Parameter ID:774660503
+Name: Osc A Detune
+Parameter Type: Generic
+Values: Minimum = 0 %, Default = 25 %, Maximum = 100 %
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:785786754
+Name: Chorus Mix
+Parameter Type: Generic
+Values: Minimum = 0 %, Default = 0 %, Maximum = 100 %
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:791917988
+Name: Thermion Bias
+Parameter Type: Generic
+Values: Minimum = -100 %, Default = 0 %, Maximum = +100 %
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:792446989
+Name: Thermion Tape
+Parameter Type: Generic
+Values: Minimum = 0 %, Default = 30 %, Maximum = 100 %
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:863662630
+Name: Osc A Level
+Parameter Type: Generic
+Values: Minimum = 0 %, Default = 75 %, Maximum = 100 %
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:870912624
+Name: Osc A Table
+Parameter Type: Indexed
+Values: Minimum = Basic Shapes, Default = Basic Shapes, Maximum = User WAV
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+Parameter has Value Strings
+Num Strings = 9
+Value: 0,  String: Basic Shapes
+Value: 1,  String: PWM
+Value: 2,  String: Saw Sync
+Value: 3,  String: Ha
+rmonic Sweep
+Value: 4,  String: FM Glass
+Value: 5,  String: Vowel Formants
+Value: 6,  String: Sine Fold
+Value: 7,  String: Thermion Tube
+Value: 8,  String: User WAV
+  -parameter PASS
+
+Parameter ID:873923688
+Name: Osc A Width
+Parameter Type: Generic
+Values: Minimum = 0 %, Default = 60 %, Maximum = 100 %
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:875980624
+Name: Filter On
+Parameter Type: Boolean
+Values: Minimum = Off, Default = On, Maximum = On
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:929260543
+Name: Thermion Drive
+Parameter Type: Generic
+Values: Minimum = 0.0 dB, Default = 6.0 dB, Maximum = 36.0 dB
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:964158115
+Name: LFO 1 Rate
+Parameter Type: Generic
+Values: Minimum = 0.01 Hz, Default = 2.00 Hz, Maximum = 30 Hz
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:964210782
+Name: LFO 1 Sync
+Parameter Type: Boolean
+Values: Minimum = Off, Default = Off, Maximum = On
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:992787266
+Name: LFO 2 Rate
+Parameter Type: Generic
+Values: Minimum = 0.01 Hz, Default = 0.50 Hz, Maximum = 30 Hz
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:992839933
+Name: LFO 2 Sync
+Parameter Type: Boolean
+Values: Minimum = Off, Default = Off, Maximum = On
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:994206162
+Name: LFO 1 Retrigger
+Parameter Type: Boolean
+Values: Minimum = Off, Default = On, Maximum = On
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:1021273197
+Name: Mod 1 Amount
+Parameter Type: Generic
+Values: Minimum = -100 %, Default = 0 %, Maximum = +100 %
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable
+, Writable 
+  -parameter PASS
+
+Parameter ID:1021276266
+Name: Mod 1 Destination
+Parameter Type: Indexed
+Values: Minimum = -, Default = -, Maximum = LFO2 Rate
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+Parameter has Value Strings
+Num Strings = 20
+Value: 0,  String: -
+Value: 1,  String: A WT Pos
+Value: 2,  String: A Pitch
+Value: 3,  String: A Warp
+Value: 4,  String: A Level
+Value: 5,  String: A Pan
+Value: 6,  String: B WT Pos
+Value: 7,  String: B Pitch
+Value: 8,  String: B Warp
+Value: 9,  String: B Level
+Value: 10,  String: B Pan
+Value: 11,  String: Detune
+Value: 12,  String: Sub Level
+Value: 13,  String: Noise Level
+Value: 14,  String: Cutoff
+Value: 15,  String: Resonance
+Value: 16,  String: Flt Drive
+Value: 17,  String: Amp
+Value: 18,  String: LFO1 Rate
+Value: 19,  String: LFO2 Rate
+  -parameter PASS
+
+Parameter ID:1021290633
+Name: Mod 1 Source
+Parameter Type: Indexed
+Values: Minimum = -, Default = -, Maximum = Random
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+Parameter has Value Strings
+Num Strings = 10
+Value: 0,  String: -
+Value: 1,  String: LFO 1
+Value: 2,  String: LFO 2
+Value: 3,  String: Mod Env
+Value: 4,  String: Amp Env
+Value: 5,  String: Velocity
+Value: 6,  String: Note
+Value: 7,  String: Mod Wheel
+Value: 8,  String: Aftertouch
+Value: 9,  String: Random
+  -parameter PASS
+
+Parameter ID:1022196718
+Name: Mod 2 Amount
+Parameter Type: Generic
+Values: Minimum = -100 %, Default = 0 %, Maximum = +100 %
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:1022199787
+Name: Mod 2 Destination
+Parameter Type: Indexed
+Values: Minimum = -, Default = -, Maximum = LFO2 Rate
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+Parameter has Value Strings
+Num Strings = 20
+Value: 0,  String: -
+Value: 1,  String: A WT Pos
+Value: 2,  String: A Pitch
+Value: 3,  String: A Warp
+Value: 4,  String: A Level
+Value: 5,  String: A Pan
+Value: 6,  String: B WT Pos
+Value: 7,  String: B Pitch
+Value: 8,  String: B Warp
+Value: 9,  Stri
+ng: B Level
+Value: 10,  String: B Pan
+Value: 11,  String: Detune
+Value: 12,  String: Sub Level
+Value: 13,  String: Noise Level
+Value: 14,  String: Cutoff
+Value: 15,  String: Resonance
+Value: 16,  String: Flt Drive
+Value: 17,  String: Amp
+Value: 18,  String: LFO1 Rate
+Value: 19,  String: LFO2 Rate
+  -parameter PASS
+
+Parameter ID:1022214154
+Name: Mod 2 Source
+Parameter Type: Indexed
+Values: Minimum = -, Default = -, Maximum = Random
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+Parameter has Value Strings
+Num Strings = 10
+Value: 0,  String: -
+Value: 1,  String: LFO 1
+Value: 2,  String: LFO 2
+Value: 3,  String: Mod Env
+Value: 4,  String: Amp Env
+Value: 5,  String: Velocity
+Value: 6,  String: Note
+Value: 7,  String: Mod Wheel
+Value: 8,  String: Aftertouch
+Value: 9,  String: Random
+  -parameter PASS
+
+Parameter ID:1022624711
+Name: OS Filter
+Parameter Type: Indexed
+Values: Minimum = Low Latency (IIR), Default = Low Latency (IIR), Maximum = Linear Phase (FIR)
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+Parameter has Value Strings
+Num Strings = 2
+Value: 0,  String: Low Latency (IIR)
+Value: 1,  String: Linear Phase (FIR)
+  -parameter PASS
+
+Parameter ID:1023120239
+Name: Mod 3 Amount
+Parameter Type: Generic
+Values: Minimum = -100 %, Default = 0 %, Maximum = +100 %
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:1023123308
+Name: Mod 3 Destination
+Parameter Type: Indexed
+Values: Minimum = -, Default = -, Maximum = LFO2 Rate
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+Parameter has Value Strings
+Num Strings = 20
+Value: 0,  String: -
+Value: 1,  String: A WT Pos
+Value: 2,  String: A Pitch
+Value: 3,  String: A Warp
+Value: 4,  String: A Level
+Value: 5,  String: A Pan
+Value: 6,  String: B WT Pos
+Value: 7,  String: B Pitch
+Value: 8,  String: B Warp
+Value: 9,  String: B Level
+Value: 10,  String: B Pan
+Value: 11,  String: Detune
+Value: 12,  String: Sub Level
+Value: 13,  String: Noise Level
+Value: 14,  String: Cutoff
+V
+alue: 15,  String: Resonance
+Value: 16,  String: Flt Drive
+Value: 17,  String: Amp
+Value: 18,  String: LFO1 Rate
+Value: 19,  String: LFO2 Rate
+  -parameter PASS
+
+Parameter ID:1023137675
+Name: Mod 3 Source
+Parameter Type: Indexed
+Values: Minimum = -, Default = -, Maximum = Random
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+Parameter has Value Strings
+Num Strings = 10
+Value: 0,  String: -
+Value: 1,  String: LFO 1
+Value: 2,  String: LFO 2
+Value: 3,  String: Mod Env
+Value: 4,  String: Amp Env
+Value: 5,  String: Velocity
+Value: 6,  String: Note
+Value: 7,  String: Mod Wheel
+Value: 8,  String: Aftertouch
+Value: 9,  String: Random
+  -parameter PASS
+
+Parameter ID:1024043760
+Name: Mod 4 Amount
+Parameter Type: Generic
+Values: Minimum = -100 %, Default = 0 %, Maximum = +100 %
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:1024046829
+Name: Mod 4 Destination
+Parameter Type: Indexed
+Values: Minimum = -, Default = -, Maximum = LFO2 Rate
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+Parameter has Value Strings
+Num Strings = 20
+Value: 0,  String: -
+Value: 1,  String: A WT Pos
+Value: 2,  String: A Pitch
+Value: 3,  String: A Warp
+Value: 4,  String: A Level
+Value: 5,  String: A Pan
+Value: 6,  String: B WT Pos
+Value: 7,  String: B Pitch
+Value: 8,  String: B Warp
+Value: 9,  String: B Level
+Value: 10,  String: B Pan
+Value: 11,  String: Detune
+Value: 12,  String: Sub Level
+Value: 13,  String: Noise Level
+Value: 14,  String: Cutoff
+Value: 15,  String: Resonance
+Value: 16,  String: Flt Drive
+Value: 17,  String: Amp
+Value: 18,  String: LFO1 Rate
+Value: 19,  String: LFO2 Rate
+  -parameter PASS
+
+Parameter ID:1024061196
+Name: Mod 4 Source
+Parameter Type: Indexed
+Values: Minimum = -, Default = -, Maximum = Random
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+Parameter has Value Strings
+Num Strings = 10
+Value: 0,  String: -
+Value: 1,  String: LFO 1
+Value: 2,  String: LFO 2
+Value: 3,  String: Mod Env
+Value: 4,  String: Amp Env
+Va
+lue: 5,  String: Velocity
+Value: 6,  String: Note
+Value: 7,  String: Mod Wheel
+Value: 8,  String: Aftertouch
+Value: 9,  String: Random
+  -parameter PASS
+
+Parameter ID:1024967281
+Name: Mod 5 Amount
+Parameter Type: Generic
+Values: Minimum = -100 %, Default = 0 %, Maximum = +100 %
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:1024970350
+Name: Mod 5 Destination
+Parameter Type: Indexed
+Values: Minimum = -, Default = -, Maximum = LFO2 Rate
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+Parameter has Value Strings
+Num Strings = 20
+Value: 0,  String: -
+Value: 1,  String: A WT Pos
+Value: 2,  String: A Pitch
+Value: 3,  String: A Warp
+Value: 4,  String: A Level
+Value: 5,  String: A Pan
+Value: 6,  String: B WT Pos
+Value: 7,  String: B Pitch
+Value: 8,  String: B Warp
+Value: 9,  String: B Level
+Value: 10,  String: B Pan
+Value: 11,  String: Detune
+Value: 12,  String: Sub Level
+Value: 13,  String: Noise Level
+Value: 14,  String: Cutoff
+Value: 15,  String: Resonance
+Value: 16,  String: Flt Drive
+Value: 17,  String: Amp
+Value: 18,  String: LFO1 Rate
+Value: 19,  String: LFO2 Rate
+  -parameter PASS
+
+Parameter ID:1024984717
+Name: Mod 5 Source
+Parameter Type: Indexed
+Values: Minimum = -, Default = -, Maximum = Random
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+Parameter has Value Strings
+Num Strings = 10
+Value: 0,  String: -
+Value: 1,  String: LFO 1
+Value: 2,  String: LFO 2
+Value: 3,  String: Mod Env
+Value: 4,  String: Amp Env
+Value: 5,  String: Velocity
+Value: 6,  String: Note
+Value: 7,  String: Mod Wheel
+Value: 8,  String: Aftertouch
+Value: 9,  String: Random
+  -parameter PASS
+
+Parameter ID:1025890802
+Name: Mod 6 Amount
+Parameter Type: Generic
+Values: Minimum = -100 %, Default = 0 %, Maximum = +100 %
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:1025893871
+Name: Mod 6 Destination
+Parameter Type: Indexed
+Values: Minimum = -, Default = -, Maximum = LFO2 Rate
+Flags: Values Have
+ Strings, High Resolution, Readable, Writable 
+Parameter has Value Strings
+Num Strings = 20
+Value: 0,  String: -
+Value: 1,  String: A WT Pos
+Value: 2,  String: A Pitch
+Value: 3,  String: A Warp
+Value: 4,  String: A Level
+Value: 5,  String: A Pan
+Value: 6,  String: B WT Pos
+Value: 7,  String: B Pitch
+Value: 8,  String: B Warp
+Value: 9,  String: B Level
+Value: 10,  String: B Pan
+Value: 11,  String: Detune
+Value: 12,  String: Sub Level
+Value: 13,  String: Noise Level
+Value: 14,  String: Cutoff
+Value: 15,  String: Resonance
+Value: 16,  String: Flt Drive
+Value: 17,  String: Amp
+Value: 18,  String: LFO1 Rate
+Value: 19,  String: LFO2 Rate
+  -parameter PASS
+
+Parameter ID:1025908238
+Name: Mod 6 Source
+Parameter Type: Indexed
+Values: Minimum = -, Default = -, Maximum = Random
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+Parameter has Value Strings
+Num Strings = 10
+Value: 0,  String: -
+Value: 1,  String: LFO 1
+Value: 2,  String: LFO 2
+Value: 3,  String: Mod Env
+Value: 4,  String: Amp Env
+Value: 5,  String: Velocity
+Value: 6,  String: Note
+Value: 7,  String: Mod Wheel
+Value: 8,  String: Aftertouch
+Value: 9,  String: Random
+  -parameter PASS
+
+Parameter ID:1066216034
+Name: Master
+Parameter Type: Generic
+Values: Minimum = -36.0 dB, Default = -6.0 dB, Maximum = 6.0 dB
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:1069762882
+Name: Mod Attack
+Parameter Type: Generic
+Values: Minimum = 0 ms, Default = 5 ms, Maximum = 10.00 s
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:1069762885
+Name: Mod Decay
+Parameter Type: Generic
+Values: Minimum = 5 ms, Default = 500 ms, Maximum = 10.00 s
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:1069762899
+Name: Mod Release
+Parameter Type: Generic
+Values: Minimum = 5 ms, Default = 400 ms, Maximum = 15.00 s
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parame
+ter ID:1069762900
+Name: Mod Sustain
+Parameter Type: Generic
+Values: Minimum = 0 %, Default = 0 %, Maximum = 100 %
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:1160848606
+Name: Cutoff
+Parameter Type: Generic
+Values: Minimum = 20 Hz, Default = 9.00 kHz, Maximum = 20.00 kHz
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:1255935038
+Name: Sub On
+Parameter Type: Boolean
+Values: Minimum = Off, Default = Off, Maximum = On
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:1267986082
+Name: Velocity
+Parameter Type: Generic
+Values: Minimum = 0 %, Default = 50 %, Maximum = 100 %
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:1272482321
+Name: Thermion Mix
+Parameter Type: Generic
+Values: Minimum = 0 %, Default = 100 %, Maximum = 100 %
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:1279638820
+Name: Noise On
+Parameter Type: Boolean
+Values: Minimum = Off, Default = Off, Maximum = On
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:1336493441
+Name: Voices
+Parameter Type: Generic
+Values: Minimum = 1, Default = 12, Maximum = 12
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:1365875305
+Name: Chorus Depth
+Parameter Type: Generic
+Values: Minimum = 0 %, Default = 50 %, Maximum = 100 %
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:1372412791
+Name: Noise Tone
+Parameter Type: Generic
+Values: Minimum = 200 Hz, Default = 9.00 kHz, Maximum = 20.00 kHz
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:1372422463
+Name: Noise Type
+Parameter Type: Indexed
+Values: Minimum = White, Default = White, Maximum = Pink
+Flags: Values Have Strings, Hig
+h Resolution, Readable, Writable 
+Parameter has Value Strings
+Num Strings = 2
+Value: 0,  String: White
+Value: 1,  String: Pink
+  -parameter PASS
+
+Parameter ID:1385586076
+Name: Filter Env
+Parameter Type: Generic
+Values: Minimum = -100 %, Default = 0 %, Maximum = +100 %
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:1385591566
+Name: Keytrack
+Parameter Type: Generic
+Values: Minimum = 0 %, Default = 30 %, Maximum = 100 %
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:1385598287
+Name: Resonance
+Parameter Type: Generic
+Values: Minimum = 0 %, Default = 15 %, Maximum = 100 %
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:1734928927
+Name: Noise Level
+Parameter Type: Generic
+Values: Minimum = 0 %, Default = 20 %, Maximum = 100 %
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:1751166311
+Name: Osc B Level
+Parameter Type: Generic
+Values: Minimum = 0 %, Default = 60 %, Maximum = 100 %
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:1758416305
+Name: Osc B Table
+Parameter Type: Indexed
+Values: Minimum = Basic Shapes, Default = Saw Sync, Maximum = User WAV
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+Parameter has Value Strings
+Num Strings = 9
+Value: 0,  String: Basic Shapes
+Value: 1,  String: PWM
+Value: 2,  String: Saw Sync
+Value: 3,  String: Harmonic Sweep
+Value: 4,  String: FM Glass
+Value: 5,  String: Vowel Formants
+Value: 6,  String: Sine Fold
+Value: 7,  String: Thermion Tube
+Value: 8,  String: User WAV
+  -parameter PASS
+
+Parameter ID:1761427369
+Name: Osc B Width
+Parameter Type: Generic
+Values: Minimum = 0 %, Default = 60 %, Maximum = 100 %
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:1972728382
+Name: LFO 1 Shape
+Parameter Type: Indexed
+Values: Minimum
+ = Sine, Default = Sine, Maximum = S&H
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+Parameter has Value Strings
+Num Strings = 6
+Value: 0,  String: Sine
+Value: 1,  String: Triangle
+Value: 2,  String: Saw Up
+Value: 3,  String: Saw Down
+Value: 4,  String: Square
+Value: 5,  String: S&H
+  -parameter PASS
+
+Parameter ID:2019435191
+Name: Bend Range
+Parameter Type: Generic
+Values: Minimum = 0, Default = 2, Maximum = 24
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:2097679557
+Name: Sub Level
+Parameter Type: Generic
+Values: Minimum = 0 %, Default = 50 %, Maximum = 100 %
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:2104213730
+Name: Sub Shape
+Parameter Type: Indexed
+Values: Minimum = Sine, Default = Sine, Maximum = Square
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+Parameter has Value Strings
+Num Strings = 2
+Value: 0,  String: Sine
+Value: 1,  String: Square
+  -parameter PASS
+
+Parameter ID:2105815138
+Name: Osc A Warp Amount
+Parameter Type: Generic
+Values: Minimum = 0 %, Default = 0 %, Maximum = 100 %
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Testing that parameters retain value across reset and initialization
+  PASS
+
+* * PASS
+--------------------------------------------------
+FORMAT TESTS:
+
+Reported Channel Capabilities (explicit):
+      [0, 2]  
+
+No Input, Output Chans:
+0-1   0-2   0-4   0-5   0-6   0-7   0-8
+      X                                   
+
+# # AudioChannelLayouts (4), Output Scope:
+ChannelLayout is Writable: T
+The Unit publishes the following Channel Layouts:
+  0x650002, 0x660002, 0x670002, 0x6A0002, 
+
+Is Audio Channel Layout Available:
+Mono    Stereo  Binau.  AU_4    Ambi.   AU_5    AU_5_0  AU_6    AU_6_0  AU_7_0  AU_7_0F AU_8    AU_5_1  AU_6_1  AU_7_1  AU_7_1F 
+        X       X                                                                                                               
+
+Current Fo
+rmat:AudioStreamBasicDescription:  2 ch,  44100 Hz, Float32, deinterleaved
+Current Format Tag = 0x650002, New Format Tag = 0x650002, Successsful
+
+Current Format:AudioStreamBasicDescription:  2 ch,  44100 Hz, Float32, deinterleaved
+Current Format Tag = 0x650002, New Format Tag = 0x6A0002, Successsful
+
+* * PASS
+--------------------------------------------------
+RENDER TESTS:
+
+Output Format: AudioStreamBasicDescription:  2 ch,  44100 Hz, Float32, deinterleaved
+Render Test at 512 frames
+Slicing Render Test at 64 frames
+  PASS
+
+
+Render Test at 64 frames, sample rate: 22050 Hz
+Render Test at 137 frames, sample rate: 96000 Hz
+Render Test at 4096 frames, sample rate: 48000 Hz
+Render Test at 4096 frames, sample rate: 192000 Hz
+Render Test at 4096 frames, sample rate: 11025 Hz
+Render Test at 512 frames, sample rate: 44100 Hz
+  PASS
+
+Bad Max Frames - Render should fail
+  PASS
+
+Checking parameter setting
+Using AudioUnitSetParameter
+Using AudioUnitScheduleParameter
+  PASS
+
+Checking ramped parameter scheduling
+  PASS
+
+Test MIDI
+  PASS
+
+Stress Test
+Render for 20 seconds of audio at frame size: 512, sample rate: 44100 Hz
+  PASS
+
+* * PASS
+--------------------------------------------------
+AU VALIDATION SUCCEEDED.
+--------------------------------------------------
+
+auval exited with code: 0
+
+Time taken to run test: 1 sec
+Completed tests in pluginval / auval
+-----------------------------------------------------------------
+Starting tests in: pluginval / vst3 validator...
+
+Time taken to run test: 0
+Completed tests in pluginval / vst3 validator
+-----------------------------------------------------------------
+Starting tests in: pluginval / Basic bus...
+Completed tests in pluginval / Basic bus
+-----------------------------------------------------------------
+Starting tests in: pluginval / Listing available buses...
+Inputs:
+	Named layouts: None
+	Discrete layouts: None
+Outputs:
+	Named layouts: Stereo
+	Discrete layouts: None
+Main bus num input channels: 0
+Main bus num output channels: 2
+Completed tests in pluginval / Listing available buses
+-----------------------------------------------------------------
+Starting tests in: pluginval / Enabling all buses...
+Completed tests in pluginval / Enabling all buses
+-----------------------------------------------------------------
+Starting tests in: pluginval / Disabling non-main busses...
+Completed tests in pluginval / Disabling non-main busses
+-----------------------------------------------------------------
+Starting tests in: pluginval / Restoring default layout...
+Main bus num input channels: 0
+Main bus num output channels: 2
+
+Time taken to run test: 1 ms
+Completed tests in pluginval / Restoring default layout
+-----------------------------------------------------------------
+Starting tests in: pluginval / Fuzz parameters...
+Fuzz testing parameter: 0 - Osc A On
+Fuzz testing parameter: 1 - Osc B On
+Fuzz testing parameter: 2 - Filter Type
+Fuzz testing parameter: 3 - Osc A Octave
+Fuzz testing parameter: 4 - Osc A Pan
+Fuzz testing parameter: 5 - Osc A WT Pos
+Fuzz testing parameter: 6 - Osc A Unison
+Fuzz testing parameter: 7 - Amp Attack
+Fuzz testing parameter: 8 - Amp Decay
+Fuzz testing parameter: 9 - Amp Release
+Fuzz testing parameter: 10 - Amp Sustain
+Fuzz testing parameter: 11 - Osc B Octave
+Fuzz testing parameter: 12 - Osc B Pan
+Fuzz testing parameter: 13 - Osc B WT Pos
+Fuzz testing parameter: 14 - Osc B Unison
+Fuzz testing parameter: 15 - Glide
+Fuzz testing parameter: 16 - Filter Drive
+Fuzz testing parameter: 17 - Thermion On
+Fuzz testing parameter: 18 - Oversampling
+Fuzz testing parameter: 19 - Stereo Width
+Fuzz testing parameter: 20 - Sub Octave
+Fuzz testing parameter: 21 - Osc B Warp Amount
+Fuzz testing parameter: 22 - Osc B Detune
+Fuzz testing parameter: 23 - LFO 2 Retrigger
+Fuzz testing parameter: 24 - Voice Mode
+Fuzz testing parameter: 25 - LFO 1 Division
+Fuzz testing parameter: 26 - LFO 2 Division
+Fuzz testing parameter: 27 - LFO 2 Shape
+Fuzz testing parameter: 28 - Osc A Fine
+Fuzz testing parameter: 29 - Osc A Semi
+Fuzz testing parameter: 30 - Osc A Warp
+Fuzz testing parameter: 31 - Chorus Rate
+Fuzz testing parameter: 32 - Osc B Fine
+Fuzz testing parameter: 33 - Osc B Semi
+Fuzz testing parameter: 34 - Osc B Warp
+Fuzz testing parameter: 35 - Osc A Detune
+Fuzz testing parameter: 36 - Chorus Mix
+Fuzz testing parameter: 37 - Thermion Bias
+Fuzz testing parameter: 38 - Thermion Tape
+Fuzz testing parameter: 39 - Osc A Level
+Fuzz testing parameter: 40 - Osc A Table
+Fuzz testing parameter: 41 - Osc A Width
+Fuzz testing parameter: 42 - Filter On
+Fuzz testing parameter: 43 - Thermion Drive
+Fuzz testing parameter: 44 - LFO 1 Rate
+Fuzz testing parameter: 45 - LFO 1 Sync
+Fuzz testing parameter: 46 - LFO 2 Rate
+Fuzz testing parameter: 47 - LFO 2 Sync
+Fuzz testing parameter: 48 - LFO 1 Retrigger
+Fuzz testing parameter: 49 - Mod 1 Amount
+Fuzz testing parameter: 50 - Mod 1 Destination
+Fuzz testing parameter: 51 - Mod 1 Source
+Fuzz testing parameter: 52 - Mod 2 Amount
+Fuzz testing parameter: 53 - Mod 2 Destination
+Fuzz testing parameter: 54 - Mod 2 Source
+Fuzz testing parameter: 55 - OS Filter
+Fuzz testing parameter: 56 - Mod 3 Amount
+Fuzz testing parameter: 57 - Mod 3 Destination
+Fuzz testing parameter: 58 - Mod 3 Source
+Fuzz testing parameter: 59 - Mod 4 Amount
+Fuzz testing parameter: 60 - Mod 4 Destination
+Fuzz testing parameter: 61 - Mod 4 Source
+Fuzz testing parameter: 62 - Mod 5 Amount
+Fuzz testing parameter: 63 - Mod 5 Destination
+Fuzz testing parameter: 64 - Mod 5 Source
+Fuzz testing parameter: 65 - Mod 6 Amount
+Fuzz testing parameter: 66 - Mod 6 Destination
+Fuzz testing parameter: 67 - Mod 6 Source
+Fuzz testing parameter: 68 - Master
+Fuzz testing parameter: 69 - Mod Attack
+Fuzz testing parameter: 70 - Mod Decay
+Fuzz testing parameter: 71 - Mod Release
+Fuzz testing parameter: 72 - Mod Sustain
+Fuzz testing parameter: 73 - Cutoff
+Fuzz testing parameter: 74 - Sub On
+Fuzz testing parameter: 75 - Velocity
+Fuzz testing parameter: 76 - Thermion Mix
+Fuzz testing parameter: 77 - Noise On
+Fuzz testing parameter: 78 - Voices
+Fuzz testing parameter: 79 - Chorus Depth
+Fuzz testing parameter: 80 - Noise Tone
+Fuzz testing parameter: 81 - Noise Type
+Fuzz testing parameter: 82 - Filter Env
+Fuzz testing parameter: 83 - Keytrack
+Fuzz testing parameter: 84 - Resonance
+Fuzz testing parameter: 85 - Noise Level
+Fuzz testing parameter: 86 - Osc B Level
+Fuzz testing parameter: 87 - Osc B Table
+Fuzz testing parameter: 88 - Osc B Width
+Fuzz testing parameter: 89 - LFO 1 Shape
+Fuzz testing parameter: 90 - Bend Range
+Fuzz testing parameter: 91 - Sub Level
+Fuzz testing parameter: 92 - Sub Shape
+Fuzz testing parameter: 93 - Osc A Warp Amount
+
+Time taken to run test: 2 ms
+
+Time taken to run all tests: 1 min 2 secs
+Completed tests in pluginval / Fuzz parameters
+SUCCESS
