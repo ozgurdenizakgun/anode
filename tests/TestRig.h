@@ -4,6 +4,7 @@
 
 #include <chrono>
 #include <cstdio>
+#include <cstdlib>
 #include <memory>
 #include <string>
 #include <vector>
@@ -92,11 +93,18 @@ inline EngineParams heavyParams (int oversampling, int osFilter)
 inline std::string cpuName()
 {
     char buffer[256] = {};
+   #if defined (_WIN32)
+    // no sysctl on Windows: the CPU description the OS puts in the environment
+    size_t length = 0;
+    if (getenv_s (&length, buffer, sizeof (buffer), "PROCESSOR_IDENTIFIER") != 0)
+        buffer[0] = 0;
+   #else
     if (FILE* f = popen ("sysctl -n machdep.cpu.brand_string 2>/dev/null", "r"))
     {
         if (fgets (buffer, sizeof (buffer), f) == nullptr) buffer[0] = 0;
         pclose (f);
     }
+   #endif
     std::string s (buffer);
     while (! s.empty() && (s.back() == '\n' || s.back() == '\r')) s.pop_back();
     return s.empty() ? "unknown" : s;

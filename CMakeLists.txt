@@ -1,7 +1,13 @@
 cmake_minimum_required(VERSION 3.22)
 
-set(CMAKE_OSX_DEPLOYMENT_TARGET "11.0" CACHE STRING "Minimum macOS version")
-set(CMAKE_OSX_ARCHITECTURES "arm64" CACHE STRING "Apple Silicon only (v1.1 is not built or tested for x86_64)")
+# macOS: Apple Silicon only. (APPLE is not defined before project(), so test the host here.)
+if(CMAKE_HOST_SYSTEM_NAME STREQUAL "Darwin")
+    set(CMAKE_OSX_DEPLOYMENT_TARGET "11.0" CACHE STRING "Minimum macOS version")
+    set(CMAKE_OSX_ARCHITECTURES "arm64" CACHE STRING "Apple Silicon only (not built or tested for x86_64 macOS)")
+endif()
+
+# Windows / MSVC: static C++ runtime, so Anode.vst3 and Anode.exe need no VC++ redistributable.
+set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>" CACHE STRING "MSVC runtime library")
 
 project(Anode VERSION 1.1.0 LANGUAGES C CXX)
 
@@ -15,7 +21,15 @@ endif()
 
 option(ANODE_BUILD_PLUGIN     "Build the AU / VST3 / Standalone targets (needs JUCE 8)" ON)
 option(ANODE_BUILD_TESTS      "Build the headless DSP tests and the CPU benchmark" ON)
-option(ANODE_COPY_AFTER_BUILD "Copy AU / VST3 into ~/Library/Audio/Plug-Ins after building" OFF)
+option(ANODE_COPY_AFTER_BUILD "Copy the plug-ins into the user's plug-in folders after building (JUCE COPY_PLUGIN_AFTER_BUILD)" OFF)
+set(ANODE_JUCE_GIT_TAG "8.0.18-security" CACHE STRING "JUCE tag fetched when no local JUCE is given")
+
+if(MSVC)
+    # NOMINMAX: no min/max macros from <windows.h>; _USE_MATH_DEFINES: M_PI etc. if a header wants them.
+    add_compile_definitions(NOMINMAX _USE_MATH_DEFINES)
+    # /utf-8: the sources contain UTF-8 (UI arrows, comments); /bigobj: JUCE's large translation units.
+    add_compile_options(/utf-8 /bigobj)
+endif()
 
 # --- JUCE-independent, header-only DSP core ------------------------------------------------------
 add_library(anode_dsp INTERFACE)
@@ -27,32 +41,46 @@ if(ANODE_BUILD_TESTS)
 
     add_executable(dsp_tests tests/dsp_tests.cpp)
     target_link_libraries(dsp_tests PRIVATE anode_dsp)
-    target_compile_options(dsp_tests PRIVATE -O2 -Wall -Wextra -Wshadow)
+    if(MSVC)
+        target_compile_options(dsp_tests PRIVATE /O2 /W3)
+    else()
+        target_compile_options(dsp_tests PRIVATE -O2 -Wall -Wextra -Wshadow)
+    endif()
     add_test(NAME dsp_tests COMMAND dsp_tests ${CMAKE_CURRENT_SOURCE_DIR}/results)
 
     add_executable(bench_cpu tests/bench_cpu.cpp)
     target_link_libraries(bench_cpu PRIVATE anode_dsp)
-    target_compile_options(bench_cpu PRIVATE -O3 -Wall -Wextra)
+    if(MSVC)
+        target_compile_options(bench_cpu PRIVATE /O2 /W3)
+    else()
+        target_compile_options(bench_cpu PRIVATE -O3 -Wall -Wextra)
+    endif()
 endif()
 
 # --- Plug-in -------------------------------------------------------------------------------------
 if(ANODE_BUILD_PLUGIN)
     include(FetchContent)
 
-    # Uses a local JUCE checkout without downloading when configured with
-    #   -DFETCHCONTENT_SOURCE_DIR_JUCE=/path/to/JUCE
+    # Default (and CI): shallow clone of the official JUCE repository at ANODE_JUCE_GIT_TAG.
+    # Offline / local cache: -DFETCHCONTENT_SOURCE_DIR_JUCE=/path/to/JUCE uses that checkout instead.
     FetchContent_Declare(JUCE
         GIT_REPOSITORY https://github.com/juce-framework/JUCE.git
-        GIT_TAG        8.0.18-security
+        GIT_TAG        ${ANODE_JUCE_GIT_TAG}
         GIT_SHALLOW    TRUE)
     FetchContent_MakeAvailable(JUCE)
+
+    if(APPLE)
+        set(ANODE_FORMATS AU VST3 Standalone)
+    else() # Windows (and other non-Apple hosts): no AU
+        set(ANODE_FORMATS VST3 Standalone)
+    endif()
 
     juce_add_plugin(Anode
         COMPANY_NAME                "Ozda"
         BUNDLE_ID                   com.ozda.anode
         PLUGIN_MANUFACTURER_CODE    Ozda
         PLUGIN_CODE                 Ande
-        FORMATS                     AU VST3 Standalone
+        FORMATS                     ${ANODE_FORMATS}
         PRODUCT_NAME                "Anode"
         DESCRIPTION                 "Hybrid wavetable synthesizer - powered by thermion dsp"
         IS_SYNTH                    TRUE
@@ -91,11 +119,13 @@ if(ANODE_BUILD_PLUGIN)
     # bundle unsealed: `codesign -v` rejects it). Not a Developer ID: Gatekeeper still warns on
     # other Macs. ANODE_COPY_AFTER_BUILD=ON copies the bundle before this step runs; to install a
     # signed copy, copy it from build/Anode_artefacts/Release/ instead.
-    foreach(format IN ITEMS AU VST3 Standalone)
-        add_custom_command(TARGET Anode_${format} POST_BUILD
-            COMMAND codesign --force --deep --sign - "$<TARGET_BUNDLE_DIR:Anode_${format}>"
-            VERBATIM)
-    endforeach()
+    if(APPLE)
+        foreach(format IN LISTS ANODE_FORMATS)
+            add_custom_command(TARGET Anode_${format} POST_BUILD
+                COMMAND codesign --force --deep --sign - "$<TARGET_BUNDLE_DIR:Anode_${format}>"
+                VERBATIM)
+        endforeach()
+    endif()
 endif()
 
 # --- Off-screen editor snapshot (docs/screenshot.png) --------------------------------------------

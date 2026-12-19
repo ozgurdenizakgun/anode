@@ -6,6 +6,9 @@
 
 #include <atomic>
 #include <cstdlib>
+#if defined (_MSC_VER)
+ #include <malloc.h> // _aligned_malloc / _aligned_free
+#endif
 #include <fstream>
 #include <functional>
 #include <new>
@@ -36,10 +39,27 @@ static void* countedAlignedAlloc (std::size_t size, std::align_val_t align)
 {
     if (gCountAllocations.load (std::memory_order_relaxed))
         gAllocations.fetch_add (1, std::memory_order_relaxed);
+    const std::size_t alignment = std::max (sizeof (void*), static_cast<std::size_t> (align));
+   #if defined (_MSC_VER)
+    // MSVC has no posix_memalign, and its aligned blocks must be freed with _aligned_free
+    if (void* p = _aligned_malloc (size != 0 ? size : 1, alignment))
+        return p;
+    throw std::bad_alloc();
+   #else
     void* p = nullptr;
-    if (posix_memalign (&p, std::max (sizeof (void*), static_cast<std::size_t> (align)), size != 0 ? size : 1) != 0)
+    if (posix_memalign (&p, alignment, size != 0 ? size : 1) != 0)
         throw std::bad_alloc();
     return p;
+   #endif
+}
+
+static void alignedFree (void* p) noexcept
+{
+   #if defined (_MSC_VER)
+    _aligned_free (p);
+   #else
+    std::free (p);
+   #endif
 }
 
 void* operator new (std::size_t s)                                  { return countedAlloc (s); }
@@ -52,10 +72,10 @@ void operator delete (void* p) noexcept                             { std::free 
 void operator delete[] (void* p) noexcept                           { std::free (p); }
 void operator delete (void* p, std::size_t) noexcept                { std::free (p); }
 void operator delete[] (void* p, std::size_t) noexcept              { std::free (p); }
-void operator delete (void* p, std::align_val_t) noexcept           { std::free (p); }
-void operator delete[] (void* p, std::align_val_t) noexcept         { std::free (p); }
-void operator delete (void* p, std::size_t, std::align_val_t) noexcept   { std::free (p); }
-void operator delete[] (void* p, std::size_t, std::align_val_t) noexcept { std::free (p); }
+void operator delete (void* p, std::align_val_t) noexcept           { alignedFree (p); }
+void operator delete[] (void* p, std::align_val_t) noexcept         { alignedFree (p); }
+void operator delete (void* p, std::size_t, std::align_val_t) noexcept   { alignedFree (p); }
+void operator delete[] (void* p, std::size_t, std::align_val_t) noexcept { alignedFree (p); }
 
 //==================================================================================================
 using namespace anode::dsp;
