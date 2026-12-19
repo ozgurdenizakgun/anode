@@ -37,7 +37,7 @@ These clips are rendered offline by `anode_render_demo` through the real plug-in
 | **Thermion** | Drive (12AX7), Tape (hysteresis), Bias, Mix; 1x / 4x / 8x oversampling with low-latency IIR or linear-phase FIR; latency reported to the host. Phase-matched dry path, so there is no comb filtering at Mix < 1. The stage sleeps at Mix 0 or when off, at constant latency. 5 ms fade on changes; loudness-matched. |
 | **Output** | Stereo chorus, M/S width, master, soft limiter with a hard −0.3 dBFS ceiling |
 | **Performance** | **Poly / Mono / Legato** voice modes, 12 voices, 3 ms micro-fade voice stealing, glide, **pitch-bend range selector** (±1 … ±24, ±2 default), mod wheel (CC1), sustain (CC64), channel aftertouch |
-| **Presets** | 17 factory presets, level-matched (host program list + browser in the header); program changes are declicked |
+| **Presets** | 57 factory presets in 7 categories + Init: **Bass, Lead, Pad, Pluck, Keys, Strings & Brass, FX & Texture** (8 each). The header menu groups them by category, and < / > step through them in that order. All are level-matched; program changes are declicked. The host's program list stays flat, and the program numbers of v1.1's 17 presets are unchanged. |
 
 UI palette: obsidian `#101216` surfaces, anode orange `#FF7A2F` for the sound path (oscillators,
 filter, amp, Thermion), cyan `#38BDF8` for everything that modulates (mod rings, LFOs, mod
@@ -61,7 +61,9 @@ limits. Highlights (Apple M6):
   - Heaviest patch (12 voices × 14 unison lanes, Warp Bend on both oscillators, Thermion 8x):
     34.7 %.
   - The same patch with Warp Off: 16.5 %.
-- **Tests:** 56 core DSP checks and 61 plug-in-level checks, 0 failed.
+- **Tests:** 56 core DSP checks and 244 plug-in-level checks, 0 failed. The plug-in count grew
+  with the presets: each preset is checked for level, DC and peak, and every preset value for a
+  valid parameter id and range.
 - `auval -strict`: passed. `pluginval` and Steinberg's VST3 `validator` were **not installed**
   and have not been run.
 
@@ -71,10 +73,24 @@ limits. Highlights (Apple M6):
 
 - **Apple Silicon only.** The macOS build is arm64-only and has not been built or tested for
   Intel Macs.
+- **Easiest: the installer, `Anode-v<version>-macOS-arm64.pkg`.** No Terminal is needed.
+  1. Double-click it. The package is not signed, so macOS refuses the first time.
+  2. Open **System Settings → Privacy & Security**, scroll down and click **Open Anyway** next to
+     the Anode message, then confirm.
+  3. In the installer, choose **Install for me only**; no admin password is needed. This installs
+     `Anode.component` and `Anode.vst3` into `~/Library/Audio/Plug-Ins` and `Anode.app` into
+     `~/Applications`.
+  4. Quit and reopen the DAW (GarageBand: ⌘Q).
+
+  Files installed by Installer carry no quarantine flag, so they load without the `xattr` step
+  below. Checked by installing a package marked as downloaded with `installer` from the command
+  line; the Gatekeeper prompt on double-click was not exercised on another Mac.
 - **The bundles carry an ad-hoc signature, not a Developer ID, and are not notarised.** On the
   Mac that built them they load normally.
-- **On another Mac**, Gatekeeper will warn or refuse to load them. If you trust the files, clear
-  the quarantine flag after copying:
+- **Copying the bundles from the zip by hand** works too, but on another Mac Gatekeeper will then
+  warn or refuse to load them. If you trust the files, clear the quarantine flag after copying.
+  Run it in **Terminal** as one line, without a leading `$`; `command not found` usually means
+  part of the line was lost or a different program was run:
 
 ```bash
 xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/Components/Anode.component ~/Library/Audio/Plug-Ins/VST3/Anode.vst3
@@ -177,7 +193,7 @@ src/dsp/            JUCE-independent, header-only C++17 core (tests and benchmar
   SynthEngine.h     12-voice engine, poly / mono / legato, voice stealing, MIDI, UI scope tap
 src/plugin/         JUCE layer: parameters (APVTS), state, presets, async import, editor and UI
 tests/              dsp_tests, bench_cpu, plugin_tests, ui_snapshot, plot_results.py
-tools/              render_demo.cpp (anode_render_demo)
+tools/              render_demo.cpp (anode_render_demo), make_macos_pkg.sh (the unsigned macOS installer)
 ```
 
 **Real-time rules in `process()`:**
@@ -192,7 +208,7 @@ user table is freed on the message thread 2 s later.
 **Parameter IDs** are those of v1, plus `voice_mode` appended at the end, so v1 projects load
 unchanged.
 
-## Known limitations (v1.1)
+## Known limitations (v1.2)
 
 - **Warp Bend and Asym at 100 %** still alias audibly on high notes: −25.6 and −41.1 dB worst
   over C3–C7. The 4x path is a compromise; 8x/16x was not added.
@@ -204,8 +220,10 @@ unchanged.
 - **LFO-rate modulation** acts on each voice's own LFO. While host-synced and playing (retrigger
   off) the phase is locked to the bar grid, so rate modulation has no effect.
 - **The editor** has a fixed size of 1060 × 660.
-- **Validation:** not tested by hand in GarageBand or FL Studio; pluginval and the Steinberg
-  VST3 validator have not been run.
+- **Validation:** loaded in GarageBand, but not systematically tested by hand in GarageBand or
+  FL Studio; pluginval and the Steinberg VST3 validator have not been run.
+- **The 40 presets added in v1.2** were set up from their parameters and level-checked by
+  `plugin_tests`; they were not auditioned by ear before release.
 
 ## Licence
 

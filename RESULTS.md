@@ -1,4 +1,8 @@
-# Anode v1.1: measured results
+# Anode v1.1 / v1.2: measured results
+
+v1.2 changes only the preset library (§5), the preset-switch check (§4) and packaging. The DSP is
+unchanged, so §2, §3 and §6–§8 are the v1.1 measurements; `dsp_tests` was re-run on v1.2 with the
+same result (56 checks, 0 failed).
 
 Everything below was produced by the programs in `tests/` and `tools/` on **Apple M6, macOS 27.0,
 Apple Clang 21, Release build, arm64** on 2026-12-19. Nothing here is estimated. Re-run the
@@ -24,7 +28,7 @@ from one with a figure from another.
 | Suite | Checks | Result |
 |---|---|---|
 | `dsp_tests` (JUCE-free core) | 56 (the 35 of v1, unchanged, + 21 new) | **0 failed** |
-| `plugin_tests` (real `AnodeAudioProcessor`) | 61 | **0 failed** |
+| `plugin_tests` (real `AnodeAudioProcessor`) | 61 in v1.1; **244 in v1.2** (per-preset checks × 57 presets, + preset definitions) | **0 failed** |
 | `auval -strict -v aumu Ande Ozda` | — | **AU VALIDATION SUCCEEDED** (version 1.1.0) |
 | `pluginval` | — | **not installed** on this machine: not run |
 | Steinberg `validator` (VST3) | — | **not installed** on this machine: not run |
@@ -158,7 +162,8 @@ largest step when steady. 1.0 means no discontinuity.
 | Warp mode changes (all four modes) | step 0.521 vs 0.526 steady |
 | Thermion off: sleep and wake | steps 0.0195 / 0.0196 vs 0.0196 steady; RMS 0.2500 → 0.2500 |
 | Legato / Mono second note | normalised step 0.992 / 0.978 (smooth sine ≤ 1) |
-| **Preset switching**, 35 switches 53 ms apart, chord held (`plugin_tests`) | **1.116** |
+| **Preset switching**, v1.1: 35 switches 53 ms apart, chord held (`plugin_tests`) | **1.116** |
+| **Preset switching**, v1.2: 115 switches over all 57 presets, twice | 1.361 (Sync Lead → PWM Strings), **signal content, not the switch**: see below |
 
 The first five rows are in `results/click_tests.json`.
 
@@ -176,9 +181,18 @@ after it. An earlier version compared against each preset's steady state in isol
 reported 7x, which turned out to be the previous preset's release tails and attacks, not the
 switch.
 
+**v1.2: a window over the limit is re-rendered without the switch.** With 57 presets one window
+crossed the 1.25 limit: Sync Lead → PWM Strings on the second pass, ratio 1.361. The largest step
+in it is at +14 samples, while the old preset is still at almost full gain. Rendering the same
+sequence with that one program change left out gives the same window a step of **0.4092**, against
+**0.4055** with the switch, so the step is Sync Lead's own waveform after the chord re-press. The
+check therefore now fails a window only if its step is more than 5 % above the same window
+without the switch. The 1.25 ratio still selects the windows that are examined; it was not
+raised.
+
 ## 5. Presets
 
-`results/presets_audit.json`, 17 presets. Each preset plays the same chord, C3 E3 G3 C4 at
+`results/presets_audit.json`, **57 presets in v1.2** (17 in v1.1). Each preset plays the same chord, C3 E3 G3 C4 at
 velocity 0.8 (mono presets play C4), held 2 s, then 1 s of release.
 
 The level is the loudest 400 ms RMS window. Held RMS (0.25–2 s) is also listed, but it is unfair
@@ -186,13 +200,44 @@ to plucks and sweeps: Fold Pluck's held RMS is −67 dB.
 
 | | Result |
 |---|---|
-| Median level | −14.4 dBFS |
-| Spread around the median | **−4.8 … +4.8 dB** (v1: −26.9 … +4.6) |
-| DC | ≤ 2.0·10⁻⁴ everywhere |
-| Highest peak | −1.07 dBFS (Mirror Bell) |
-| Limiter active (> 0.1 dB gain reduction) | 0 % of blocks in every preset |
+| | v1.1 (17 presets) | v1.2 (57 presets) |
+|---|---|---|
+| Median level | −14.4 dBFS | −15.6 dBFS |
+| Spread around the median | **−4.8 … +4.8 dB** (v1: −26.9 … +4.6) | **−4.3 … +5.9 dB**; the 40 new presets −4.3 … +2.4 |
+| DC | ≤ 2.0·10⁻⁴ everywhere | ≤ 2.6·10⁻⁴ everywhere |
+| Highest peak | −1.07 dBFS (Mirror Bell) | −0.71 dBFS (Random Bleeps) |
+| Limiter active (> 0.1 dB gain reduction) | 0 % of blocks in every preset | 0 % of blocks in every preset |
 
-**Changes:**
+The v1.2 median is 1.2 dB lower, so four v1.1 presets now sit above +4.8 dB: Thermion Drive Demo
++5.9, Analog Brass +5.8, PWM Strings +5.2, Harmonic Organ +4.7. Their settings were not changed,
+so that existing projects sound the same.
+
+**v1.2 library.** 40 presets were added after the 17 of v1.1, whose program numbers do not move.
+Each preset has a category; the editor's menu groups them, and < / > step through them by
+category:
+
+| Category | Presets |
+|---|---|
+| Init | Init |
+| Bass | Tube Reese Bass, Wobble Bass 1/8, Acid Squelch, Sub 808, Deep Sine Sub, Growl Bass, Square Pluck Bass, Rubber Bass |
+| Lead | Anode Supersaw, Sync Lead, Thermion Drive Demo, Thermion Screamer, Square Lead, FM Glass Lead, Vowel Lead, Mirror Lead |
+| Pad | Vowel Pad, Tape Choir, Warm Saw Pad, Glass Atmosphere, Harmonic Drift, Tube Swell, PWM Dream, Dark Choir |
+| Pluck | Fold Pluck, Saw Pluck, Glass Pluck, Sync Pluck, Mallet, Harp Pluck, Kalimba, Tube Pluck |
+| Keys | Glass Keys, Harmonic Organ, Mirror Bell, Electric Keys, Soft Piano, Tine Bell, Drawbar Organ, Clav Funk |
+| Strings & Brass | PWM Strings, Analog Brass, Analog Strings, Slow Strings, Brass Stab, Horn Section, Synth Cello, Octave Brass |
+| FX & Texture | Dust Noise Sweep, Riser Sweep, Wind, Random Bleeps, Tape Warble, Metallic Drone, Sub Drop, Glitch Gate |
+
+How they were levelled: the first audit put 14 of the 40 more than 6 dB from the median, and the
+Master of each was set from the measured difference. Raising short plucks to the median then put
+Saw Pluck, Sync Pluck, Harp Pluck and Random Bleeps into the limiter (0.4–2.5 % of blocks), so
+those were lowered again until the limiter stayed at 0 %. The new presets were **not auditioned by
+ear**; only these measurements were made.
+
+`plugin_tests` also checks every preset value: the parameter id exists, the value lies in the
+parameter's range, no parameter is set twice, the category is known, and the first 17 program
+numbers still match v1.1. All of these pass.
+
+**v1.1 changes:**
 - Sync Lead, Fold Pluck and Tape Choir: Master −6 → 0 dB.
 - Dust Noise Sweep was −26.9 dB from the median. Master is now +6 dB, noise 0.8 → 1.0, and the
   band-pass moved from 600 Hz / res 0.6 to 1800 Hz / res 0.15. **Its sound changed**: it is now

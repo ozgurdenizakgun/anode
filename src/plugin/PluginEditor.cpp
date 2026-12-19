@@ -1,4 +1,7 @@
 #include "PluginEditor.h"
+#include "Presets.h"
+
+#include <algorithm>
 
 namespace anode
 {
@@ -23,8 +26,27 @@ AnodeEditor::AnodeEditor (AnodeAudioProcessor& p)
                                                                          &oscA, &oscB, &subNoise, &filter, &envelopes, &lfos, &matrix, &thermion, &fx })
         addAndMakeVisible (c);
 
-    for (int i = 0; i < synth.getNumPrograms(); ++i)
-        presetBox.addItem (synth.getProgramName (i), i + 1);
+    // One sub-menu per category; item ids stay program number + 1.
+    {
+        const auto& presets = factoryPresets();
+        auto* root = presetBox.getRootMenu();
+        for (int c = 0; c < kNumPresetCategories; ++c)
+        {
+            juce::PopupMenu sub;
+            int count = 0;
+            for (int i : presetBrowseOrder())
+                if (presetCategoryIndex (presets[static_cast<size_t> (i)]) == c)
+                {
+                    sub.addItem (i + 1, presets[static_cast<size_t> (i)].name);
+                    ++count;
+                }
+            if (count == 1 && c == 0)
+                root->addItem (presetBrowseOrder().front() + 1, presets[static_cast<size_t> (presetBrowseOrder().front())].name);
+            else if (count > 0)
+                root->addSubMenu (juce::String (kPresetCategories[c]) + "  (" + juce::String (count) + ")", sub);
+        }
+    }
+    presetBox.setTooltip ("Presets by category. < and > step through them in this order.");
     presetBox.setSelectedId (synth.getCurrentProgram() + 1, juce::dontSendNotification);
     presetBox.onChange = [this]
     {
@@ -35,8 +57,11 @@ AnodeEditor::AnodeEditor (AnodeAudioProcessor& p)
 
     auto step = [this] (int delta)
     {
-        const int count = synth.getNumPrograms();
-        synth.setCurrentProgram ((synth.getCurrentProgram() + delta + count) % count);
+        const auto& order = presetBrowseOrder();
+        const int count = static_cast<int> (order.size());
+        const auto it = std::find (order.begin(), order.end(), synth.getCurrentProgram());
+        const int pos = it == order.end() ? 0 : static_cast<int> (it - order.begin());
+        synth.setCurrentProgram (order[static_cast<size_t> ((pos + delta + count) % count)]);
         refreshPresetBox();
     };
     previous.onClick = [step] { step (-1); };

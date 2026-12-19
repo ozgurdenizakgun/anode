@@ -9,7 +9,7 @@ endif()
 # Windows / MSVC: static C++ runtime, so Anode.vst3 and Anode.exe need no VC++ redistributable.
 set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>" CACHE STRING "MSVC runtime library")
 
-project(Anode VERSION 1.1.0 LANGUAGES C CXX)
+project(Anode VERSION 1.2.0 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
