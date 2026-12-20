@@ -148,7 +148,10 @@ limits. Highlights (Apple M6):
   valid parameter id and range.
 - **Validators:** `auval -strict` passed. `pluginval` 1.0.4 at strictness 10 passes on the AU and
   the VST3 (macOS arm64) and on the VST3 (Windows x64); both run in GitHub Actions on every push
-  and pull request. Steinberg's own VST3 `validator` has not been run.
+  and pull request. On the hosted macOS runner the GUI tests are skipped (`--skip-gui-tests`),
+  because its virtual GPU driver aborts the "Editor Automation" test; they run on the Windows
+  runner, and the full set including GUI tests passed on a real Apple Silicon Mac (2026-12-20).
+  Steinberg's own VST3 `validator` has not been run.
 
 ## Install (prebuilt or self-built)
 
