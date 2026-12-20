@@ -27,7 +27,6 @@ xcuserdata/
 web/node_modules/
 web/dist/
 web/public/anode.wasm
-web/public/studio.wasm
 *.wasm.map
 .emsdk-cache/
 emsdk-cache/

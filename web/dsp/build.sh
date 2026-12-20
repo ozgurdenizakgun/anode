@@ -1,13 +1,12 @@
 #!/usr/bin/env bash
-# Builds web/public/anode.wasm (single synth, web/dsp/anode_wasm.cpp) and web/public/studio.wasm
-# (Anode Studio: 3 engines sharing one table pool, web/dsp/studio_wasm.cpp) from src/dsp/.
+# Builds web/public/anode.wasm (single synth, web/dsp/anode_wasm.cpp) from src/dsp/.
+# (Anode Studio's studio.wasm is built in github.com/ozgurdenizakgun/anode-studio, which uses this
+# repository as a submodule.)
 # Standalone WebAssembly (no JS glue): the page fetches the bytes on the main thread and the
 # AudioWorklet instantiates them. Single-threaded (no pthreads, no SharedArrayBuffer), so it
 # runs on GitHub Pages without COOP/COEP headers.
 #
-#   web/dsp/build.sh            -> web/public/anode.wasm and web/public/studio.wasm
-#   web/dsp/build.sh anode      -> only anode.wasm   (OUT=path for a custom output path)
-#   web/dsp/build.sh studio     -> only studio.wasm  (OUT=path for a custom output path)
+#   web/dsp/build.sh            -> web/public/anode.wasm (OUT=path for a custom output path)
 #   ANODE_FLUSH_DENORMALS=0 ...  -> without the subnormal flush (for comparison only)
 set -euo pipefail
 
@@ -17,10 +16,8 @@ WHAT="${1:-all}"
 mkdir -p "$ROOT/web/public"
 
 # anode.wasm, 96 MiB initial memory (a multiple of 64 KiB): 8 built-in tables (~42 MB), two user
-# tables per oscillator when used (~21 MB), engine and FFT scratch.
-# studio.wasm, 120 MiB: the same ONE pool of 8 tables (~42 MB) shared by 3 engines, plus room for
-# a few user tables. Growth stays allowed as a safety net; the JS side re-wraps its Float32Array
-# views whenever memory.buffer changes (web/dsp/bench-studio.mjs counts the memory.grow events).
+# tables per oscillator when used (~21 MB), engine and FFT scratch. Growth stays allowed as a
+# safety net.
 MAXIMUM_MEMORY=$((256 * 1024 * 1024))
 
 em++ --version | head -1
@@ -44,10 +41,6 @@ build() { # name source initial-MiB
 }
 
 case "$WHAT" in
-    anode)  build anode  anode_wasm.cpp  96 ;;
-    studio) build studio studio_wasm.cpp 120 ;;
-    all)    [ -z "${OUT:-}" ] || { echo "OUT needs a single target (anode or studio)"; exit 1; }
-            build anode  anode_wasm.cpp  96
-            build studio studio_wasm.cpp 120 ;;
-    *)      echo "usage: build.sh [anode|studio|all]"; exit 1 ;;
+    anode|all) build anode anode_wasm.cpp 96 ;;
+    *)         echo "usage: build.sh [anode]"; exit 1 ;;
 esac
