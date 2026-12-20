@@ -67,20 +67,24 @@ jobs:
           curl -fsSL "https://github.com/Tracktion/pluginval/releases/download/${PLUGINVAL_VERSION}/pluginval_macOS.zip" -o pluginval.zip
           unzip -q pluginval.zip -d pluginval
 
-      - name: pluginval (VST3, strictness 10)
+      # --skip-gui-tests on this runner only: the hosted macOS VM's paravirtual GPU driver
+      # aborts pluginval's "Editor Automation" test (AppleParavirtCommandBuffer assertion).
+      # The same build passes the GUI tests on a real Mac (incl. the CI seeds that crashed)
+      # and on the Windows runner, which keeps running them.
+      - name: pluginval (VST3, strictness 10, no GUI tests)
         run: |
           set -o pipefail
           mkdir -p ci-results/pluginval
-          pluginval/pluginval.app/Contents/MacOS/pluginval --strictness-level 10 --verbose \
+          pluginval/pluginval.app/Contents/MacOS/pluginval --strictness-level 10 --verbose --skip-gui-tests \
             --output-dir ci-results/pluginval \
             --validate ~/Library/Audio/Plug-Ins/VST3/Anode.vst3 2>&1 | tee ci-results/pluginval_vst3.txt
 
-      - name: pluginval (AU, strictness 10)
+      - name: pluginval (AU, strictness 10, no GUI tests)
         if: success() || failure()
         run: |
           set -o pipefail
           mkdir -p ci-results/pluginval
-          pluginval/pluginval.app/Contents/MacOS/pluginval --strictness-level 10 --verbose \
+          pluginval/pluginval.app/Contents/MacOS/pluginval --strictness-level 10 --verbose --skip-gui-tests \
             --output-dir ci-results/pluginval \
             --validate ~/Library/Audio/Plug-Ins/Components/Anode.component 2>&1 | tee ci-results/pluginval_au.txt
 
