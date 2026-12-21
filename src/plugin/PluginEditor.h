@@ -30,13 +30,23 @@ private:
     void chooseFile (int osc);
     int oscAt (int x, int y) const;
     void refreshPresetBox();
+    void savePreset();
+    void loadPreset();
+    void showStatus (const juce::String& message);
+    void repaintStatus();
+    float scale() const noexcept { return static_cast<float> (getWidth()) / static_cast<float> (kBaseWidth); }
+
+    // The layout is written for this size; other sizes are the same layout, scaled.
+    static constexpr int kBaseWidth = 1060, kBaseHeight = 660;
 
     AnodeAudioProcessor& synth;
+    std::vector<juce::Component*> parts; // everything placed by resized()
+    bool sizeReady = false;
     ui::AnodeLookAndFeel lookAndFeel;
     juce::TooltipWindow tooltips { this, 600 };
 
     juce::ComboBox presetBox;
-    juce::TextButton previous { "<" }, next { ">" };
+    juce::TextButton previous { "<" }, next { ">" }, fileButton { "File" };
     ui::Knob glide, voices, master;
     ui::Choice voiceMode;
     ui::BendRangeBox bendRange;

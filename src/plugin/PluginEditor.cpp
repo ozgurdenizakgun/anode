@@ -22,8 +22,9 @@ AnodeEditor::AnodeEditor (AnodeAudioProcessor& p)
 {
     setLookAndFeel (&lookAndFeel);
 
-    for (juce::Component* c : std::initializer_list<juce::Component*> { &presetBox, &previous, &next, &glide, &voiceMode, &bendRange, &voices, &master, &scope,
-                                                                         &oscA, &oscB, &subNoise, &filter, &envelopes, &lfos, &matrix, &thermion, &fx })
+    parts = { &presetBox, &previous, &next, &fileButton, &glide, &voiceMode, &bendRange, &voices, &master, &scope,
+                                                                         &oscA, &oscB, &subNoise, &filter, &envelopes, &lfos, &matrix, &thermion, &fx };
+    for (auto* c : parts)
         addAndMakeVisible (c);
 
     // One sub-menu per category; item ids stay program number + 1.
@@ -67,10 +68,27 @@ AnodeEditor::AnodeEditor (AnodeAudioProcessor& p)
     previous.onClick = [step] { step (-1); };
     next.onClick = [step] { step (1); };
 
+    fileButton.setTooltip ("Save the current sound (user wavetables included) as an .anodepreset file, or load one.");
+    fileButton.onClick = [this]
+    {
+        juce::PopupMenu menu;
+        menu.addItem ("Load preset file...", [this] { loadPreset(); });
+        menu.addItem ("Save preset file...", [this] { savePreset(); });
+        menu.showMenuAsync (juce::PopupMenu::Options().withTargetComponent (fileButton));
+    };
+
     oscA.onLoadRequest = oscB.onLoadRequest = [this] (int osc) { chooseFile (osc); };
 
     shownStatusVersion = synth.getImportStatusVersion();
-    setSize (1060, 660);
+
+    // Any size from 70 % to 200 %, same proportions; the project remembers it.
+    setResizable (true, true);
+    getConstrainer()->setFixedAspectRatio (static_cast<double> (kBaseWidth) / kBaseHeight);
+    setResizeLimits (kBaseWidth * 7 / 10, kBaseHeight * 7 / 10, kBaseWidth * 2, kBaseHeight * 2);
+    const int savedWidth = synth.getEditorWidth();
+    const int width = savedWidth > 0 ? juce::jlimit (kBaseWidth * 7 / 10, kBaseWidth * 2, savedWidth) : kBaseWidth;
+    setSize (width, juce::roundToInt (width * static_cast<double> (kBaseHeight) / kBaseWidth));
+    sizeReady = true;
     startTimerHz (30);
 }
 
@@ -83,6 +101,7 @@ AnodeEditor::~AnodeEditor()
 void AnodeEditor::paint (juce::Graphics& g)
 {
     g.fillAll (Colours::background);
+    g.addTransform (juce::AffineTransform::scale (scale()));
 
     // header
     g.setColour (Colours::text);
@@ -110,6 +129,7 @@ void AnodeEditor::paintOverChildren (juce::Graphics& g)
     if (dragTarget < 0)
         return;
 
+    g.addTransform (juce::AffineTransform::scale (scale()));
     const auto& panel = dragTarget == 0 ? oscA : oscB;
     g.setColour (Colours::accent.withAlpha (0.12f));
     g.fillRoundedRectangle (panel.getBounds().toFloat(), 6.0f);
@@ -121,10 +141,17 @@ void AnodeEditor::paintOverChildren (juce::Graphics& g)
 
 void AnodeEditor::resized()
 {
+    // Component bounds are in the 1060 x 660 layout; the transform scales them to the window.
+    for (auto* c : parts)
+        c->setTransform (juce::AffineTransform::scale (scale()));
+    if (sizeReady)
+        synth.setEditorWidth (getWidth());
+
     // header
     previous.setBounds (236, 14, 26, 26);
-    presetBox.setBounds (266, 14, 220, 26);
-    next.setBounds (490, 14, 26, 26);
+    presetBox.setBounds (266, 14, 176, 26);
+    next.setBounds (446, 14, 26, 26);
+    fileButton.setBounds (476, 14, 44, 26);
     glide.setBounds (536, 4, 50, 50);
     voiceMode.setBounds (590, 8, 86, 21);
     bendRange.setBounds (590, 33, 86, 21);
@@ -160,14 +187,24 @@ void AnodeEditor::timerCallback()
     if (synth.getImportStatusVersion() != shownStatusVersion)
     {
         shownStatusVersion = synth.getImportStatusVersion();
-        statusMessage = synth.getImportStatus();
-        statusTicks = 90;
-        repaint (236, 42, 290, 14);
+        showStatus (synth.getImportStatus());
     }
     else if (statusTicks > 0 && ! synth.isImportRunning() && --statusTicks == 0)
     {
-        repaint (236, 42, 290, 14);
+        repaintStatus();
     }
+}
+
+void AnodeEditor::showStatus (const juce::String& message)
+{
+    statusMessage = message;
+    statusTicks = 90;
+    repaintStatus();
+}
+
+void AnodeEditor::repaintStatus()
+{
+    repaint ((juce::Rectangle<int> (236, 42, 290, 14).toFloat() * scale()).getSmallestIntegerContainer());
 }
 
 void AnodeEditor::refreshPresetBox()
@@ -191,8 +228,9 @@ bool AnodeEditor::isInterestedInFileDrag (const juce::StringArray& files)
 
 int AnodeEditor::oscAt (int x, int y) const
 {
-    if (oscA.getBounds().contains (x, y)) return 0;
-    if (oscB.getBounds().contains (x, y)) return 1;
+    const auto p = (juce::Point<int> (x, y).toFloat() / scale()).roundToInt();
+    if (oscA.getBounds().contains (p)) return 0;
+    if (oscB.getBounds().contains (p)) return 1;
     return -1;
 }
 
@@ -238,6 +276,43 @@ void AnodeEditor::chooseFile (int osc)
                               const auto file = fc.getResult();
                               if (file.existsAsFile())
                                   loadInto (osc, file);
+                          });
+}
+
+static juce::File presetFolder()
+{
+    return juce::File::getSpecialLocation (juce::File::userDocumentsDirectory).getChildFile ("Anode Presets");
+}
+
+void AnodeEditor::savePreset()
+{
+    const auto folder = presetFolder();
+    folder.createDirectory();
+    const auto name = juce::File::createLegalFileName (synth.getProgramName (synth.getCurrentProgram()));
+    chooser = std::make_unique<juce::FileChooser> ("Save preset", folder.getChildFile (name + AnodeAudioProcessor::kPresetExtension),
+                                                   juce::String ("*") + AnodeAudioProcessor::kPresetExtension);
+    chooser->launchAsync (juce::FileBrowserComponent::saveMode | juce::FileBrowserComponent::canSelectFiles | juce::FileBrowserComponent::warnAboutOverwriting,
+                          [this] (const juce::FileChooser& fc)
+                          {
+                              if (fc.getResult() == juce::File())
+                                  return; // cancelled
+                              const auto file = fc.getResult().withFileExtension (AnodeAudioProcessor::kPresetExtension);
+                              const auto result = synth.savePresetFile (file);
+                              showStatus (result.wasOk() ? "Saved \"" + file.getFileNameWithoutExtension() + "\"" : result.getErrorMessage());
+                          });
+}
+
+void AnodeEditor::loadPreset()
+{
+    chooser = std::make_unique<juce::FileChooser> ("Load preset", presetFolder(), juce::String ("*") + AnodeAudioProcessor::kPresetExtension);
+    chooser->launchAsync (juce::FileBrowserComponent::openMode | juce::FileBrowserComponent::canSelectFiles,
+                          [this] (const juce::FileChooser& fc)
+                          {
+                              const auto file = fc.getResult();
+                              if (! file.existsAsFile())
+                                  return;
+                              const auto result = synth.loadPresetFile (file);
+                              showStatus (result.wasOk() ? "Loaded \"" + file.getFileNameWithoutExtension() + "\"" : result.getErrorMessage());
                           });
 }
 

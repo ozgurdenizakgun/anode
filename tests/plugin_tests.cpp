@@ -18,6 +18,7 @@
 #include <vector>
 
 #include "ParamSpec.h"
+#include "PluginEditor.h"
 #include "PluginProcessor.h"
 #include "Presets.h"
 
@@ -639,6 +640,127 @@ static void testHostParameterRestore()
     CHECK (notRestored == 0, "%d parameters not restored by setStateInformation", notRestored);
 }
 
+/** Projects saved by released versions (tests/fixtures, written by the builds of those tags with
+    every parameter set to a random value and a 3-frame user wavetable on oscillator B). */
+static void testOldProjects()
+{
+    section ("Projects saved by v1.1.0, v1.2.0 and v1.2.1 load with the same values");
+    const juce::File folder (ANODE_FIXTURES);
+    for (const char* version : { "v1.1.0", "v1.2.0", "v1.2.1" })
+    {
+        juce::MemoryBlock state;
+        const bool found = folder.getChildFile (juce::String ("state-") + version + ".state").loadFileAsData (state);
+        CHECK (found, "no fixture for %s", version);
+        if (! found)
+            continue;
+
+        anode::AnodeAudioProcessor p;
+        p.setCurrentProgram (3);
+        p.prepareToPlay (kRate, kBlock);
+        p.setStateInformation (state.getData(), static_cast<int> (state.getSize()));
+
+        juce::StringArray lines;
+        lines.addLines (folder.getChildFile (juce::String ("state-") + version + ".txt").loadFileAsString());
+        int compared = 0, different = 0;
+        for (const auto& line : lines)
+        {
+            if (line.trim().isEmpty())
+                continue;
+            const auto id = line.upToFirstOccurrenceOf (" ", false, false);
+            const float expected = line.fromFirstOccurrenceOf (" ", false, false).getFloatValue();
+            auto* param = p.apvts.getParameter (id);
+            CHECK (param != nullptr, "%s: parameter %s no longer exists", version, id.toRawUTF8());
+            if (param == nullptr)
+                continue;
+            ++compared;
+            const float got = p.apvts.getRawParameterValue (id)->load();
+            const auto range = param->getNormalisableRange();
+            const bool onOff = param->isBoolean(); // before v1.3 a switch could hold any value; >= 0.5 is "on"
+            const bool same = onOff ? (expected >= 0.5f) == (got >= 0.5f)
+                                    : std::abs (got - expected) <= 1.0e-4f * std::max (1.0f, range.end - range.start);
+            if (! same)
+            {
+                ++different;
+                std::printf ("    %s: %s is %.6f, was saved as %.6f\n", version, id.toRawUTF8(), got, expected);
+            }
+        }
+        CHECK (compared == anode::kNumParams, "%s: %d of %d parameters in the fixture", version, compared, anode::kNumParams);
+        CHECK (different == 0, "%s: %d parameters differ", version, different);
+        CHECK (p.getCurrentProgram() == 7, "%s: program %d instead of 7", version, p.getCurrentProgram());
+        CHECK (p.getTableName (1) == "fixture_table", "%s: user table is \"%s\"", version, p.getTableName (1).toRawUTF8());
+
+        const auto out = render (p, 60, chordAt);
+        float peak = 0.0f;
+        bool finite = true;
+        for (float x : out) { peak = std::max (peak, std::abs (x)); finite = finite && std::isfinite (x); }
+        CHECK (finite && peak <= 1.0f, "%s: bad output, peak %.3f", version, peak);
+        std::printf ("  %s: %d parameters, user wavetable and program restored\n", version, compared);
+    }
+}
+
+static void testPresetFiles()
+{
+    section ("Preset files (.anodepreset): save, load, reject other files");
+    const auto file = juce::File::getSpecialLocation (juce::File::tempDirectory).getChildFile ("anode_test.anodepreset");
+    file.deleteFile();
+
+    anode::AnodeAudioProcessor a, b;
+    a.setCurrentProgram (5);
+    juce::Random rng (99);
+    for (auto* q : a.getParameters())
+        q->setValueNotifyingHost (rng.nextFloat());
+    a.setEditorWidth (1500);
+    CHECK (a.savePresetFile (file).wasOk(), "save failed");
+
+    b.setCurrentProgram (1);
+    b.setEditorWidth (900);
+    b.prepareToPlay (kRate, kBlock);
+    render (b, 20, chordAt);
+    CHECK (b.loadPresetFile (file).wasOk(), "load failed");
+    int different = 0;
+    for (int i = 0; i < anode::kNumParams; ++i)
+        if (std::abs (a.param (static_cast<anode::Pid> (i))->getValue() - b.param (static_cast<anode::Pid> (i))->getValue()) > 1.0e-5f)
+            ++different;
+    CHECK (different == 0, "%d parameters differ after loading", different);
+    CHECK (b.getCurrentProgram() == 5, "program %d", b.getCurrentProgram());
+    CHECK (b.getEditorWidth() == 900, "loading a sound changed the window size to %d", b.getEditorWidth());
+
+    juce::MemoryBlock before, after;
+    b.getStateInformation (before);
+    file.replaceWithText ("<OTHER/>");
+    CHECK (b.loadPresetFile (file).failed(), "a foreign XML file was accepted");
+    file.replaceWithText ("not xml at all");
+    CHECK (b.loadPresetFile (file).failed(), "a text file was accepted");
+    CHECK (b.loadPresetFile (file.getSiblingFile ("does_not_exist.anodepreset")).failed(), "a missing file was accepted");
+    b.getStateInformation (after);
+    CHECK (before == after, "a rejected file changed the state");
+    file.deleteFile();
+}
+
+static void testEditorSize()
+{
+    section ("Editor: resizable with fixed proportions, size saved with the project");
+    anode::AnodeAudioProcessor a, b;
+    juce::MemoryBlock state;
+    {
+        std::unique_ptr<juce::AudioProcessorEditor> e (a.createEditor());
+        CHECK (e->getWidth() == 1060 && e->getHeight() == 660, "default size %d x %d", e->getWidth(), e->getHeight());
+        CHECK (e->isResizable(), "not resizable");
+        e->setSize (1590, 990);
+
+        // every part must stay inside the window and keep its place in the layout
+        int outside = 0;
+        for (auto* c : e->getChildren())
+            if (c->isVisible() && ! e->getLocalBounds().expanded (1).contains (e->getLocalArea (c, c->getLocalBounds())))
+                ++outside;
+        CHECK (outside == 0, "%d components outside the scaled window", outside);
+    }
+    a.getStateInformation (state);
+    b.setStateInformation (state.getData(), static_cast<int> (state.getSize()));
+    std::unique_ptr<juce::AudioProcessorEditor> e (b.createEditor());
+    CHECK (e->getWidth() == 1590 && e->getHeight() == 990, "restored size %d x %d", e->getWidth(), e->getHeight());
+}
+
 //==================================================================================================
 int main (int argc, char** argv)
 {
@@ -649,6 +771,9 @@ int main (int argc, char** argv)
 
     testPresetDefinitions();
     testHostParameterRestore();
+    testOldProjects();
+    testPresetFiles();
+    testEditorSize();
     testParamSpecMatchesPlugin();
     const auto stats = testPresetAudit (resultsDir);
     const double switchRatio = testFastPresetSwitching (stats);

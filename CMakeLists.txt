@@ -1,15 +1,16 @@
 cmake_minimum_required(VERSION 3.22)
 
-# macOS: Apple Silicon only. (APPLE is not defined before project(), so test the host here.)
+# macOS: universal binaries. (APPLE is not defined before project(), so test the host here.)
+# One architecture only (faster): -DCMAKE_OSX_ARCHITECTURES=arm64
 if(CMAKE_HOST_SYSTEM_NAME STREQUAL "Darwin")
     set(CMAKE_OSX_DEPLOYMENT_TARGET "11.0" CACHE STRING "Minimum macOS version")
-    set(CMAKE_OSX_ARCHITECTURES "arm64" CACHE STRING "Apple Silicon only (not built or tested for x86_64 macOS)")
+    set(CMAKE_OSX_ARCHITECTURES "arm64;x86_64" CACHE STRING "Apple Silicon and Intel")
 endif()
 
 # Windows / MSVC: static C++ runtime, so Anode.vst3 and Anode.exe need no VC++ redistributable.
 set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>" CACHE STRING "MSVC runtime library")
 
-project(Anode VERSION 1.2.1 LANGUAGES C CXX)
+project(Anode VERSION 1.3.0 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -169,6 +170,7 @@ if(ANODE_BUILD_PLUGIN AND ANODE_BUILD_TESTS)
         src/plugin/ui/Panels.cpp)
     target_include_directories(plugin_tests PRIVATE src/plugin)
     target_compile_definitions(plugin_tests PRIVATE
+        ANODE_FIXTURES="${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures"
         JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_MODAL_LOOPS_PERMITTED=1
         JucePlugin_Name="Anode" JucePlugin_IsSynth=1 JucePlugin_WantsMidiInput=1)
     target_link_libraries(plugin_tests PRIVATE anode_dsp juce::juce_audio_utils juce::juce_audio_processors

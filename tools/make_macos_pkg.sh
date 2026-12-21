@@ -1,6 +1,6 @@
 #!/bin/bash
 # Builds an unsigned macOS installer package from a Release build:
-#   dist/Anode-v<version>-macOS-arm64.pkg
+#   dist/Anode-v<version>-macOS-universal.pkg
 # It installs Anode.component, Anode.vst3 and Anode.app either for the current user
 # (~/Library/Audio/Plug-Ins, ~/Applications; no admin password) or for all users
 # (/Library/Audio/Plug-Ins, /Applications). Files placed by Installer are not quarantined,
@@ -14,7 +14,7 @@ cd "$(dirname "$0")/.."
 BUILD="${1:-build}"
 ART="$BUILD/Anode_artefacts/Release"
 VERSION="$(sed -n 's/^project(Anode VERSION \([0-9.]*\).*/\1/p' CMakeLists.txt)"
-OUT="dist/Anode-v$VERSION-macOS-arm64.pkg"
+OUT="dist/Anode-v$VERSION-macOS-universal.pkg"
 
 for b in AU/Anode.component VST3/Anode.vst3 Standalone/Anode.app; do
     [ -d "$ART/$b" ] || { echo "missing $ART/$b: build the Release configuration first" >&2; exit 1; }
@@ -45,7 +45,7 @@ cat > "$WORK/distribution.xml" <<EOF
 <?xml version="1.0" encoding="utf-8"?>
 <installer-gui-script minSpecVersion="2">
     <title>Anode $VERSION</title>
-    <options customize="never" require-scripts="false" hostArchitectures="arm64"/>
+    <options customize="never" require-scripts="false" hostArchitectures="arm64,x86_64"/>
     <domains enable_anywhere="false" enable_currentUserHome="true" enable_localSystem="true"/>
     <volume-check><allowed-os-versions><os-version min="11.0"/></allowed-os-versions></volume-check>
     <welcome mime-type="text/plain"><![CDATA[Anode $VERSION - hybrid wavetable synthesizer, powered by thermion dsp.
@@ -58,7 +58,7 @@ Installs:
 Choose "Install for me only" to install into your own Library without an admin password.
 Restart your DAW (GarageBand: Cmd+Q) after installing.
 
-Apple Silicon (arm64) only. Licence: GNU AGPLv3.]]></welcome>
+Apple Silicon and Intel. Licence: GNU AGPLv3.]]></welcome>
     <choices-outline><line choice="anode"/></choices-outline>
     <choice id="anode" title="Anode"><pkg-ref id="com.ozda.anode.pkg"/></choice>
     <pkg-ref id="com.ozda.anode.pkg" version="$VERSION">anode.pkg</pkg-ref>

@@ -704,11 +704,15 @@ void AnodeAudioProcessor::setCurrentProgram (int index)
     updateDisplayIfNeeded();
 }
 
-void AnodeAudioProcessor::getStateInformation (juce::MemoryBlock& destData)
+juce::ValueTree AnodeAudioProcessor::createStateTree()
 {
     auto state = apvts.copyState();
     state.removeChild (state.getChildWithName ("USER_TABLES"), nullptr);
     state.setProperty ("program", currentProgram, nullptr);
+    if (editorWidth.load() > 0)
+        state.setProperty ("editorWidth", editorWidth.load(), nullptr);
+    else
+        state.removeProperty ("editorWidth", nullptr);
 
     juce::ValueTree user ("USER_TABLES");
     for (int o = 0; o < 2; ++o)
@@ -726,8 +730,12 @@ void AnodeAudioProcessor::getStateInformation (juce::MemoryBlock& destData)
         user.appendChild (t, nullptr);
     }
     state.appendChild (user, nullptr);
+    return state;
+}
 
-    if (auto xml = state.createXml())
+void AnodeAudioProcessor::getStateInformation (juce::MemoryBlock& destData)
+{
+    if (auto xml = createStateTree().createXml())
         copyXmlToBinary (*xml, destData);
 }
 
@@ -737,7 +745,12 @@ void AnodeAudioProcessor::setStateInformation (const void* data, int sizeInBytes
     if (xml == nullptr || ! xml->hasTagName (apvts.state.getType()))
         return;
 
-    auto state = juce::ValueTree::fromXml (*xml);
+    applyStateTree (juce::ValueTree::fromXml (*xml));
+    editorWidth.store (juce::jmax (0, xml->getIntAttribute ("editorWidth", 0)));
+}
+
+void AnodeAudioProcessor::applyStateTree (juce::ValueTree state)
+{
     const auto user = state.getChildWithName ("USER_TABLES");
 
     for (int i = 0; i < user.getNumChildren(); ++i)
@@ -770,6 +783,28 @@ void AnodeAudioProcessor::setStateInformation (const void* data, int sizeInBytes
     apvts.replaceState (state);
     ensureSelectedTablesBuilt();
     updateDisplayIfNeeded (true);
+}
+
+juce::Result AnodeAudioProcessor::savePresetFile (const juce::File& file)
+{
+    auto state = createStateTree();
+    state.removeProperty ("editorWidth", nullptr); // a window size is not part of a sound
+    const auto xml = state.createXml();
+    if (xml == nullptr || ! xml->writeTo (file))
+        return juce::Result::fail ("Could not write \"" + file.getFileName() + "\".");
+    return juce::Result::ok();
+}
+
+juce::Result AnodeAudioProcessor::loadPresetFile (const juce::File& file)
+{
+    const auto xml = juce::parseXML (file);
+    if (xml == nullptr || ! xml->hasTagName (apvts.state.getType()))
+        return juce::Result::fail ("\"" + file.getFileName() + "\" is not an Anode preset.");
+
+    programChangeBegin.fetch_add (1, std::memory_order_acq_rel);
+    applyStateTree (juce::ValueTree::fromXml (*xml));
+    programChangeEnd.store (programChangeBegin.load(), std::memory_order_release);
+    return juce::Result::ok();
 }
 
 juce::AudioProcessorEditor* AnodeAudioProcessor::createEditor()
