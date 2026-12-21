@@ -115,6 +115,23 @@ body.dragging-file .osc { outline-color: var(--cyan); }
 footer { margin-top: 18px; color: var(--muted); font-size: 12px; text-align: center; }
 footer p { margin: 4px 0; }
 
+.module .row + .row { margin-top: 6px; }
+.module.matrix .row { flex-wrap: nowrap; }
+.module.matrix .select { flex: 1 1 0; min-width: 0; }
+.module.matrix .select select { width: 100%; }
+.hslider { display: flex; align-items: center; gap: 4px; flex: 1.2 1 0; min-width: 0; }
+.hslider input { flex: 1 1 auto; width: 100%; min-width: 40px; accent-color: var(--orange); }
+.hslider output { font-size: 11px; font-variant-numeric: tabular-nums; min-width: 46px; text-align: right; }
+.lang { font-weight: 600; }
+.start-lang { margin-top: 10px; }
+
+/* touch: finger-sized targets */
+@media (pointer: coarse) {
+  button, select { min-height: 34px; }
+  .toggle, .segmented button, .small { min-height: 32px; }
+  .hslider input { height: 32px; }
+}
+
 /* ---------------------------------------------------------------- small screens */
 @media (max-width: 760px) {
   #app { padding: 8px; }

@@ -1,7 +1,7 @@
 {
   "name": "anode-web",
   "private": true,
-  "version": "1.2.1",
+  "version": "1.3.0",
   "type": "module",
   "description": "Anode in the browser: src/dsp/ compiled to single-threaded WebAssembly, played through an AudioWorklet.",
   "license": "AGPL-3.0-only",
@@ -11,9 +11,12 @@
     "prebuild": "node -e \"try{require('fs').accessSync('public/anode.wasm')}catch{console.error('public/anode.wasm is missing: run npm run wasm first (needs Emscripten)');process.exit(1)}\"",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "bench": "node dsp/bench-node.mjs"
+    "bench": "node dsp/bench-node.mjs",
+    "test": "playwright test"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
     "typescript": "^7.1.2",
     "vite": "^8.4.4"
   }

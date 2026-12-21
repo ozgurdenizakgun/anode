@@ -1,0 +1,116 @@
+Anode DSP tests (Apple M6)
+
+[Wavetable: every mip level is band-limited to its harmonic budget]
+    level  0: 4096 samples, <= 1023 harmonics, energy above budget  -155.4 dB
+    level  1: 4096 samples, <=  512 harmonics, energy above budget  -153.2 dB
+    level  2: 4096 samples, <=  256 harmonics, energy above budget  -152.6 dB
+    level  3: 4096 samples, <=  128 harmonics, energy above budget  -152.6 dB
+    level  4: 2048 samples, <=   64 harmonics, energy above budget  -152.5 dB
+    level  5: 1024 samples, <=   32 harmonics, energy above budget  -152.4 dB
+    level  6:  512 samples, <=   16 harmonics, energy above budget  -152.2 dB
+    level  7:  256 samples, <=    8 harmonics, energy above budget  -152.2 dB
+    level  8:  128 samples, <=    4 harmonics, energy above budget  -151.1 dB
+    level  9:   64 samples, <=    2 harmonics, energy above budget  -151.0 dB
+    level 10:   64 samples, <=    1 harmonics, energy above budget  -151.0 dB
+
+[Oscillator aliasing: saw frame, 48 kHz, 65536-point BH4 FFT, band 20 Hz - 18 kHz]
+    note  24 (   32.7 Hz): mipmapped   -87.1 dB (worst spur   -96.0 dBc) | level-0 only   -41.8 dB (worst spur   -59.0 dBc)
+    note  30 (   46.2 Hz): mipmapped   -87.7 dB (worst spur  -102.8 dBc) | level-0 only   -35.6 dB (worst spur   -56.2 dBc)
+    note  36 (   65.4 Hz): mipmapped   -91.8 dB (worst spur   -96.5 dBc) | level-0 only   -31.4 dB (worst spur   -53.0 dBc)
+    note  42 (   92.5 Hz): mipmapped   -93.1 dB (worst spur   -97.1 dBc) | level-0 only   -30.1 dB (worst spur   -50.0 dBc)
+    note  48 (  130.8 Hz): mipmapped   -93.0 dB (worst spur   -94.8 dBc) | level-0 only   -27.5 dB (worst spur   -46.8 dBc)
+    note  54 (  185.0 Hz): mipmapped   -92.9 dB (worst spur   -94.6 dBc) | level-0 only   -25.6 dB (worst spur   -43.7 dBc)
+    note  60 (  261.6 Hz): mipmapped   -94.5 dB (worst spur   -99.6 dBc) | level-0 only   -23.9 dB (worst spur   -41.2 dBc)
+    note  66 (  370.0 Hz): mipmapped   -95.2 dB (worst spur  -101.4 dBc) | level-0 only   -22.3 dB (worst spur   -38.4 dBc)
+    note  72 (  523.3 Hz): mipmapped   -92.7 dB (worst spur   -94.7 dBc) | level-0 only   -20.7 dB (worst spur   -34.7 dBc)
+    note  78 (  740.0 Hz): mipmapped   -93.1 dB (worst spur   -96.0 dBc) | level-0 only   -19.1 dB (worst spur   -32.1 dBc)
+    note  84 ( 1046.5 Hz): mipmapped   -94.6 dB (worst spur  -100.9 dBc) | level-0 only   -17.5 dB (worst spur   -29.2 dBc)
+    note  90 ( 1480.0 Hz): mipmapped   -92.8 dB (worst spur   -95.9 dBc) | level-0 only   -16.0 dB (worst spur   -26.1 dBc)
+    note  96 ( 2093.0 Hz): mipmapped   -92.2 dB (worst spur   -95.6 dBc) | level-0 only   -14.6 dB (worst spur   -23.4 dBc)
+    note 102 ( 2960.0 Hz): mipmapped   -92.2 dB (worst spur   -96.1 dBc) | level-0 only   -13.1 dB (worst spur   -21.1 dBc)
+    note 108 ( 4186.0 Hz): mipmapped   -91.2 dB (worst spur   -94.9 dBc) | level-0 only   -11.7 dB (worst spur   -18.2 dBc)
+    worst mipmapped alias energy below 18 kHz: -87.1 dB
+
+[Aliasing after the mip read (informational): warp, folded table, Thermion]
+    Saw, no warp (reference)           worst   -91.2 dB at note 108 | worst spur   -94.6 dBc | C5   -92.7  C6   -94.6  C7   -92.2
+    Saw + Warp Bend 50%                worst   -44.2 dB at note 108 | worst spur   -50.5 dBc | C5   -59.3  C6   -48.6  C7   -45.6
+    Saw + Warp Bend 100%               worst   -25.6 dB at note  90 | worst spur   -35.3 dBc | C5   -36.7  C6   -27.8  C7   -27.6
+    Saw + Warp Sync 50%                worst   -47.0 dB at note 108 | worst spur   -52.7 dBc | C5   -64.3  C6   -61.1  C7   -57.5
+    Saw + Warp Sync 100%               worst    -0.0 dB at note 108 | worst spur     0.0 dBc | C5   -93.5  C6   -92.5  C7   -96.6
+    Saw + Warp Mirror 50%              worst   -63.0 dB at note 108 | worst spur   -69.4 dBc | C5   -72.3  C6   -69.7  C7   -66.6
+    Saw + Warp Mirror 100%             worst   -92.3 dB at note 102 | worst spur   -93.9 dBc | C5   -93.9  C6   -93.7  C7   -95.0
+    Saw + Warp Asym 50%                worst   -58.2 dB at note 102 | worst spur   -65.2 dBc | C5   -69.2  C6   -66.1  C7   -62.8
+    Saw + Warp Asym 100%               worst   -27.9 dB at note 108 | worst spur   -37.2 dBc | C5   -59.2  C6   -53.3  C7   -41.1
+    Table Sine Fold, frame 32          worst   -89.1 dB at note 102 | worst spur   -90.8 dBc | C5   -95.2  C6   -92.5  C7   -90.0
+    Table Sine Fold, frame 63          worst   -88.5 dB at note  84 | worst spur   -86.3 dBc | C5   -94.1  C6   -88.5  C7   -90.0
+    Saw -> Thermion 1x IIR, 12 dB      worst   -36.9 dB at note  84 | worst spur   -36.2 dBc | C5   -37.9  C6   -36.9  C7   -37.8
+    Saw -> Thermion 1x IIR, 24 dB      worst   -23.6 dB at note 102 | worst spur   -27.5 dBc | C5   -32.9  C6   -30.3  C7   -27.2
+    Saw -> Thermion 4x IIR, 12 dB      worst   -60.2 dB at note 108 | worst spur   -59.8 dBc | C5   -66.0  C6   -67.4  C7   -67.8
+    Saw -> Thermion 4x IIR, 24 dB      worst   -58.8 dB at note 108 | worst spur   -61.2 dBc | C5   -65.5  C6   -63.8  C7   -60.4
+    Saw -> Thermion 8x IIR, 12 dB      worst   -75.6 dB at note 102 | worst spur   -75.5 dBc | C5   -82.0  C6   -75.8  C7   -79.6
+    Saw -> Thermion 8x IIR, 24 dB      worst   -71.8 dB at note 108 | worst spur   -73.5 dBc | C5   -81.5  C6   -81.1  C7   -79.4
+    Saw -> Thermion 8x FIR, 12 dB      worst   -70.2 dB at note 108 | worst spur   -70.9 dBc | C5   -79.9  C6   -75.7  C7   -75.7
+    Saw -> Thermion 8x FIR, 24 dB      worst   -74.3 dB at note 108 | worst spur   -79.0 dBc | C5   -79.0  C6   -77.4  C7   -76.9
+
+[Thermion Mix = 0.5: dry / wet phase interaction (comb check), 48 kHz, -30 dBFS sines]
+    1x      mix 0.5 minus the mean of mix 0 and mix 1 (dB): 0.1:-0.03 1:-0.00 5:-0.11 10:-0.35 14:-0.62 16:-0.81 17:-0.93 18:-1.08 19:-1.26 20:-1.49
+    4x IIR  mix 0.5 minus the mean of mix 0 and mix 1 (dB): 0.1:-0.03 1:-0.00 5:-0.12 10:-0.30 14:-0.42 16:-0.48 17:-0.51 18:-0.54 19:-0.57 20:-0.60
+    8x IIR  mix 0.5 minus the mean of mix 0 and mix 1 (dB): 0.1:-0.03 1:-0.00 5:-0.12 10:-0.30 14:-0.42 16:-0.47 17:-0.50 18:-0.53 19:-0.55 20:-0.58
+    8x FIR  mix 0.5 minus the mean of mix 0 and mix 1 (dB): 0.1:-0.03 1:-0.00 5:-0.12 10:-0.30 14:-0.42 16:-0.47 17:-0.50 18:-0.53 19:-0.56 20:-0.58
+    deepest dip: -1.49 dB overall, -0.81 dB up to 16 kHz
+
+[ZDF SVF: magnitude at the cutoff (resonance 0)]
+    LP12 -3.01 dB, LP24 -3.01 dB, HP12 -3.01 dB, BP -0.00 dB at fc; LP24 at 10 fc -85.5 dB
+
+[Real-time safety: no heap allocation inside process()]
+    3000 blocks x 512 samples with notes, CCs and parameter / oversampling changes: 0 allocations
+
+[Stability: 20 s of randomised parameters, extreme settings, hostile input]
+    non-finite samples: 0, peak 0.96604 (ceiling 0.96605), internal faults caught: 0
+
+[Tails: voices free themselves and the output decays to silence]
+    12 notes held -> 12 voices; 5 s after release: 0 voices, peak 1.07e-15
+
+[Voice stealing: 3 ms micro-fade instead of a hard cut]
+    largest sample step: steady A4 sine 0.0407, around the steal 0.0610
+    20 simultaneous notes -> 12 active voices
+
+[MIDI: sustain pedal (CC64) holds released notes]
+    1 s after note-off with pedal down: 1 voice(s); after pedal up: 0
+
+[Thermion: oversampling changes fade out / in (5 ms) and update the latency]
+    latency 1x: 0 samples, 8x FIR: 86 samples; largest step 0.0256, quietest 1 ms window 0.0000 (fade dip)
+
+[Determinism: identical input -> bit-identical output]
+
+[Wavetable import path: 3 user frames spread over 64, peak-normalised]
+    peak of frame 0: 1.0000, frame 63: 1.0000
+
+[Warp: 4x oscillator path is crossfaded on mode changes (no click)]
+    largest sample step: steady (all four modes) 0.5263, at the three switches 0.5214
+
+[Thermion off / Mix 0: wet path sleeps, latency stays, wake-up is click-free]
+    asleep after switching off: yes | latency 6 ... 6 samples
+    largest step: steady 0.0196, switching off 0.0195, waking up 0.0196 | RMS before 0.2500, after wake 0.2500
+
+[Voice modes: Mono retriggers, Legato glides without retrigger, key stack]
+    (step = largest |y[n]-y[n-1]| / (local peak x 2 pi f_G4 / fs); a smooth sine stays <= 1)
+    Legato: level 5-20 ms after the 2nd key 1.00x, step 0.992 (steady 0.667), voices 1, after key-up plays 60
+    Mono:   level 5-20 ms after the 2nd key 2.12x, step 0.978 (steady 0.667), voices 1, after key-up plays 60
+
+[Wavetable switching: v1 rebuilt on every change, v1.1 reads a prebuilt cache]
+    v1   per switch (build on the message thread): mean 24.9 ms, worst 32.2 ms (27 24 24 15 32 16 32 29)
+    v1.1 per switch (audio thread, atomic load): 0.2 ns | background build of all 8 at start-up: 206 ms
+    memory: 5.01 MB per table, 40.1 MB for all 8 (one copy per process) | cache == fresh build: yes
+
+[Transitions: largest sample step around each change vs the steady signal]
+    16 notes (12 + 4 stolen), sines                worst ratio 0.941 (step 0.3905, steady 0.4148), voices 12
+    Oversampling 1x -> 4x -> 8x -> 1x (IIR)        worst ratio 1.000 (step 0.0123, steady 0.0123)
+    Filter IIR <-> FIR at 4x and 8x                worst ratio 1.037 (step 0.0136, steady 0.0131)
+    Mix 0 -> 0.5 -> 0 -> 1 (4x IIR, sleep / wake)  worst ratio 1.000 (step 0.0110, steady 0.0110)
+    Mix 0 -> 0.5 -> 0 -> 1 (4x FIR, sleep / wake)  worst ratio 1.007 (step 0.0112, steady 0.0111)
+    Mix 0 -> 0.5 -> 0 -> 1 (8x IIR, sleep / wake)  worst ratio 1.000 (step 0.0110, steady 0.0110)
+    Mix 0 -> 0.5 -> 0 -> 1 (8x FIR, sleep / wake)  worst ratio 1.007 (step 0.0112, steady 0.0111)
+    Thermion on / off / on (4x IIR, Mix 0.7)       worst ratio 1.000 (step 0.0115, steady 0.0115)
+
+56 checks, 0 failed

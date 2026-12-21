@@ -43,7 +43,7 @@ scope.onmessage = async (e) => {
   wasm.f32.set(m.mono, inputPtr >> 2);
   const frames = x.anode_import_build(inputPtr, m.mono.length);
   if (frames <= 0) {
-    scope.postMessage({ type: 'failed', id: m.id, message: 'Dosya çok kısa (en az 8 örnek gerekli).' });
+    scope.postMessage({ type: 'failed', id: m.id, message: 'the file is too short (at least 8 samples needed)' });
     return;
   }
   const start = x.anode_import_result() >> 2;

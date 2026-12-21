@@ -1,7 +1,7 @@
 // Renders the plug-in editor off-screen to a PNG, with a few notes playing so that the scope,
 // the live wavetable frame and the modulation rings show real state.
 //
-//   ui_snapshot <out.png> [preset-index]
+//   ui_snapshot <out.png> [preset-index] [editor-width]
 
 #include "PluginEditor.h"
 #include "PluginProcessor.h"
@@ -23,6 +23,8 @@ int main (int argc, char** argv)
         midi.addEvent (juce::MidiMessage::noteOn (1, note, 0.9f), 0);
     midi.addEvent (juce::MidiMessage::controllerEvent (1, 1, 90), 0);
 
+    if (argc > 3)
+        processor.setEditorWidth (juce::String (argv[3]).getIntValue());
     std::unique_ptr<juce::AudioProcessorEditor> editor (processor.createEditor());
 
     for (int block = 0; block < 60; ++block)

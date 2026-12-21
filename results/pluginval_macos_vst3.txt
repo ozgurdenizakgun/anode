@@ -1,7 +1,7 @@
 Started validating: /Users/runner/Library/Audio/Plug-Ins/VST3/Anode.vst3
-Random seed: 0x558a04b
+Random seed: 0x5ed8f81
 Validation started
-	19 Dec 2026 5:24:53pm
+	21 Dec 2026 9:29:36pm
 
 Strictness level: 10
 -----------------------------------------------------------------
@@ -9,17 +9,17 @@ Starting tests in: pluginval / Scan for plugins located in: /Users/runner/Librar
 Num plugins found: 1
 
 Testing plugin: VST3-Anode-b31f6db0-2fa89dae
-Ozda: Anode v1.2.0
+Ozda: Anode v1.3.0
 Completed tests in pluginval / Scan for plugins located in: /Users/runner/Library/Audio/Plug-Ins/VST3/Anode.vst3
 -----------------------------------------------------------------
 Starting tests in: pluginval / Open plugin (cold)...
 
-Time taken to open plugin (cold): 364 ms
+Time taken to open plugin (cold): 413 ms
 Completed tests in pluginval / Open plugin (cold)
 -----------------------------------------------------------------
 Starting tests in: pluginval / Open plugin (warm)...
 
-Time taken to open plugin (warm): 82 ms
+Time taken to open plugin (warm): 121 ms
 Running tests 1 times
 Completed tests in pluginval / Open plugin (warm)
 -----------------------------------------------------------------
@@ -31,7 +31,7 @@ SupportsDoublePrecision: no
 Reported latency: 0
 Reported taillength: 2
 
-Time taken to run test: 1 ms
+Time taken to run test: 0
 Completed tests in pluginval / Plugin info
 -----------------------------------------------------------------
 Starting tests in: pluginval / Plugin programs...
@@ -96,28 +96,15 @@ Program 56 name: Glitch Gate
 All program names checked
 
 Changing program
-Changing program to: 53
-Changing program to: 8
-Changing program to: 55
-Changing program to: 5
-Changing program to: 2
+Changing program to: 16
+Changing program to: 24
+Changing program to: 40
+Changing program to: 31
+Changing program to: 24
 Resetting program to: 0
 
 Time taken to run test: 0
 Completed tests in pluginval / Plugin programs
------------------------------------------------------------------
-Starting tests in: pluginval / Editor...
-
-Time taken to open editor (cold): 285 ms
-Time taken to open editor (warm): 310 ms
-
-Time taken to run test: 610 ms
-Completed tests in pluginval / Editor
------------------------------------------------------------------
-Starting tests in: pluginval / Open editor whilst processing...
-
-Time taken to run test: 224 ms
-Completed tests in pluginval / Open editor whilst processing
 -----------------------------------------------------------------
 Starting tests in: pluginval / Audio processing...
 Testing with sample rate [44100] and block size [64]
@@ -136,7 +123,7 @@ Testing with sample rate [96000] and block size [256]
 Testing with sample rate [96000] and block size [512]
 Testing with sample rate [96000] and block size [1024]
 
-Time taken to run test: 250 ms
+Time taken to run test: 212 ms
 Completed tests in pluginval / Audio processing
 -----------------------------------------------------------------
 Starting tests in: pluginval / Non-releasing audio processing...
@@ -156,7 +143,7 @@ Testing with sample rate [96000] and block size [256]
 Testing with sample rate [96000] and block size [512]
 Testing with sample rate [96000] and block size [1024]
 
-Time taken to run test: 212 ms
+Time taken to run test: 194 ms
 Completed tests in pluginval / Non-releasing audio processing
 -----------------------------------------------------------------
 Starting tests in: pluginval / Plugin state...
@@ -166,7 +153,7 @@ Completed tests in pluginval / Plugin state
 -----------------------------------------------------------------
 Starting tests in: pluginval / Plugin state restoration...
 
-Time taken to run test: 27 ms
+Time taken to run test: 26 ms
 Completed tests in pluginval / Plugin state restoration
 -----------------------------------------------------------------
 Starting tests in: pluginval / Automation...
@@ -186,13 +173,8 @@ Testing with sample rate [96000] and block size [256] and sub-block size [32]
 Testing with sample rate [96000] and block size [512] and sub-block size [32]
 Testing with sample rate [96000] and block size [1024] and sub-block size [32]
 
-Time taken to run test: 18 ms
+Time taken to run test: 22 ms
 Completed tests in pluginval / Automation
------------------------------------------------------------------
-Starting tests in: pluginval / Editor Automation...
-
-Time taken to run test: 54 secs
-Completed tests in pluginval / Editor Automation
 -----------------------------------------------------------------
 Starting tests in: pluginval / Automatable Parameters...
 
@@ -576,7 +558,7 @@ Testing parameter: 95 - Program
 Parameter info: index - 95, paramName - Program, defaultValue - 0, label - , numSteps - 57, isDiscrete - 1, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
 Testing accessors
 
-Time taken to run test: 23 ms
+Time taken to run test: 9 ms
 Completed tests in pluginval / Automatable Parameters
 -----------------------------------------------------------------
 Starting tests in: pluginval / Parameters...
@@ -961,17 +943,12 @@ Testing parameter: 95 - Program
 Parameter info: index - 95, paramName - Program, defaultValue - 0, label - , numSteps - 57, isDiscrete - 1, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
 Testing accessors
 
-Time taken to run test: 10 ms
+Time taken to run test: 7 ms
 Completed tests in pluginval / Parameters
------------------------------------------------------------------
-Starting tests in: pluginval / Background thread state...
-
-Time taken to run test: 2 secs
-Completed tests in pluginval / Background thread state
 -----------------------------------------------------------------
 Starting tests in: pluginval / Parameter thread safety...
 
-Time taken to run test: 71 ms
+Time taken to run test: 82 ms
 Completed tests in pluginval / Parameter thread safety
 -----------------------------------------------------------------
 Starting tests in: pluginval / auval...
@@ -1009,7 +986,7 @@ Starting tests in: pluginval / Restoring default layout...
 Main bus num input channels: 0
 Main bus num output channels: 2
 
-Time taken to run test: 1 ms
+Time taken to run test: 0
 Completed tests in pluginval / Restoring default layout
 -----------------------------------------------------------------
 Starting tests in: pluginval / Fuzz parameters...
@@ -1109,8 +1086,8 @@ Fuzz testing parameter: 92 - Voice Mode
 Fuzz testing parameter: 93 - Master
 Fuzz testing parameter: 95 - Program
 
-Time taken to run test: 18 ms
+Time taken to run test: 24 ms
 
-Time taken to run all tests: 59 secs
+Time taken to run all tests: 1 sec
 Completed tests in pluginval / Fuzz parameters
 SUCCESS

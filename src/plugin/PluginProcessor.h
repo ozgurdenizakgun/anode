@@ -100,6 +100,17 @@ public:
     void getStateInformation (juce::MemoryBlock& destData) override;
     void setStateInformation (const void* data, int sizeInBytes) override;
 
+    /** Preset files (.anodepreset): the complete state, user wavetables included, as XML text.
+        Message thread. Loading fades like a program change; a file that is not an Anode preset
+        changes nothing and returns the reason. */
+    juce::Result savePresetFile (const juce::File& file);
+    juce::Result loadPresetFile (const juce::File& file);
+    static constexpr const char* kPresetExtension = ".anodepreset";
+
+    /** Editor width in pixels, saved with the project (the height follows from the aspect ratio). */
+    int getEditorWidth() const noexcept { return editorWidth.load(); }
+    void setEditorWidth (int width) noexcept { editorWidth.store (width); }
+
     //----------------------------------------------------------------------------------------------
     juce::AudioProcessorValueTreeState apvts;
 
@@ -146,6 +157,8 @@ private:
     };
 
     void timerCallback() override;
+    juce::ValueTree createStateTree();
+    void applyStateTree (juce::ValueTree state);
     int selectedTable (int osc) const noexcept;
     void ensureSelectedTablesBuilt();
     void installUserTable (int osc, std::shared_ptr<const dsp::Wavetable> table);
@@ -196,6 +209,7 @@ private:
     std::array<int, 2> displayVersion { 0, 0 }, displayedIndex { -1, -1 }, displayedUserVersion { -1, -1 };
 
     int currentProgram = 0;
+    std::atomic<int> editorWidth { 0 }; // 0: default size
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (AnodeAudioProcessor)
 };

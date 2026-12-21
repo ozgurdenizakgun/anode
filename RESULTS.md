@@ -1,4 +1,10 @@
-# Anode v1.1 / v1.2: measured results
+# Anode v1.1 – v1.3: measured results
+
+**v1.3** (2026-12-21) changes no DSP code. It adds Intel code to the macOS build, a resizable editor and
+preset files. All suites were run again on the universal build, natively and as Intel code under
+Rosetta 2 (`results/x86_64/`): `dsp_tests` 56 checks, `plugin_tests` 568 checks, 0 failed; `auval
+-strict` and pluginval 1.0.4 (strictness 10, GUI tests included, AU and VST3) passed on both. No real
+Intel Mac was used. The aliasing, transition and CPU figures below are still the v1.1 / v1.2 ones.
 
 v1.2 changes only the preset library (§5), the preset-switch check (§4) and packaging. The DSP is
 unchanged, so §2, §3 and §6–§8 are the v1.1 measurements; `dsp_tests` was re-run on v1.2 with the
@@ -29,7 +35,7 @@ from one with a figure from another.
 | Suite | Checks | Result |
 |---|---|---|
 | `dsp_tests` (JUCE-free core) | 56 (the 35 of v1, unchanged, + 21 new) | **0 failed** |
-| `plugin_tests` (real `AnodeAudioProcessor`) | 61 in v1.1; 244 in v1.2; **246** after the on/off parameter fix (per-preset checks × 57 presets, preset definitions, host parameter restore) | **0 failed** |
+| `plugin_tests` (real `AnodeAudioProcessor`) | 61 in v1.1; 244 in v1.2; **246** after the on/off parameter fix (per-preset checks × 57 presets, preset definitions, host parameter restore); **568** in v1.3 (projects of older versions, preset files, editor size) | **0 failed** |
 | `auval -strict -v aumu Ande Ozda` | — | **AU VALIDATION SUCCEEDED** (local and in `build-macos`) |
 | `pluginval` 1.0.4, strictness 10: AU and VST3, macOS arm64 (GitHub Actions, macOS 15) | 95 parameter-state cases + the standard test list | **SUCCESS** (one warning in the AU: current program -1, see below) |
 | `pluginval` 1.0.4, strictness 10: VST3, Windows x64 (GitHub Actions) | same | **SUCCESS** |
@@ -45,7 +51,8 @@ itself always acted correctly (≥ 0.5 = on); only the value reported to the hos
 ten on/off parameters are now a two-entry choice that snaps every edit to 0 or 1, still reported
 as a boolean to AU hosts. The saved value (0 / 1) and the range are the same as before, so
 projects from earlier versions load the same values; this follows from the identical range and
-was not tested with a project file saved by v1.2. `plugin_tests` now repeats pluginval's sequence
+is tested since v1.3 with projects saved by v1.1.0, v1.2.0 and v1.2.1 (`tests/fixtures/`): all 94
+parameters, the program and an embedded user wavetable are restored. `plugin_tests` now repeats pluginval's sequence
 for every parameter (8 random host edits each, then a state restore) and failed on all ten on/off
 parameters before the fix.
 

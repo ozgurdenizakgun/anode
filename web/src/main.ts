@@ -1,10 +1,14 @@
 import './style.css';
-import { AnodeEngine, audioSupport, prefetchWasm, type SliceData } from './audio/engine';
+import { AnodeEngine, prefetchWasm, type SliceData } from './audio/engine';
 import { SCOPE_SAMPLES } from './audio/protocol';
+import { audioSupport } from './audio/support';
 import { parseWav } from './audio/wav';
 import type { ParamMeta } from './audio/wasm';
-import { knob, segmented, select, toggle, type Control } from './ui/controls';
+import { control, type Control, type select } from './ui/controls';
+import { L, langButton, translateStatic } from './ui/i18n';
+import { synthModules, type ControlType } from './ui/modules';
 import { ComputerKeyboard, connectMidi, DEMO_LOOPS, midiSupported, Piano } from './ui/play';
+import { registerOffline } from './ui/offline';
 import { Scope, WavetableView } from './ui/visuals';
 
 const $ = <T extends HTMLElement>(sel: string) => document.querySelector<T>(sel)!;
@@ -15,10 +19,15 @@ const MOD_RING: Record<string, number> = {
   sub_level: 12, noise_level: 13, flt_cutoff: 14, flt_res: 15, flt_drive: 16,
 };
 
+translateStatic();
+
 const overlay = $('#overlay');
 const startButton = $<HTMLButtonElement>('#start');
 const startStatus = $('#start-status');
 const progressBar = $<HTMLDivElement>('#progress > div');
+
+$('#start-lang').append(langButton());
+registerOffline(() => !overlay.hidden && !startButton.disabled);
 
 const unsupported = audioSupport();
 if (unsupported !== null) {
@@ -38,7 +47,7 @@ startButton.addEventListener('click', async () => {
     overlay.hidden = true;
     buildUi(engine);
   } catch (e) {
-    startStatus.textContent = `Başlatılamadı: ${e instanceof Error ? e.message : String(e)}`;
+    startStatus.textContent = `${L('Başlatılamadı', 'Could not start')}: ${e instanceof Error ? e.message : String(e)}`;
     startButton.disabled = false;
   }
 });
@@ -55,23 +64,10 @@ function buildUi(engine: AnodeEngine): void {
     if (id === 'b_table') engine.requestSlice(1);
     if (id === 'th_os') osWarning();
   };
-  const add = (id: string, type: 'knob' | 'toggle' | 'select' | 'seg', label?: string): HTMLElement => {
-    const p = P(id), v = engine.get(id), cb = (x: number) => setParam(id, x);
-    const c = type === 'knob' ? knob(p, v, cb, label) : type === 'toggle' ? toggle(p, v, cb, label) : type === 'seg' ? segmented(p, v, cb, label) : select(p, v, cb, label);
+  const add = (id: string, type: ControlType, label?: string): HTMLElement => {
+    const c = control(type, P(id), engine.get(id), (x) => setParam(id, x), label);
     controls.set(id, c);
     return c.el;
-  };
-  const section = (title: string, cls = '', ...children: HTMLElement[]) => {
-    const s = document.createElement('section');
-    s.className = `module ${cls}`;
-    const h = document.createElement('h2');
-    h.lang = 'en'; // CSS uppercase with lang="tr" would turn "i" into "İ"
-    h.textContent = title;
-    const row = document.createElement('div');
-    row.className = 'row';
-    row.append(...children);
-    s.append(h, row);
-    return s;
   };
 
   // ---------------------------------------------------------------- top bar
@@ -99,29 +95,22 @@ function buildUi(engine: AnodeEngine): void {
   $('#preset-prev').addEventListener('click', () => stepPreset(-1));
   $('#preset-next').addEventListener('click', () => stepPreset(1));
   $('#preset-slot').append(presetSel);
-  $('#preset-count').textContent = `${meta.presets.length} preset · ${meta.categories.length} kategori`;
+  $('#preset-count').textContent = L(`${meta.presets.length} preset · ${meta.categories.length} kategori`, `${meta.presets.length} presets · ${meta.categories.length} categories`);
 
   const voicesSel = $<HTMLSelectElement>('#polyphony');
   voicesSel.addEventListener('change', () => engine.setMaxVoices(Number(voicesSel.value)));
-  $('#voice-slot').append(add('voice_mode', 'seg', 'Mode'), add('glide', 'knob'), add('master', 'knob'));
+  $('#voice-slot').append(add('voice_mode', 'seg', 'Mode'), add('glide', 'knob'), add('bend_range', 'knob', 'Bend'));
+  $('#lang-slot').append(langButton());
 
   // ---------------------------------------------------------------- modules
-  const oscPanel = (o: 0 | 1) => {
-    const p = o === 0 ? 'a' : 'b';
-    const table = select(P(`${p}_table`), engine.get(`${p}_table`), (x) => setParam(`${p}_table`, x), 'Table');
-    controls.set(`${p}_table`, table);
+  const wavButton = (o: 0 | 1) => {
     const wav = document.createElement('button');
     wav.type = 'button';
     wav.className = 'small';
     wav.textContent = 'WAV…';
-    wav.title = '.wav dosyasını wavetable olarak yükle (veya bu panele sürükleyip bırak)';
+    wav.title = L('.wav dosyasını wavetable olarak yükle (veya bu panele sürükleyip bırak)', 'Load a .wav file as a wavetable (or drop it on this panel)');
     wav.addEventListener('click', () => pickWav(o));
-    const s = section(`Osc ${o === 0 ? 'A' : 'B'}`, `osc osc-${p}`,
-      add(`${p}_on`, 'toggle'), table.el, wav,
-      add(`${p}_pos`, 'knob'), add(`${p}_warp`, 'select', 'Warp'), add(`${p}_warpamt`, 'knob', 'Warp Amt'),
-      add(`${p}_uni`, 'knob'), add(`${p}_detune`, 'knob'), add(`${p}_oct`, 'knob', 'Oct'), add(`${p}_level`, 'knob'));
-    s.dataset.osc = String(o);
-    return s;
+    return wav;
   };
   const tableLabels = (o: 0 | 1) => meta.tableNames.map((n, i) => (i === meta.tableNames.length - 1 && userTableNames[o] ? `User: ${userTableNames[o]}` : n));
 
@@ -129,23 +118,11 @@ function buildUi(engine: AnodeEngine): void {
   thermionNote.className = 'warn';
   const osWarning = () => {
     thermionNote.textContent = Math.round(engine.get('th_os')) === 2
-      ? '8x: en yüksek CPU yükü. Zayıf cihazlarda çıtırtı duyarsanız 4x seçin.'
+      ? L('8x: en yüksek CPU yükü. Zayıf cihazlarda çıtırtı duyarsanız 4x seçin.', '8x: highest CPU load. If you hear crackles on a slow device, choose 4x.')
       : '';
   };
 
-  $('#modules').append(
-    oscPanel(0), oscPanel(1),
-    section('Sub / Noise', '', add('sub_on', 'toggle', 'Sub'), add('sub_oct', 'select', 'Oct'), add('sub_level', 'knob'),
-      add('noise_on', 'toggle', 'Noise'), add('noise_type', 'select', 'Type'), add('noise_level', 'knob')),
-    section('ZDF Filter', '', add('flt_on', 'toggle'), add('flt_type', 'seg', 'Mode'), add('flt_cutoff', 'knob'), add('flt_res', 'knob', 'Res'),
-      add('flt_env', 'knob', 'Env'), add('flt_drive', 'knob', 'Drive'), add('flt_key', 'knob', 'Key')),
-    section('Amp Env', '', add('amp_a', 'knob', 'A'), add('amp_d', 'knob', 'D'), add('amp_s', 'knob', 'S'), add('amp_r', 'knob', 'R'), add('amp_vel', 'knob', 'Vel')),
-    section('Mod Env', '', add('menv_a', 'knob', 'A'), add('menv_d', 'knob', 'D'), add('menv_s', 'knob', 'S'), add('menv_r', 'knob', 'R')),
-    section('LFO 1', '', add('lfo1_shape', 'select', 'Shape'), add('lfo1_rate', 'knob'), add('lfo1_sync', 'toggle', 'Sync'), add('lfo1_div', 'select', 'Div')),
-    section('Thermion', 'thermion', add('th_on', 'toggle'), add('th_drive', 'knob'), add('th_tape', 'knob'), add('th_mix', 'knob'),
-      add('th_os', 'seg', 'OS'), thermionNote),
-    section('Chorus / Width', '', add('ch_mix', 'knob', 'Mix'), add('ch_rate', 'knob', 'Rate'), add('ch_depth', 'knob', 'Depth'), add('width', 'knob', 'Width')),
-  );
+  $('#modules').append(...synthModules(add, (o) => [wavButton(o)], thermionNote));
   osWarning();
 
   const syncAll = () => {
@@ -166,7 +143,7 @@ function buildUi(engine: AnodeEngine): void {
     const s = slices[viewOsc];
     const tableId = viewOsc === 0 ? 'a_table' : 'b_table';
     const label = `Osc ${viewOsc === 0 ? 'A' : 'B'} · ${tableLabels(viewOsc as 0 | 1)[Math.round(engine.get(tableId))]}`;
-    wtView.setTable(s?.data ?? null, s?.frames ?? 0, s?.points ?? 0, s?.data ? label : `${label} (yüklü değil)`);
+    wtView.setTable(s?.data ?? null, s?.frames ?? 0, s?.points ?? 0, s?.data ? label : `${label} ${L('(yüklü değil)', '(not loaded)')}`);
   };
   engine.onSlice = (s) => { slices[s.osc] = s; if (s.osc === viewOsc) showSlice(); };
   document.querySelectorAll<HTMLButtonElement>('[data-view-osc]').forEach((b) => b.addEventListener('click', () => {
@@ -184,7 +161,7 @@ function buildUi(engine: AnodeEngine): void {
     for (const [id, dest] of Object.entries(MOD_RING)) controls.get(id)?.setMod?.(t.voices > 0 ? t.mods[dest] : null);
     document.querySelectorAll<HTMLElement>('.loop[aria-pressed="true"] .step').forEach((el) => { el.textContent = t.seqStep >= 0 ? `${t.seqStep + 1}` : ''; });
   };
-  engine.onError = (m) => { $('#error').textContent = `Ses motoru hatası: ${m}`; };
+  engine.onError = (m) => { $('#error').textContent = `${L('Ses motoru hatası', 'Audio engine error')}: ${m}`; };
   const frame = () => { wtView.draw(); scope.draw(); requestAnimationFrame(frame); };
   requestAnimationFrame(frame);
 
@@ -224,7 +201,7 @@ function buildUi(engine: AnodeEngine): void {
   const stop = document.createElement('button');
   stop.type = 'button';
   stop.className = 'loop stop';
-  stop.textContent = '■ Durdur';
+  stop.textContent = L('■ Durdur', '■ Stop');
   stop.addEventListener('click', stopLoops);
   $('#loops').append(stop);
 
@@ -237,37 +214,37 @@ function buildUi(engine: AnodeEngine): void {
     const mb = document.createElement('button');
     mb.type = 'button';
     mb.className = 'small';
-    mb.textContent = 'MIDI klavye bağla';
+    mb.textContent = L('MIDI klavye bağla', 'Connect MIDI keyboard');
     mb.addEventListener('click', async () => {
       try {
         await connectMidi(engine, play, (names) => {
-          midiBox.querySelector('.midi-status')!.textContent = names.length ? `MIDI: ${names.join(', ')}` : 'MIDI erişimi açık, cihaz bulunamadı';
+          midiBox.querySelector('.midi-status')!.textContent = names.length ? `MIDI: ${names.join(', ')}` : L('MIDI erişimi açık, cihaz bulunamadı', 'MIDI access granted, no device found');
         });
         mb.remove();
       } catch (e) {
-        midiBox.querySelector('.midi-status')!.textContent = `MIDI izni alınamadı (${e instanceof Error ? e.message : String(e)})`;
+        midiBox.querySelector('.midi-status')!.textContent = `${L('MIDI izni alınamadı', 'No MIDI permission')} (${e instanceof Error ? e.message : String(e)})`;
       }
     });
     midiBox.prepend(mb);
   } else {
-    midiBox.querySelector('.midi-status')!.textContent = 'Bu tarayıcı Web MIDI desteklemiyor (Chrome / Edge önerilir).';
+    midiBox.querySelector('.midi-status')!.textContent = L('Bu tarayıcı Web MIDI desteklemiyor (Chrome, Edge veya Firefox deneyin).', 'This browser has no Web MIDI (try Chrome, Edge or Firefox).');
   }
 
   // ---------------------------------------------------------------- .wav import
   const status = $('#import-status');
   const importFile = async (o: 0 | 1, file: File) => {
-    status.textContent = `"${file.name}" okunuyor…`;
+    status.textContent = L(`"${file.name}" okunuyor…`, `Reading "${file.name}"…`);
     try {
       const wav = parseWav(await file.arrayBuffer());
-      status.textContent = `"${file.name}" wavetable'a çevriliyor…`;
+      status.textContent = L(`"${file.name}" wavetable'a çevriliyor…`, `Turning "${file.name}" into a wavetable…`);
       const frames = await engine.importTable(o, wav.mono);
       userTableNames[o] = file.name.replace(/\.wav$/i, '');
       syncAll();
       viewOsc = o;
       document.querySelectorAll('[data-view-osc]').forEach((x) => x.setAttribute('aria-pressed', String(Number((x as HTMLElement).dataset.viewOsc) === o)));
-      status.textContent = `"${file.name}" → Osc ${o === 0 ? 'A' : 'B'}: ${frames} kare${wav.truncated ? ' (ilk 64 × 2048 örnek kullanıldı)' : ''}, ${wav.sampleRate} Hz, ${wav.channels} kanal.`;
+      status.textContent = `"${file.name}" → Osc ${o === 0 ? 'A' : 'B'}: ${frames} ${L('kare', frames === 1 ? 'frame' : 'frames')}${wav.truncated ? L(' (ilk 64 × 2048 örnek kullanıldı)', ' (first 64 × 2048 samples used)') : ''}, ${wav.sampleRate} Hz, ${wav.channels} ${L('kanal', wav.channels === 1 ? 'channel' : 'channels')}.`;
     } catch (e) {
-      status.textContent = `Yüklenemedi: ${e instanceof Error ? e.message : String(e)}`;
+      status.textContent = `${L('Yüklenemedi', 'Could not load')}: ${e instanceof Error ? e.message : String(e)}`;
     }
   };
   const picker = document.createElement('input');

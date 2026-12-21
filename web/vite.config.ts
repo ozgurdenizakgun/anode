@@ -1,4 +1,5 @@
 import { defineConfig } from 'vite';
+import { offline } from './offline-plugin.ts';
 
 // Relative base: the site is served from a sub-path (https://<user>.github.io/anode/), so every
 // URL in the build must be relative. The AudioWorklet and the import Worker are separate chunks;
@@ -13,6 +14,10 @@ export default defineConfig({
     assetsInlineLimit: 0, // never inline the worklet / worker as data: URLs
     sourcemap: false,
   },
+  plugins: [offline({
+    prefix: 'anode-web-', name: 'Anode', shortName: 'Anode',
+    description: 'Hybrid wavetable synthesizer, powered by thermion dsp', exclude: ['studio.html'],
+  })],
   worker: {
     format: 'es',
   },

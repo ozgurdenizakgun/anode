@@ -1,5 +1,7 @@
 // Canvas views: a perspective stack of the 64 wavetable frames, and a triggered oscilloscope.
 
+import { L } from './i18n';
+
 const ORANGE = '#FF7A2F', CYAN = '#38BDF8', PANEL = '#171B21';
 
 function fitCanvas(c: HTMLCanvasElement): CanvasRenderingContext2D {
@@ -48,7 +50,7 @@ export class WavetableView {
     if (d === null || this.frames === 0) {
       g.fillStyle = '#6B7280';
       g.font = '12px system-ui, sans-serif';
-      g.fillText('Tablo hazırlanıyor…', 12, 20);
+      g.fillText(L('Tablo hazırlanıyor…', 'Preparing the table…'), 12, 20);
       return;
     }
     const n = this.frames, pts = this.points;

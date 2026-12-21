@@ -30,3 +30,7 @@ web/public/anode.wasm
 *.wasm.map
 .emsdk-cache/
 emsdk-cache/
+
+# Browser test output
+web/test-results/
+web/playwright-report/
