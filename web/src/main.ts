@@ -1,6 +1,7 @@
 import './style.css';
-import { AnodeEngine, audioSupport, prefetchWasm, type SliceData } from './audio/engine';
+import { AnodeEngine, prefetchWasm, type SliceData } from './audio/engine';
 import { SCOPE_SAMPLES } from './audio/protocol';
+import { audioSupport } from './audio/support';
 import { parseWav } from './audio/wav';
 import type { ParamMeta } from './audio/wasm';
 import { control, type Control, type select } from './ui/controls';
