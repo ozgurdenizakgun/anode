@@ -1,57 +1,50 @@
 # ANODE
-### powered by thermion dsp
 
-Anode is a hybrid wavetable synthesizer for Apple Silicon macOS (AU, VST3, Standalone), with a
-Windows x64 build (VST3, Standalone) produced by GitHub Actions. It has:
-- two morphing wavetable oscillators with unison;
-- a ZDF filter and visible modulation;
-- an analog character stage built on **Thermion DSP**: a 12AX7 triode solved in the time domain,
-  followed by Jiles-Atherton tape hysteresis.
+[![build-macos](https://github.com/ozgurdenizakgun/anode/actions/workflows/build-macos.yml/badge.svg)](https://github.com/ozgurdenizakgun/anode/actions/workflows/build-macos.yml)
+[![build-windows](https://github.com/ozgurdenizakgun/anode/actions/workflows/build-windows.yml/badge.svg)](https://github.com/ozgurdenizakgun/anode/actions/workflows/build-windows.yml)
+[![test-web](https://github.com/ozgurdenizakgun/anode/actions/workflows/test-web.yml/badge.svg)](https://github.com/ozgurdenizakgun/anode/actions/workflows/test-web.yml)
+[![release](https://img.shields.io/github/v/release/ozgurdenizakgun/anode?color=FF7A2F)](https://github.com/ozgurdenizakgun/anode/releases/latest)
+[![licence](https://img.shields.io/badge/licence-AGPLv3-38BDF8)](LICENSE)
+
+A hybrid wavetable synth with a tube and tape stage. Two morphing oscillators, a zero-delay filter and
+visible modulation feed **Thermion**: a 12AX7 triode solved in the time domain, followed by
+Jiles-Atherton tape hysteresis. Free, for macOS, Windows and the browser.
+
+**[Play it in the browser](https://ozgurdenizakgun.github.io/anode/)** ·
+**[Download](https://github.com/ozgurdenizakgun/anode/releases/latest)** ·
+[Anode Studio, the groovebox](https://github.com/ozgurdenizakgun/anode-studio)
 
 ![Anode](docs/screenshot.png)
 
-*Rendered off-screen by `ui_snapshot` while four notes play "Wobble Bass 1/8".
-More: [Init](docs/ui_init.png), [Tube Reese Bass (Legato + glide)](docs/ui_reese_legato.png).*
+*"Wobble Bass 1/8" with four notes held, drawn by `ui_snapshot`. More:
+[Init](docs/ui_init.png), [Tube Reese Bass](docs/ui_reese_legato.png).*
 
-## Tarayıcıda Dene
+*Türkçe: Lamba ve bant katmanı olan bir wavetable synth. macOS ve Windows için eklenti; kurmadan
+denemek için [tarayıcı sürümü](https://ozgurdenizakgun.github.io/anode/). Sayfa Türkçe ve İngilizce.*
 
-**<https://ozgurdenizakgun.github.io/anode/>**: Anode in the browser, nothing to install.
+## Download
 
-The page runs the same `src/dsp/` engine as the plug-ins, compiled to single-threaded
-WebAssembly and played through an AudioWorklet. It has the 57 presets with a category menu,
-8 voices (12 optional), Thermion oversampling 1x/4x (8x with a CPU warning), a 3D wavetable view,
-an oscilloscope, and `.wav` wavetable import by drag and drop onto Osc A or Osc B. Click
-**Ses Motorunu Başlat** first: browsers only start audio after a click.
+| System | File | Contains |
+|---|---|---|
+| **macOS 11+**, Apple Silicon and Intel | `Anode-v<version>-macOS-universal.pkg` (or `.zip`) | AU, VST3, Standalone |
+| **Windows x64** | `Anode-v<version>-Windows-x64.zip` | VST3, Standalone |
+| **Any modern browser** | [open the page](https://ozgurdenizakgun.github.io/anode/) | the same engine, nothing to install |
 
-Four ways to play:
-- **Demo loops:** Bass / Reese, Pad and Lead buttons start a sequenced pattern; Durdur stops it.
-- **Computer keyboard:** `A`–`K` are the white keys, `W` `E` `T` `Y` `U` the black keys, `Z` / `X`
-  change the octave.
-- **On-screen piano:** mouse or touch, with glissando; the vertical position sets the velocity.
-- **Web MIDI:** "MIDI klavye bağla" connects a MIDI keyboard where the browser supports Web MIDI;
-  elsewhere the page shows a short notice instead.
+The files are not signed with a paid developer certificate, so macOS and Windows warn the first time:
+see [Install](#install).
 
-Limits, stated plainly:
-- **Tested:** only in a Chromium-based browser on an Apple Silicon Mac. Checked there: loading
-  from the `/anode/` sub-path, presets, polyphony, the computer keyboard, the on-screen piano
-  (including a 375 px narrow layout) and `.wav` import. The sound itself was not judged by ear in
-  the browser.
-- **Not tested:** Safari, Firefox, real phones and tablets (touch, iOS audio unlock), and real MIDI
-  hardware.
-- **CPU:** measured in Node 22 on Apple Silicon, not in a browser. The worst preset averaged
-  0.607 ms per 128-sample block (22.8 % of the 2.667 ms budget at 48 kHz); the worst single block
-  was 1.583 ms ([results/wasm_bench.txt](results/wasm_bench.txt)). Slower devices may crackle at 8x
-  or with 12 voices.
-- **Same models, same limits:** the Thermion triode and tape models are not calibrated against
-  measurements of a specific physical device. The web page is AGPLv3, like the rest of Anode.
+## In the browser
 
-## Anode Studio (browser groovebox)
+<img src="docs/web.png" alt="Anode in the browser" width="70%">
 
-**<https://ozgurdenizakgun.github.io/anode-studio/>**: a light, FL Studio-style groovebox around three
-Anode engines (procedural drums, piano roll, mixer, song mode, WAV export). It has its own
-repository, [ozgurdenizakgun/anode-studio](https://github.com/ozgurdenizakgun/anode-studio), and uses
-this repository as a git submodule for the DSP engine and presets. The old address
-(`/anode/studio.html`) redirects there.
+The page runs the same `src/dsp/` engine, compiled to WebAssembly: all 57 presets, **every parameter
+of the plug-in**, a 3D wavetable view, an oscilloscope and your own `.wav` wavetables. Play it with the
+demo loops, the computer keyboard (`A`–`K`, `W` `E` `T` `Y` `U`, octave `Z` / `X`), the on-screen piano
+or a MIDI keyboard. It works offline after the first visit and can be installed as an app from the
+browser's menu.
+
+Want to build a beat? **[Anode Studio](https://ozgurdenizakgun.github.io/anode-studio/)** puts three of
+these engines next to drums, a piano roll and a mixer.
 
 ## Listen
 
@@ -77,7 +70,7 @@ These clips are rendered offline by `anode_render_demo` through the real plug-in
 | **Thermion** | Drive (12AX7), Tape (hysteresis), Bias, Mix; 1x / 4x / 8x oversampling with low-latency IIR or linear-phase FIR; latency reported to the host. Phase-matched dry path, so there is no comb filtering at Mix < 1. The stage sleeps at Mix 0 or when off, at constant latency. 5 ms fade on changes; loudness-matched. |
 | **Output** | Stereo chorus, M/S width, master, soft limiter with a hard −0.3 dBFS ceiling |
 | **Performance** | **Poly / Mono / Legato** voice modes, 12 voices, 3 ms micro-fade voice stealing, glide, **pitch-bend range selector** (±1 … ±24, ±2 default), mod wheel (CC1), sustain (CC64), channel aftertouch |
-| **Presets** | 57 factory presets in 7 categories + Init: **Bass, Lead, Pad, Pluck, Keys, Strings & Brass, FX & Texture** (8 each). The header menu groups them by category, and < / > step through them in that order. All are level-matched; program changes are declicked. The host's program list stays flat, and the program numbers of v1.1's 17 presets are unchanged. |
+| **Presets** | 57 factory presets in 7 categories + Init: **Bass, Lead, Pad, Pluck, Keys, Strings & Brass, FX & Texture** (8 each). The header menu groups them by category, and < / > step through them in that order. **File** saves and loads your own sounds as `.anodepreset` files. All are level-matched; program changes are declicked. The host's program list stays flat, and the program numbers of v1.1's 17 presets are unchanged. |
 
 UI palette: obsidian `#101216` surfaces, anode orange `#FF7A2F` for the sound path (oscillators,
 filter, amp, Thermion), cyan `#38BDF8` for everything that modulates (mod rings, LFOs, mod
@@ -101,71 +94,69 @@ limits. Highlights (Apple M6):
   - Heaviest patch (12 voices × 14 unison lanes, Warp Bend on both oscillators, Thermion 8x):
     34.7 %.
   - The same patch with Warp Off: 16.5 %.
-- **Tests:** 56 core DSP checks and 246 plug-in-level checks, 0 failed. The plug-in count grew
-  with the presets: each preset is checked for level, DC and peak, and every preset value for a
-  valid parameter id and range.
-- **Validators:** `auval -strict` passed. `pluginval` 1.0.4 at strictness 10 passes on the AU and
-  the VST3 (macOS arm64) and on the VST3 (Windows x64); both run in GitHub Actions on every push
-  and pull request. On the hosted macOS runner the GUI tests are skipped (`--skip-gui-tests`),
-  because its virtual GPU driver aborts the "Editor Automation" test; they run on the Windows
-  runner, and the full set including GUI tests passed on a real Apple Silicon Mac (2026-12-20).
+- **Tests:** 56 core DSP checks and 568 plug-in checks, 0 failed, on Apple Silicon **and** as Intel
+  code under Rosetta 2. They include projects saved by v1.1.0, v1.2.0 and v1.2.1, which load with
+  every parameter and user wavetable intact.
+- **Validators:** `auval -strict` and `pluginval` 1.0.4 at strictness 10 pass for AU and VST3 (both
+  architectures) and for the Windows VST3. They run on every push; on the hosted Mac without the GUI
+  tests, because its virtual GPU driver aborts them (they pass on a real Mac and on Windows).
   Steinberg's own VST3 `validator` has not been run.
 
-## Install (prebuilt or self-built)
+## Install
 
 ### macOS
 
-- **Apple Silicon only.** The macOS build is arm64-only and has not been built or tested for
-  Intel Macs.
-- **Easiest: the installer, `Anode-v<version>-macOS-arm64.pkg`.** No Terminal is needed.
-  1. Double-click it. The package is not signed, so macOS refuses the first time.
-  2. Open **System Settings → Privacy & Security**, scroll down and click **Open Anyway** next to
-     the Anode message, then confirm.
-  3. In the installer, choose **Install for me only**; no admin password is needed. This installs
-     `Anode.component` and `Anode.vst3` into `~/Library/Audio/Plug-Ins` and `Anode.app` into
-     `~/Applications`.
-  4. Quit and reopen the DAW (GarageBand: ⌘Q).
+1. Double-click `Anode-v<version>-macOS-universal.pkg`. It is not signed, so macOS refuses the first time.
+2. Open **System Settings → Privacy & Security**, scroll down, click **Open Anyway** next to the Anode
+   message and confirm.
+3. Choose **Install for me only** (no password needed). AU and VST3 go to `~/Library/Audio/Plug-Ins`,
+   the app to `~/Applications`.
+4. Quit and reopen the DAW.
 
-  Files installed by Installer carry no quarantine flag, so they load without the `xattr` step
-  below. Checked by installing a package marked as downloaded with `installer` from the command
-  line; the Gatekeeper prompt on double-click was not exercised on another Mac.
-- **The bundles carry an ad-hoc signature, not a Developer ID, and are not notarised.** On the
-  Mac that built them they load normally.
-- **Copying the bundles from the zip by hand** works too, but on another Mac Gatekeeper will then
-  warn or refuse to load them. If you trust the files, clear the quarantine flag after copying.
-  Run it in **Terminal** as one line, without a leading `$`; `command not found` usually means
-  part of the line was lost or a different program was run:
+In **GarageBand / Logic** Anode is under *Audio Units → Ozda → Anode* on a software-instrument track;
+in **FL Studio** rescan plug-ins and add it as a generator.
+
+If you copy the bundles from the zip by hand instead, clear the download flag once:
 
 ```bash
 xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/Components/Anode.component ~/Library/Audio/Plug-Ins/VST3/Anode.vst3
 ```
 
-- **GarageBand / Logic**: copy `Anode.component` to `~/Library/Audio/Plug-Ins/Components`, then
-  pick *Audio Units → Ozda → Anode* as a software-instrument track's instrument.
-- **FL Studio (Mac)**: copy `Anode.vst3` to `~/Library/Audio/Plug-Ins/VST3`, rescan plug-ins,
-  and add it as a generator.
-- **To load a wavetable**, drop a `.wav` onto OSC A or OSC B, or press **LOAD**.
-
 ### Windows x64
 
-- **Where it comes from:** `Anode-v<version>-Windows-x64.zip`, built by the
-  [`build-windows`](.github/workflows/build-windows.yml) workflow. It is attached to the run as
-  an artifact and, for `v*` tags, to the GitHub Release.
-- **VST3:** copy the **whole `Anode.vst3` folder** (it contains
-  `Contents\x86_64-win\Anode.vst3`) to **`C:\Program Files\Common Files\VST3\`**, then rescan
-  plug-ins in the host.
-- **Standalone:** run `Anode.exe`.
-- **The Windows files are not code-signed.** SmartScreen or the browser may warn ("unknown
-  publisher") before `Anode.exe` runs or the zip is opened.
-- **What is checked on Windows:** the workflow compiles with MSVC, runs the headless
-  `dsp_tests` and validates the VST3 with pluginval (strictness 10) on the runner. The plug-in
-  has not been played by hand in a Windows host; `auval`, `plugin_tests` and the RESULTS.md
-  measurements are macOS-only.
+Copy the **whole `Anode.vst3` folder** to `C:\Program Files\Common Files\VST3\` and rescan plug-ins,
+or run `Anode.exe`. SmartScreen may warn about an unknown publisher.
+
+### First steps
+
+- `<` / `>` or the preset name browse the 57 sounds; **File** saves and loads your own.
+- Drop a `.wav` on OSC A or OSC B (or press **LOAD**) to use it as a wavetable.
+- Drag the bottom-right corner to resize the window (70–200 %).
+
+## Known limitations (v1.3)
+
+**Not tested**
+- Loaded in GarageBand, but not worked with at length; not tried by hand in Logic, FL Studio or any
+  Windows host.
+- A real Intel Mac: the Intel code was tested under Rosetta 2 on Apple Silicon.
+- The web page on real phones, in Safari itself, or with MIDI hardware. Automated tests cover Chromium,
+  Firefox and WebKit (Safari's engine), and two emulated phones.
+- The 40 presets added in v1.2 were set up by parameters and level-checked, not auditioned by ear.
+
+**Sound and CPU**
+- **Warp Bend and Asym at 100 %** still alias on high notes (−25.6 and −41.1 dB worst over C3–C7), and
+  the warp path adds 11 to 14 points of CPU budget on the heaviest patch.
+- **Thermion 1x** does no oversampling, so drive aliases (−27 to −37 dB). 4x is the default.
+- **Mix 1 in the IIR modes** still runs the phase-matched dry path (0.3–0.6 % CPU).
+- **LFO-rate modulation** has no effect while an LFO is host-synced, playing, and retrigger is off.
+- **In the browser**, the worst preset averaged 23 % of the block budget (Node 22, Apple Silicon,
+  [results](results/wasm_bench.txt)); slower devices may crackle at 8x or with 12 voices.
 
 ## Build
 
 Requirements:
-- **macOS:** macOS 11+, Xcode command-line tools, CMake ≥ 3.22.
+- **macOS:** macOS 11+, Xcode command-line tools, CMake ≥ 3.22. Builds are universal (arm64 +
+  x86_64); add `-DCMAKE_OSX_ARCHITECTURES=arm64` for a faster build of one architecture.
 - **Windows:** Visual Studio with the C++ workload (x64), CMake ≥ 3.22. Configure with
   `cmake -S . -B build -A x64`, then build with
   `cmake --build build --config Release --target Anode_VST3 Anode_Standalone`.
@@ -202,7 +193,8 @@ cd web && npm ci && npm run wasm && npm run build && npx vite preview --base /an
 The page is then at `http://localhost:4173/anode/`. On every push to `main` that touches `web/`,
 `src/dsp/` or `src/plugin/Presets.h`, `.github/workflows/deploy-pages.yml` does the same build
 with emsdk 7.0.5 and publishes `web/dist/` to GitHub Pages. `npm run bench` reruns the Node
-measurement in `results/wasm_bench.txt`.
+measurement in `results/wasm_bench.txt`; `npm test` runs the browser tests (first
+`npx playwright install`).
 
 ### Tests, benchmark, demos, plots
 
@@ -252,7 +244,8 @@ src/dsp/            JUCE-independent, header-only C++17 core (tests and benchmar
   SynthEngine.h     12-voice engine, poly / mono / legato, voice stealing, MIDI, UI scope tap
 src/plugin/         JUCE layer: parameters (APVTS), state, presets, async import, editor and UI
 tests/              dsp_tests, bench_cpu, plugin_tests, ui_snapshot, plot_results.py
-tools/              render_demo.cpp (anode_render_demo), make_macos_pkg.sh (the unsigned macOS installer)
+web/                the browser version (WebAssembly, AudioWorklet, TypeScript) and its tests
+tools/              render_demo.cpp (anode_render_demo), make_macos_pkg.sh (the unsigned universal macOS installer)
 ```
 
 **Real-time rules in `process()`:**
@@ -265,26 +258,7 @@ tools/              render_demo.cpp (anode_render_demo), make_macos_pkg.sh (the 
 user table is freed on the message thread 2 s later.
 
 **Parameter IDs** are those of v1, plus `voice_mode` appended at the end, so v1 projects load
-unchanged.
-
-## Known limitations (v1.2)
-
-- **Warp Bend and Asym at 100 %** still alias audibly on high notes: −25.6 and −41.1 dB worst
-  over C3–C7. The 4x path is a compromise; 8x/16x was not added.
-- **Warp CPU.** The warp oscillator path costs more than estimated: +11 to +14 points of budget
-  on the heaviest patch. Patches with Warp Off are not affected.
-- **Thermion 1x** does no oversampling, so drive aliases: −27 to −37 dB.
-- **Mix 1 in the IIR modes** still runs the phase-matched dry path (0.3–0.6 % CPU) although it
-  is not heard.
-- **LFO-rate modulation** acts on each voice's own LFO. While host-synced and playing (retrigger
-  off) the phase is locked to the bar grid, so rate modulation has no effect.
-- **The editor** has a fixed size of 1060 × 660.
-- **Validation:** loaded in GarageBand, but not systematically tested by hand in GarageBand or
-  FL Studio. pluginval passes (see above); the Steinberg VST3 validator has not been run. In the
-  AU, pluginval warns once that the current program is -1: the AU reports no preset ("Untitled")
-  until the host picks one.
-- **The 40 presets added in v1.2** were set up from their parameters and level-checked by
-  `plugin_tests`; they were not auditioned by ear before release.
+unchanged; `plugin_tests` checks this with projects saved by the released versions.
 
 ## Licence
 

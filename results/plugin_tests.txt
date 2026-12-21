@@ -13,6 +13,17 @@ Anode plug-in tests (JUCE JUCE v8.0.18)
 
 [Host parameter restore: random host edit, then setStateInformation (pluginval sequence)]
 
+[Projects saved by v1.1.0, v1.2.0 and v1.2.1 load with the same values]
+  v1.1.0: 94 parameters, user wavetable and program restored
+  v1.2.0: 94 parameters, user wavetable and program restored
+  v1.2.1: 94 parameters, user wavetable and program restored
+
+[Preset files (.anodepreset): save, load, reject other files]
+
+[Editor: resizable with fixed proportions, size saved with the project]
+
+[ParamSpec.h vs the plug-in's APVTS: ids, names, ranges, defaults, choices, preset EngineParams]
+
 [Factory presets: level, peak, DC and limiter activity for one fixed chord]
     preset                 loud dBFS  held RMS    peak        DC  limiter %  vs med.
     Init                       -11.1     -11.3    -6.3   0.00020       0.0%    +4.4
@@ -80,7 +91,7 @@ Anode plug-in tests (JUCE JUCE v8.0.18)
     Sync Lead -> PWM Strings: ratio 1.361; step 0.4055 with the switch, 0.4092 in the same window without it
 
 [Async .wav import: the request returns at once, the message thread keeps running]
-    requestWavetableFile() returned after 0.002 ms; table applied after 51.5 ms
+    requestWavetableFile() returned after 0.003 ms; table applied after 51.5 ms
     message thread meanwhile: 23 timer callbacks, largest gap 3.8 ms (2 ms timer)
     status: "Loaded "anode_test_table.wav" into OSC B", OSC B table: "anode_test_table"
 
@@ -89,4 +100,4 @@ Anode plug-in tests (JUCE JUCE v8.0.18)
     user table restored (name + all display frames equal): yes ("anode_test_table")
     3 s phrase (legato, glide, pitch bend +-12): largest |a - b| = 1.19e-07 (output peak 0.453)
 
-246 checks, 0 failed
+568 checks, 0 failed

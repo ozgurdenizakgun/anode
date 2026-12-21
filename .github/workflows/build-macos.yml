@@ -1,4 +1,5 @@
-# macOS arm64 build of Anode (AU + VST3 + Standalone): headless tests, auval and pluginval.
+# Universal macOS build of Anode (AU + VST3 + Standalone, Apple Silicon + Intel): headless tests on
+# both architectures (Intel code under Rosetta 2), auval and pluginval.
 # Validation only: the macOS release files (.pkg / .zip) are still built with tools/make_macos_pkg.sh.
 
 name: build-macos
@@ -17,7 +18,7 @@ env:
   PLUGINVAL_VERSION: v1.0.4
 
 jobs:
-  macos-arm64:
+  macos-universal:
     runs-on: macos-15
     timeout-minutes: 90
 
@@ -45,6 +46,21 @@ jobs:
         run: |
           set -o pipefail
           ./build/plugin_tests_artefacts/Release/plugin_tests ci-results 2>&1 | tee ci-results/plugin_tests.txt
+
+      - name: Both architectures in every bundle
+        run: |
+          out=build/Anode_artefacts/Release
+          for f in "$out/AU/Anode.component" "$out/VST3/Anode.vst3" "$out/Standalone/Anode.app"; do
+            lipo "$f/Contents/MacOS/Anode" -verify_arch arm64 x86_64 && echo "ok: $f"
+          done
+
+      - name: The same tests as Intel code (Rosetta 2)
+        run: |
+          set -o pipefail
+          arch -x86_64 /usr/bin/true || softwareupdate --install-rosetta --agree-to-license
+          mkdir -p ci-results/x86_64
+          arch -x86_64 ./build/dsp_tests ci-results/x86_64 2>&1 | tee ci-results/x86_64/dsp_tests.txt
+          arch -x86_64 ./build/plugin_tests_artefacts/Release/plugin_tests ci-results/x86_64 2>&1 | tee ci-results/x86_64/plugin_tests.txt
 
       - name: Install AU and VST3 into the user plug-in folders
         run: |
