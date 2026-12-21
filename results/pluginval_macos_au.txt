@@ -1,7 +1,7 @@
 Started validating: /Users/runner/Library/Audio/Plug-Ins/Components/Anode.component
-Random seed: 0x13e00e6
+Random seed: 0x501b79
 Validation started
-	19 Dec 2026 5:25:52pm
+	21 Dec 2026 9:29:39pm
 
 Strictness level: 10
 -----------------------------------------------------------------
@@ -9,17 +9,17 @@ Starting tests in: pluginval / Scan for plugins located in: /Users/runner/Librar
 Num plugins found: 1
 
 Testing plugin: AudioUnit-Anode-63575f6e-6f616d71
-Ozda: Anode v1.2.0
+Ozda: Anode v1.3.0
 Completed tests in pluginval / Scan for plugins located in: /Users/runner/Library/Audio/Plug-Ins/Components/Anode.component
 -----------------------------------------------------------------
 Starting tests in: pluginval / Open plugin (cold)...
 
-Time taken to open plugin (cold): 373 ms
+Time taken to open plugin (cold): 442 ms
 Completed tests in pluginval / Open plugin (cold)
 -----------------------------------------------------------------
 Starting tests in: pluginval / Open plugin (warm)...
 
-Time taken to open plugin (warm): 104 ms
+Time taken to open plugin (warm): 101 ms
 Running tests 1 times
 Completed tests in pluginval / Open plugin (warm)
 -----------------------------------------------------------------
@@ -96,28 +96,15 @@ Program 56 name: Glitch Gate
 All program names checked
 
 Changing program
-Changing program to: 53
-Changing program to: 10
-Changing program to: 49
-Changing program to: 54
-Changing program to: 25
+Changing program to: 16
+Changing program to: 15
+Changing program to: 40
+Changing program to: 18
+Changing program to: 29
 !!! WARNING: Current program is -1... Is this correct?
 
-Time taken to run test: 55 ms
+Time taken to run test: 3 ms
 Completed tests in pluginval / Plugin programs
------------------------------------------------------------------
-Starting tests in: pluginval / Editor...
-
-Time taken to open editor (cold): 260 ms
-Time taken to open editor (warm): 202 ms
-
-Time taken to run test: 468 ms
-Completed tests in pluginval / Editor
------------------------------------------------------------------
-Starting tests in: pluginval / Open editor whilst processing...
-
-Time taken to run test: 215 ms
-Completed tests in pluginval / Open editor whilst processing
 -----------------------------------------------------------------
 Starting tests in: pluginval / Audio processing...
 Testing with sample rate [44100] and block size [64]
@@ -136,7 +123,7 @@ Testing with sample rate [96000] and block size [256]
 Testing with sample rate [96000] and block size [512]
 Testing with sample rate [96000] and block size [1024]
 
-Time taken to run test: 295 ms
+Time taken to run test: 188 ms
 Completed tests in pluginval / Audio processing
 -----------------------------------------------------------------
 Starting tests in: pluginval / Non-releasing audio processing...
@@ -156,17 +143,17 @@ Testing with sample rate [96000] and block size [256]
 Testing with sample rate [96000] and block size [512]
 Testing with sample rate [96000] and block size [1024]
 
-Time taken to run test: 203 ms
+Time taken to run test: 190 ms
 Completed tests in pluginval / Non-releasing audio processing
 -----------------------------------------------------------------
 Starting tests in: pluginval / Plugin state...
 
-Time taken to run test: 0
+Time taken to run test: 1 ms
 Completed tests in pluginval / Plugin state
 -----------------------------------------------------------------
 Starting tests in: pluginval / Plugin state restoration...
 
-Time taken to run test: 15 ms
+Time taken to run test: 14 ms
 Completed tests in pluginval / Plugin state restoration
 -----------------------------------------------------------------
 Starting tests in: pluginval / Automation...
@@ -186,13 +173,8 @@ Testing with sample rate [96000] and block size [256] and sub-block size [32]
 Testing with sample rate [96000] and block size [512] and sub-block size [32]
 Testing with sample rate [96000] and block size [1024] and sub-block size [32]
 
-Time taken to run test: 12 ms
+Time taken to run test: 21 ms
 Completed tests in pluginval / Automation
------------------------------------------------------------------
-Starting tests in: pluginval / Editor Automation...
-
-Time taken to run test: 56 secs
-Completed tests in pluginval / Editor Automation
 -----------------------------------------------------------------
 Starting tests in: pluginval / Automatable Parameters...
 
@@ -572,7 +554,7 @@ Testing parameter: 93 - Osc A Warp Amount
 Parameter info: index - 93, paramName - Osc A Warp Amount, defaultValue - 0, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
 Testing accessors
 
-Time taken to run test: 1 ms
+Time taken to run test: 2 ms
 Completed tests in pluginval / Automatable Parameters
 -----------------------------------------------------------------
 Starting tests in: pluginval / Parameters...
@@ -953,17 +935,12 @@ Testing parameter: 93 - Osc A Warp Amount
 Parameter info: index - 93, paramName - Osc A Warp Amount, defaultValue - 0, label - , numSteps - 2147483647, isDiscrete - 0, isBoolean - 0, isOrientationInverted - 0, isAutomatable - 1, isMetaParameter - 0, category - 0, all value strings - 
 Testing accessors
 
-Time taken to run test: 1 ms
+Time taken to run test: 2 ms
 Completed tests in pluginval / Parameters
------------------------------------------------------------------
-Starting tests in: pluginval / Background thread state...
-
-Time taken to run test: 2 secs
-Completed tests in pluginval / Background thread state
 -----------------------------------------------------------------
 Starting tests in: pluginval / Parameter thread safety...
 
-Time taken to run test: 100 ms
+Time taken to run test: 93 ms
 Completed tests in pluginval / Parameter thread safety
 -----------------------------------------------------------------
 Starting tests in: pluginval / auval...
@@ -978,18 +955,18 @@ VALIDATING AUDIO UNIT: 'aumu' - 'Ande' - 'Ozda'
 --------------------------------------------------
 Manufacturer String: Ozda
 AudioUnit Name: Anode
-Component Version: 1.2.0 (0x10200)
+Component Version: 1.3.0 (0x10300)
 
 * * PASS
 --------------------------------------------------
 TESTING OPEN TIMES:
 COLD:
-Time to open AudioUnit:         86.905 ms
+Time to open AudioUnit:         89.734 ms
 WARM:
-Time to open AudioUnit:         1.799  ms
+Time to open AudioUnit:         2.431  ms
 This AudioUnit is a version 2 implementation.
 FIRST TIME:
-Time for initialization:        0.032 ms
+Time for initialization:        0.050 ms
 
 * * PASS
 --------------------------------------------------
@@ -1029,7 +1006,7 @@ VERIFYING SPECIAL PROPERTIES:
 
 VERIFYING CUSTOM UI
 Cocoa Views Available: 1
-  JUCE_AUCocoaViewClass_fdd7db77be7afcdd
+  JUCE_AUCocoaViewClass_cd5a37ae1f5aa95e
     PASS
 
 HAS FACTORY PRESETS
@@ -2170,7 +2147,7 @@ AU VALIDATION SUCCEEDED.
 
 auval exited with code: 0
 
-Time taken to run test: 1 sec
+Time taken to run test: 857 ms
 Completed tests in pluginval / auval
 -----------------------------------------------------------------
 Starting tests in: pluginval / vst3 validator...
@@ -2301,8 +2278,8 @@ Fuzz testing parameter: 91 - Sub Level
 Fuzz testing parameter: 92 - Sub Shape
 Fuzz testing parameter: 93 - Osc A Warp Amount
 
-Time taken to run test: 2 ms
+Time taken to run test: 3 ms
 
-Time taken to run all tests: 1 min 2 secs
+Time taken to run all tests: 2 secs
 Completed tests in pluginval / Fuzz parameters
 SUCCESS
