@@ -2,8 +2,8 @@
 // Every source keeps track of the notes it holds and releases them when it loses focus, so no
 // note stays stuck.
 
-import type { AnodeEngine } from '../audio/engine';
 import type { SeqPattern } from '../audio/protocol';
+import { L } from './i18n';
 
 type NoteFn = (note: number, on: boolean, velocity?: number) => void;
 
@@ -17,7 +17,7 @@ export class Piano {
   constructor(lo: number, hi: number, private readonly play: NoteFn) {
     this.el = document.createElement('div');
     this.el.className = 'piano';
-    this.el.setAttribute('aria-label', 'Ekran piyanosu');
+    this.el.setAttribute('aria-label', L('Ekran piyanosu', 'On-screen piano'));
     const black = new Set([1, 3, 6, 8, 10]);
     const whites = [...Array(hi - lo + 1).keys()].map((i) => lo + i).filter((n) => !black.has(n % 12));
     const ww = 100 / whites.length;
@@ -149,8 +149,11 @@ export function midiSupported(): boolean {
   return typeof navigator !== 'undefined' && 'requestMIDIAccess' in navigator;
 }
 
+/** Where MIDI messages other than notes go: controllers 0 ... 1, bend -1 ... 1, pressure 0 ... 1. */
+export interface MidiTarget { controller(cc: number, value: number): void; pitchBend(value: number): void; pressure(value: number): void; }
+
 /** Asks for MIDI access (call from a click: the browser shows a permission prompt). */
-export async function connectMidi(engine: AnodeEngine, play: NoteFn, onDevices: (names: string[]) => void): Promise<void> {
+export async function connectMidi(engine: MidiTarget, play: NoteFn, onDevices: (names: string[]) => void): Promise<void> {
   const access = await navigator.requestMIDIAccess({ sysex: false });
   const held = new Set<number>();
   const onMessage = (e: MIDIMessageEvent) => {

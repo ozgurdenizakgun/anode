@@ -150,7 +150,8 @@ export function select(p: ParamMeta, initial: number, onChange: (v: number) => v
   fill(names);
   sel.value = String(Math.round(initial));
   sel.addEventListener('change', () => onChange(Number(sel.value)));
-  el.append(caption, sel);
+  if (label !== '') el.append(caption);
+  el.append(sel);
   return { el, set(v) { sel.value = String(Math.round(v)); }, setNames: fill };
 }
 
@@ -175,6 +176,39 @@ export function segmented(p: ParamMeta, initial: number, onChange: (v: number) =
   const set = (v: number) => buttons.forEach((b, i) => b.setAttribute('aria-checked', String(i === Math.round(v))));
   set(initial);
   return { el, set };
+}
+
+// ---------------------------------------------------------------- horizontal slider (mod matrix)
+export function slider(p: ParamMeta, initial: number, onChange: (v: number) => void): Control {
+  const el = document.createElement('label');
+  el.className = 'hslider';
+  const input = document.createElement('input');
+  input.type = 'range';
+  input.min = String(p.min); input.max = String(p.max); input.step = '0.01';
+  input.setAttribute('aria-label', p.name);
+  const out = document.createElement('output');
+  const set = (v: number) => { input.value = String(v); out.textContent = formatValue(p, v); };
+  input.addEventListener('input', () => {
+    let v = Number(input.value);
+    if (p.min < 0 && Math.abs(v) < 0.03) { v = 0; input.value = '0'; } // easy to find the centre again
+    out.textContent = formatValue(p, v);
+    onChange(v);
+  });
+  input.addEventListener('dblclick', () => { set(p.def); onChange(p.def); });
+  el.append(input, out);
+  set(initial);
+  return { el, set };
+}
+
+/** One control of the given type, wired to `onChange`. */
+export function control(type: 'knob' | 'toggle' | 'select' | 'seg' | 'slider', p: ParamMeta, v: number, onChange: (v: number) => void, label?: string): Control {
+  switch (type) {
+    case 'knob': return knob(p, v, onChange, label);
+    case 'toggle': return toggle(p, v, onChange, label);
+    case 'seg': return segmented(p, v, onChange, label);
+    case 'slider': return slider(p, v, onChange);
+    case 'select': return select(p, v, onChange, label);
+  }
 }
 
 /** "Osc A WT Pos" -> "WT Pos", "Thermion Drive" -> "Drive", ... */

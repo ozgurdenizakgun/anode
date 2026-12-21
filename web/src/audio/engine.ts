@@ -5,6 +5,7 @@ import workletUrl from './anode-worklet.ts?worker&url';
 import type { FromImportWorker, ToImportWorker } from './import-worker';
 import type { FromWorklet, SeqPattern, ToWorklet } from './protocol';
 import type { EngineMeta } from './wasm';
+import { L } from '../ui/i18n';
 
 export type TickData = Extract<FromWorklet, { type: 'tick' }>;
 export type SliceData = Extract<FromWorklet, { type: 'slice' }>;
@@ -18,15 +19,23 @@ export function prefetchWasm(): Promise<ArrayBuffer> {
   wasmBytes ??= fetch(WASM_URL).then((r) => {
     if (!r.ok) throw new Error(`anode.wasm: HTTP ${r.status}`);
     return r.arrayBuffer();
-  });
+  }).catch((e: unknown) => { wasmBytes = null; throw e; }); // a failed download can be retried
   return wasmBytes;
 }
 
 export function audioSupport(): string | null {
-  if (typeof AudioContext === 'undefined') return 'Bu tarayıcı Web Audio API desteklemiyor.';
-  if (typeof AudioWorkletNode === 'undefined') return 'Bu tarayıcı AudioWorklet desteklemiyor (veya sayfa güvenli bir bağlamda, https:// ya da localhost, açılmadı).';
-  if (typeof WebAssembly === 'undefined') return 'Bu tarayıcı WebAssembly desteklemiyor.';
+  if (typeof AudioContext === 'undefined') return L('Bu tarayıcı Web Audio API desteklemiyor.', 'This browser has no Web Audio API.');
+  if (typeof AudioWorkletNode === 'undefined') return L('Bu tarayıcı AudioWorklet desteklemiyor (veya sayfa güvenli bir bağlamda, https:// ya da localhost, açılmadı).', 'This browser has no AudioWorklet (or the page is not in a secure context: https:// or localhost).');
+  if (typeof WebAssembly === 'undefined') return L('Bu tarayıcı WebAssembly desteklemiyor.', 'This browser has no WebAssembly.');
   return null;
+}
+
+/** Phones and tablets suspend (iOS: "interrupt") the context when the page goes to the background
+    or a call comes in; the next touch, click or key resumes it. */
+export function keepRunning(ctx: AudioContext): void {
+  const wake = () => { if (ctx.state !== 'running' && ctx.state !== 'closed') void ctx.resume().catch(() => undefined); };
+  for (const type of ['pointerdown', 'pointerup', 'keydown']) window.addEventListener(type, wake, { capture: true, passive: true });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) wake(); });
 }
 
 export class AnodeEngine {
@@ -57,7 +66,7 @@ export class AnodeEngine {
   static async start(maxVoices: number, progress: (done: number, total: number, label: string) => void): Promise<AnodeEngine> {
     const ctx = new AudioContext({ latencyHint: 'interactive' });
     const resumed = ctx.resume(); // inside the gesture, before any await
-    progress(0, 1, 'WebAssembly indiriliyor');
+    progress(0, 1, L('WebAssembly indiriliyor', 'Downloading WebAssembly'));
     const bytes = await prefetchWasm();
     await ctx.audioWorklet.addModule(workletUrl);
     const node = new AudioWorkletNode(ctx, 'anode', { numberOfInputs: 0, numberOfOutputs: 1, outputChannelCount: [2] });
@@ -81,10 +90,11 @@ export class AnodeEngine {
         node.port.postMessage(msg);
       });
     }
-    progress(total, total, 'Hazır');
+    progress(total, total, L('Hazır', 'Ready'));
     const engine = new AnodeEngine(ctx, node, meta);
     node.connect(ctx.destination);
     await resumed;
+    keepRunning(ctx);
     return engine;
   }
 
@@ -154,6 +164,7 @@ export class AnodeEngine {
 
   /** Builds a wavetable from mono PCM off the audio thread and installs it on oscillator `osc`. */
   async importTable(osc: number, mono: Float32Array): Promise<number> {
+    if (mono.length < 8) throw new Error(L('Dosya çok kısa (en az 8 örnek gerekli).', 'The file is too short (at least 8 samples needed).'));
     const worker = await this.importWorker();
     const id = ++this.importId;
     const built = await new Promise<{ frames: number; samples: Float32Array }>((resolve, reject) => {
