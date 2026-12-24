@@ -5,6 +5,9 @@
     {"file": "anode_sub_808.wav", "preset": "Sub 808", "description": "808-style sub: pitch-drop attack, mono glide, Thermion 14 dB", "bpm": 140, "seconds": 7.71429, "peak_dbfs": -7.01411, "rms_dbfs": -16.5641},
     {"file": "anode_reese_bass.wav", "preset": "Tube Reese Bass", "description": "Legato reese: detuned saws, wavetable B, Thermion 18 dB", "bpm": 120, "seconds": 8.5, "peak_dbfs": -6.19175, "rms_dbfs": -11.5599},
     {"file": "anode_vowel_pad.wav", "preset": "Vowel Pad", "description": "Poly pad: four chords, formant wavetable sweep", "bpm": 90, "seconds": 12, "peak_dbfs": -5.20674, "rms_dbfs": -17.2871},
-    {"file": "anode_sync_lead.wav", "preset": "Sync Lead", "description": "Legato sync lead: glide, pitch bend, mod-wheel vibrato", "bpm": 128, "seconds": 7.96875, "peak_dbfs": -8.4812, "rms_dbfs": -16.1142}
+    {"file": "anode_sync_lead.wav", "preset": "Sync Lead", "description": "Legato sync lead: glide, pitch bend, mod-wheel vibrato", "bpm": 128, "seconds": 7.96875, "peak_dbfs": -8.4812, "rms_dbfs": -16.1142},
+    {"file": "anode_grand_piano.wav", "preset": "Grand Piano", "description": "Live instrument: broken chords in C major, played softer and louder", "bpm": 84, "seconds": 12.8571, "peak_dbfs": -4.76551, "rms_dbfs": -22.2482},
+    {"file": "anode_solo_violin.wav", "preset": "Solo Violin", "description": "Live instrument: a slow line in A minor", "bpm": 72, "seconds": 14.1667, "peak_dbfs": -7.70261, "rms_dbfs": -15.9981},
+    {"file": "anode_baglama.wav", "preset": "Baglama", "description": "Live instrument: a phrase in Hicaz on D", "bpm": 104, "seconds": 10.3846, "peak_dbfs": -5.88393, "rms_dbfs": -22.6713}
   ]
 }

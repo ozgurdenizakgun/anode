@@ -8,7 +8,8 @@
 
 A hybrid wavetable synth with a tube and tape stage. Two morphing oscillators, a zero-delay filter and
 visible modulation feed **Thermion**: a 12AX7 triode solved in the time domain, followed by
-Jiles-Atherton tape hysteresis. Free, for macOS, Windows and the browser.
+Jiles-Atherton tape hysteresis. 118 presets, 61 of them live instruments from grand piano to bağlama,
+modelled without samples. Free, for macOS, Windows and the browser.
 
 **[Play it in the browser](https://ozgurdenizakgun.github.io/anode/)** ·
 **[Download](https://github.com/ozgurdenizakgun/anode/releases/latest)** ·
@@ -53,6 +54,9 @@ These clips are rendered offline by `anode_render_demo` through the real plug-in
 
 | Clip | Preset | Waveform + spectrogram |
 |---|---|---|
+| [anode_grand_piano.wav](docs/demos/anode_grand_piano.wav) | Grand Piano | [png](docs/demos/anode_grand_piano.png) |
+| [anode_solo_violin.wav](docs/demos/anode_solo_violin.wav) | Solo Violin | [png](docs/demos/anode_solo_violin.png) |
+| [anode_baglama.wav](docs/demos/anode_baglama.wav) | Baglama | [png](docs/demos/anode_baglama.png) |
 | [anode_sub_808.wav](docs/demos/anode_sub_808.wav) | Sub 808 | [png](docs/demos/anode_sub_808.png) |
 | [anode_reese_bass.wav](docs/demos/anode_reese_bass.wav) | Tube Reese Bass | [png](docs/demos/anode_reese_bass.png) |
 | [anode_vowel_pad.wav](docs/demos/anode_vowel_pad.wav) | Vowel Pad | [png](docs/demos/anode_vowel_pad.png) |
@@ -94,8 +98,8 @@ limits. Highlights (Apple M6):
   - Heaviest patch (12 voices × 14 unison lanes, Warp Bend on both oscillators, Thermion 8x):
     34.7 %.
   - The same patch with Warp Off: 16.5 %.
-- **Tests:** 56 core DSP checks and 568 plug-in checks, 0 failed, on Apple Silicon **and** as Intel
-  code under Rosetta 2. They include projects saved by v1.1.0, v1.2.0 and v1.2.1, which load with
+- **Tests:** 56 core DSP checks and 823 plug-in checks, 0 failed, on Apple Silicon; 56 and 822 as Intel
+  code under Rosetta 2, also 0 failed. They include projects saved by v1.1.0, v1.2.0 and v1.2.1, which load with
   every parameter and user wavetable intact.
 - **Validators:** `auval -strict` and `pluginval` 1.0.4 at strictness 10 pass for AU and VST3 (both
   architectures) and for the Windows VST3. They run on every push; on the hosted Mac without the GUI
@@ -141,7 +145,8 @@ or run `Anode.exe`. SmartScreen may warn about an unknown publisher.
 - A real Intel Mac: the Intel code was tested under Rosetta 2 on Apple Silicon.
 - The web page on real phones, in Safari itself, or with MIDI hardware. Automated tests cover Chromium,
   Firefox and WebKit (Safari's engine), and two emulated phones.
-- The 40 presets added in v1.2 were set up by parameters and level-checked, not auditioned by ear.
+- The 40 presets added in v1.2 and the 61 live instruments of v1.4 were set up by parameters and
+  level-checked, not auditioned by ear.
 
 **Sound and CPU**
 - **Warp Bend and Asym at 100 %** still alias on high notes (−25.6 and −41.1 dB worst over C3–C7), and
