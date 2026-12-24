@@ -2,7 +2,7 @@
 
 **v1.4** (2026-12-24) adds 61 presets of live instruments and the wavetables they use; the DSP code is
 unchanged. In the WebAssembly build the 57 older presets are bit-identical to v1.3 (4-note chord,
-largest difference 0). `dsp_tests` 56 checks, `plugin_tests` 823 checks, 0 failed. The preset-switch
+largest difference 0). `dsp_tests` 56 checks, `plugin_tests` 823 checks (822 as Intel code: one switch fewer needed the close look), 0 failed. The preset-switch
 check (§4) now looks at the three seams of a switch when a window is over its limit: with the fade
 removed on purpose it still fails. The sounds were set by measurement (level, pitch, decay, spectrum),
 not by ear.

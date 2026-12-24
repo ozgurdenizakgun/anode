@@ -99,8 +99,8 @@ Anode DSP tests (Apple M6)
     Mono:   level 5-20 ms after the 2nd key 2.12x, step 0.978 (steady 0.667), voices 1, after key-up plays 60
 
 [Wavetable switching: v1 rebuilt on every change, v1.1 reads a prebuilt cache]
-    v1   per switch (build on the message thread): mean 24.9 ms, worst 32.2 ms (27 24 24 15 32 16 32 29)
-    v1.1 per switch (audio thread, atomic load): 0.2 ns | background build of all 8 at start-up: 206 ms
+    v1   per switch (build on the message thread): mean 75.3 ms, worst 123.3 ms (84 70 78 35 96 34 82 123)
+    v1.1 per switch (audio thread, atomic load): 0.3 ns | background build of all 8 at start-up: 618 ms
     memory: 5.01 MB per table, 40.1 MB for all 8 (one copy per process) | cache == fresh build: yes
 
 [Transitions: largest sample step around each change vs the steady signal]
