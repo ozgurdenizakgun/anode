@@ -133,7 +133,7 @@ or run `Anode.exe`. SmartScreen may warn about an unknown publisher.
 - Drop a `.wav` on OSC A or OSC B (or press **LOAD**) to use it as a wavetable.
 - Drag the bottom-right corner to resize the window (70–200 %).
 
-## Known limitations (v1.3)
+## Known limitations (v1.4)
 
 **Not tested**
 - Loaded in GarageBand, but not worked with at length; not tried by hand in Logic, FL Studio or any

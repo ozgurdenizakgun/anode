@@ -1,4 +1,11 @@
-# Anode v1.1 – v1.3: measured results
+# Anode v1.1 – v1.4: measured results
+
+**v1.4** (2026-12-24) adds 61 presets of live instruments and the wavetables they use; the DSP code is
+unchanged. In the WebAssembly build the 57 older presets are bit-identical to v1.3 (4-note chord,
+largest difference 0). `dsp_tests` 56 checks, `plugin_tests` 823 checks, 0 failed. The preset-switch
+check (§4) now looks at the three seams of a switch when a window is over its limit: with the fade
+removed on purpose it still fails. The sounds were set by measurement (level, pitch, decay, spectrum),
+not by ear.
 
 **v1.3** (2026-12-21) changes no DSP code. It adds Intel code to the macOS build, a resizable editor and
 preset files. All suites were run again on the universal build, natively and as Intel code under
@@ -35,7 +42,7 @@ from one with a figure from another.
 | Suite | Checks | Result |
 |---|---|---|
 | `dsp_tests` (JUCE-free core) | 56 (the 35 of v1, unchanged, + 21 new) | **0 failed** |
-| `plugin_tests` (real `AnodeAudioProcessor`) | 61 in v1.1; 244 in v1.2; **246** after the on/off parameter fix (per-preset checks × 57 presets, preset definitions, host parameter restore); **568** in v1.3 (projects of older versions, preset files, editor size) | **0 failed** |
+| `plugin_tests` (real `AnodeAudioProcessor`) | 61 in v1.1; 244 in v1.2; **246** after the on/off parameter fix (per-preset checks × 57 presets, preset definitions, host parameter restore); **568** in v1.3 (projects of older versions, preset files, editor size); **823** in v1.4 (118 presets, instrument tables) | **0 failed** |
 | `auval -strict -v aumu Ande Ozda` | — | **AU VALIDATION SUCCEEDED** (local and in `build-macos`) |
 | `pluginval` 1.0.4, strictness 10: AU and VST3, macOS arm64 (GitHub Actions, macOS 15) | 95 parameter-state cases + the standard test list | **SUCCESS** (one warning in the AU: current program -1, see below) |
 | `pluginval` 1.0.4, strictness 10: VST3, Windows x64 (GitHub Actions) | same | **SUCCESS** |
