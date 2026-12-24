@@ -183,7 +183,7 @@ static double testFastPresetSwitching (const std::vector<PresetStats>& stats)
 
     // Renders the whole switching sequence; `skipBlock` (if > 0) leaves out that one program
     // change, so the same signal can be compared with and without it.
-    auto run = [&] (int skipBlock, std::vector<int>& programAt)
+    auto run = [&] (int skipBlock, std::vector<int>& programAt, int endBlock)
     {
         anode::AnodeAudioProcessor p;
         p.setCurrentProgram (0);
@@ -192,7 +192,7 @@ static double testFastPresetSwitching (const std::vector<PresetStats>& stats)
         juce::MidiBuffer midi;
         std::vector<float> out;
         programAt.clear();
-        for (int b = 0; b < blocks; ++b)
+        for (int b = 0; b < endBlock; ++b)
         {
             midi.clear();
             if (b == 0)
@@ -226,7 +226,7 @@ static double testFastPresetSwitching (const std::vector<PresetStats>& stats)
     };
 
     std::vector<int> programAt;
-    const auto out = run (0, programAt);
+    const auto out = run (0, programAt, blocks);
     double worst = 0.0, rawMax = 0.0;
     int worstAt = every;
     std::vector<int> flagged;
@@ -243,19 +243,31 @@ static double testFastPresetSwitching (const std::vector<PresetStats>& stats)
     std::printf ("    %d switches; largest step in a switch window %.4f; worst ratio to the surrounding signal %.3f (%s -> %s)\n",
                  (blocks - 1) / every, rawMax, worst, name (programAt, worstAt - 1).c_str(), name (programAt, worstAt).c_str());
 
-    // A window over the limit is a click only if the switch made it: the same sequence is rendered
-    // again without that one program change, and the step in the same window is compared.
+    // Over the limit means "look closer": notes that are held through the switch go on with the new
+    // preset, and a bright one is steeper than its surroundings without any discontinuity. The
+    // switch itself can only break the signal at its three seams (start of the fade-out, change of
+    // preset, end of the fade-in), so a click is a step there that stands out against the 5 ms on
+    // either side of the seam, and against the same 10 ms without that program change.
     for (int b : flagged)
     {
         std::vector<int> unusedProgramAt;
-        const auto without = run (b, unusedProgramAt);
-        double step, reference, stepWithout, referenceWithout;
+        const auto without = run (b, unusedProgramAt, b + 2);
+        const auto sw = static_cast<size_t> (b * kBlock);
+        constexpr size_t near = 12;
+        double worstSeam = 0.0;
+        for (size_t seam : { sw, sw + static_cast<size_t> (fade), sw + static_cast<size_t> (2 * fade) })
+        {
+            const double step = maxStep (out, seam - near, seam + near);
+            const double around = std::max ({ maxStep (out, seam - static_cast<size_t> (fade), seam - near), maxStep (out, seam + near, seam + static_cast<size_t> (fade)),
+                                              maxStep (without, sw, sw + static_cast<size_t> (2 * fade + 16)) });
+            worstSeam = std::max (worstSeam, step / around);
+        }
+        double step, reference;
         window (out, b, step, reference);
-        window (without, b, stepWithout, referenceWithout);
-        std::printf ("    %s -> %s: ratio %.3f; step %.4f with the switch, %.4f in the same window without it\n",
-                     name (programAt, b - 1).c_str(), name (programAt, b).c_str(), step / reference, step, stepWithout);
-        CHECK (step <= 1.05 * stepWithout, "preset switch click: %.3fx the surrounding steps and %.2fx the same window without the switch (%s -> %s)",
-               step / reference, step / stepWithout, name (programAt, b - 1).c_str(), name (programAt, b).c_str());
+        std::printf ("    %s -> %s: ratio %.3f; at the seams of the switch %.3f\n",
+                     name (programAt, b - 1).c_str(), name (programAt, b).c_str(), step / reference, worstSeam);
+        CHECK (worstSeam <= 1.05, "preset switch click: the step at a seam is %.2fx its surroundings (%s -> %s)",
+               worstSeam, name (programAt, b - 1).c_str(), name (programAt, b).c_str());
     }
     return worst;
 }
@@ -506,7 +518,8 @@ static void testInstrumentPresets()
         const auto x = render (a, 40, chordAt), y = render (b, 40, chordAt);
         float worst = 0.0f;
         for (size_t k = 0; k < x.size(); ++k) worst = std::max (worst, std::abs (x[k] - y[k]));
-        if (worst > 1.0e-6f) { ++different; std::printf ("    %s: %.2g after restoring its state\n", preset.name, worst); }
+        if (worst > 1.0e-4f) { // -80 dB: parameters are stored normalised (rounding ~1e-7), detuned voices drift by that
+            ++different; std::printf ("    %s: %.2g after restoring its state\n", preset.name, worst); }
     }
     std::printf ("    %d presets with an instrument table, %d of %d tables used\n", withTable, static_cast<int> (used.size()), anode::dsp::InstrumentTables::kCount);
     CHECK (badNames == 0, "%d unknown instrument tables", badNames);
