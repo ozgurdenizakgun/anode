@@ -44,6 +44,10 @@ export interface AnodeExports {
   anode_category_name(c: number): number;
   anode_browse_order(k: number): number;
   anode_load_preset(i: number): number;
+  anode_preset_table(i: number, osc: number): number;
+  anode_instrument_name(t: number): number;
+  anode_instrument_length(): number;
+  anode_instrument_frames(t: number, dest: number): number;
   anode_table_float_count(): number;
   anode_import_build(mono: number, length: number): number;
   anode_import_result(): number;
@@ -72,7 +76,8 @@ export interface ParamMeta {
   choices: string[];
 }
 
-export interface PresetMeta { name: string; category: string; }
+/** `tables`: the instrument wavetable (index and name) the preset plays on Osc A / B, if any. */
+export interface PresetMeta { name: string; category: string; tables: ({ index: number; name: string } | null)[]; }
 
 export interface EngineMeta {
   params: ParamMeta[];
@@ -145,7 +150,10 @@ export class AnodeWasm {
     }
     const presets: PresetMeta[] = [];
     for (let i = 0; i < x.anode_preset_count(); i++)
-      presets.push({ name: this.cstr(x.anode_preset_name(i)), category: this.cstr(x.anode_preset_category(i)) });
+      presets.push({ name: this.cstr(x.anode_preset_name(i)), category: this.cstr(x.anode_preset_category(i)), tables: [0, 1].map((osc) => {
+        const index = x.anode_preset_table(i, osc);
+        return index < 0 ? null : { index, name: this.cstr(x.anode_instrument_name(index)) };
+      }) });
     const categories: string[] = [];
     for (let c = 0; c < x.anode_category_count(); c++) categories.push(this.cstr(x.anode_category_name(c)));
     const browseOrder: number[] = [];

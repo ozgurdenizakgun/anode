@@ -21,6 +21,7 @@
 #include "PluginEditor.h"
 #include "PluginProcessor.h"
 #include "Presets.h"
+#include "InstrumentTables.h"
 
 static int gChecks = 0, gFailures = 0;
 
@@ -462,6 +463,66 @@ static void testPresetDefinitions()
     bool stable = presets.size() >= 17;
     for (int i = 0; stable && i < 17; ++i) stable = std::string (presets[static_cast<size_t> (i)].name) == v11[i];
     CHECK (stable, "the first 17 program numbers no longer match v1.1");
+    CHECK (presets.size() > 57 && std::string (presets[56].name) == "Glitch Gate" && std::string (presets[57].name) == "Grand Piano",
+           "the program numbers of the 57 presets of v1.2 moved");
+}
+
+//--------------------------------------------------------------------------------------------------
+// Live instruments: the preset brings its own wavetable in the "User WAV" slot, the project state
+// carries it, and a preset without one leaves the slot alone.
+static void testInstrumentPresets()
+{
+    section ("Live instruments: wavetable of the preset, state round trip");
+    const auto& presets = anode::factoryPresets();
+    int withTable = 0, badNames = 0, badValues = 0, wrongTable = 0, different = 0;
+    std::set<int> used;
+    for (int i = 0; i < static_cast<int> (presets.size()); ++i)
+    {
+        const auto& preset = presets[static_cast<size_t> (i)];
+        for (int o = 0; o < 2; ++o)
+        {
+            const char* id = o == 0 ? "a_table" : "b_table";
+            float choice = -1.0f;
+            for (const auto& [key, value] : preset.values)
+                if (std::string (key) == id) choice = value;
+            if ((preset.table (o) != nullptr) != (choice == static_cast<float> (anode::kUserTableIndex))) ++badValues;
+            const int t = anode::dsp::InstrumentTables::indexOf (preset.table (o));
+            if (preset.table (o) != nullptr && t < 0) { ++badNames; std::printf ("    %s: no table '%s'\n", preset.name, preset.table (o)); }
+            if (t >= 0) used.insert (t);
+        }
+        if (preset.tableA == nullptr && preset.tableB == nullptr)
+            continue;
+
+        ++withTable;
+        anode::AnodeAudioProcessor a, b;
+        a.setCurrentProgram (i);
+        const int osc = preset.tableA != nullptr ? 0 : 1;
+        if (a.getTableName (osc) != juce::String (preset.table (osc))) ++wrongTable;
+        juce::MemoryBlock state;
+        a.getStateInformation (state);
+        b.setStateInformation (state.getData(), static_cast<int> (state.getSize()));
+        a.prepareToPlay (kRate, kBlock);
+        b.prepareToPlay (kRate, kBlock);
+        const auto x = render (a, 40, chordAt), y = render (b, 40, chordAt);
+        float worst = 0.0f;
+        for (size_t k = 0; k < x.size(); ++k) worst = std::max (worst, std::abs (x[k] - y[k]));
+        if (worst > 1.0e-6f) { ++different; std::printf ("    %s: %.2g after restoring its state\n", preset.name, worst); }
+    }
+    std::printf ("    %d presets with an instrument table, %d of %d tables used\n", withTable, static_cast<int> (used.size()), anode::dsp::InstrumentTables::kCount);
+    CHECK (badNames == 0, "%d unknown instrument tables", badNames);
+    CHECK (badValues == 0, "%d oscillators where the table name and a_table / b_table disagree", badValues);
+    CHECK (wrongTable == 0, "%d presets did not install their table", wrongTable);
+    CHECK (different == 0, "%d presets sound different after a state round trip", different);
+    CHECK (static_cast<int> (used.size()) == anode::dsp::InstrumentTables::kCount, "an instrument table is not used by any preset");
+
+    // back to a preset with built-in tables: identical to a fresh instance
+    anode::AnodeAudioProcessor a, b;
+    a.setCurrentProgram (57);
+    a.setCurrentProgram (5);
+    b.setCurrentProgram (5);
+    a.prepareToPlay (kRate, kBlock);
+    b.prepareToPlay (kRate, kBlock);
+    CHECK (render (a, 40, chordAt) == render (b, 40, chordAt), "Sync Lead differs after an instrument preset");
 }
 
 //==================================================================================================
@@ -770,6 +831,7 @@ int main (int argc, char** argv)
     std::printf ("Anode plug-in tests (JUCE %s)\n", juce::SystemStats::getJUCEVersion().toRawUTF8());
 
     testPresetDefinitions();
+    testInstrumentPresets();
     testHostParameterRestore();
     testOldProjects();
     testPresetFiles();

@@ -36,6 +36,7 @@ export class AnodeEngine {
   onError: ((message: string) => void) | null = null;
   private importer: Promise<Worker> | null = null;
   private importId = 0;
+  private presetRequest = 0;
   private readonly pendingImports = new Map<number, { resolve: (v: { frames: number; samples: Float32Array }) => void; reject: (e: Error) => void }>();
   private readonly userTableWaiters = new Map<number, () => void>();
 
@@ -116,7 +117,19 @@ export class AnodeEngine {
     this.send({ type: 'param', index: i, value });
   }
 
-  loadPreset(index: number): void { this.send({ type: 'preset', index }); }
+  /** Presets with an instrument wavetable switch once the Worker has built it (some 50 ms); a
+      later call wins over one that is still waiting. */
+  async loadPreset(index: number): Promise<void> {
+    const request = ++this.presetRequest;
+    const tables = this.meta.presets[index].tables;
+    if (tables.every((t) => t === null)) { this.send({ type: 'preset', index }); return; }
+    try {
+      const built = await Promise.all(tables.map((t) => (t === null ? null : this.build({ type: 'instrument', id: ++this.importId, index: t.index }))));
+      if (request !== this.presetRequest) return;
+      for (const [osc, b] of built.entries()) if (b !== null) this.send({ type: 'user-table', osc, samples: b.samples }, [b.samples.buffer]);
+      this.send({ type: 'preset', index });
+    } catch (e) { this.onError?.(e instanceof Error ? e.message : String(e)); }
+  }
   noteOn(note: number, velocity = 0.8): void { this.send({ type: 'note-on', note, velocity }); }
   noteOff(note: number): void { this.send({ type: 'note-off', note }); }
   controller(cc: number, value: number): void { this.send({ type: 'cc', cc, value }); }
@@ -148,16 +161,18 @@ export class AnodeEngine {
     return this.importer;
   }
 
+  private async build(msg: Exclude<ToImportWorker, { type: 'init' }>, transfer: Transferable[] = []): Promise<{ frames: number; samples: Float32Array }> {
+    const worker = await this.importWorker();
+    return new Promise((resolve, reject) => {
+      this.pendingImports.set(msg.id, { resolve, reject });
+      worker.postMessage(msg, transfer);
+    });
+  }
+
   /** Builds a wavetable from mono PCM off the audio thread and installs it on oscillator `osc`. */
   async importTable(osc: number, mono: Float32Array): Promise<number> {
     if (mono.length < 8) throw new Error(L('Dosya çok kısa (en az 8 örnek gerekli).', 'The file is too short (at least 8 samples needed).'));
-    const worker = await this.importWorker();
-    const id = ++this.importId;
-    const built = await new Promise<{ frames: number; samples: Float32Array }>((resolve, reject) => {
-      this.pendingImports.set(id, { resolve, reject });
-      const msg: ToImportWorker = { type: 'build', id, mono };
-      worker.postMessage(msg, [mono.buffer]);
-    });
+    const built = await this.build({ type: 'build', id: ++this.importId, mono }, [mono.buffer]);
     await new Promise<void>((resolve) => {
       this.userTableWaiters.set(osc, resolve);
       this.send({ type: 'user-table', osc, samples: built.samples }, [built.samples.buffer]);

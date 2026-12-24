@@ -2,6 +2,7 @@
 
 #include "PluginEditor.h"
 #include "Presets.h"
+#include "InstrumentTables.h"
 
 namespace anode
 {
@@ -685,13 +686,36 @@ void AnodeAudioProcessor::setCurrentProgram (int index)
     if (! juce::isPositiveAndBelow (index, static_cast<int> (presets.size())))
         return;
 
+    // Instrument tables are built first (~20 ms each), so the fade below stays short.
+    const auto& preset = presets[static_cast<size_t> (index)];
+    std::array<std::vector<float>, 2> frames;
+    std::array<std::shared_ptr<const dsp::Wavetable>, 2> tables;
+    for (int o = 0; o < 2; ++o)
+        if (const int t = dsp::InstrumentTables::indexOf (preset.table (o)); t >= 0)
+        {
+            const auto oi = static_cast<size_t> (o);
+            frames[oi] = dsp::InstrumentTables::frames (t);
+            tables[oi] = makeUserTable (frames[oi], dsp::InstrumentTables::kFramesPerTable, preset.table (o));
+        }
+
     currentProgram = index;
     programChangeBegin.fetch_add (1, std::memory_order_acq_rel);
+
+    for (int o = 0; o < 2; ++o)
+    {
+        const auto oi = static_cast<size_t> (o);
+        if (tables[oi] == nullptr)
+            continue; // the slot keeps what it holds
+        userFrames[oi] = std::move (frames[oi]);
+        userFrameCount[oi] = dsp::InstrumentTables::kFramesPerTable;
+        userNames[oi] = preset.table (o);
+        installUserTable (o, std::move (tables[oi]));
+    }
 
     for (auto* p : params)
         p->setValueNotifyingHost (p->getDefaultValue());
 
-    for (const auto& [id, value] : presets[static_cast<size_t> (index)].values)
+    for (const auto& [id, value] : preset.values)
     {
         if (auto* p = apvts.getParameter (id))
             p->setValueNotifyingHost (p->convertTo0to1 (value));
