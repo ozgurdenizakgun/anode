@@ -21,6 +21,7 @@
 #include "PluginEditor.h"
 #include "PluginProcessor.h"
 #include "Presets.h"
+#include "InstrumentTables.h"
 
 static int gChecks = 0, gFailures = 0;
 
@@ -182,7 +183,7 @@ static double testFastPresetSwitching (const std::vector<PresetStats>& stats)
 
     // Renders the whole switching sequence; `skipBlock` (if > 0) leaves out that one program
     // change, so the same signal can be compared with and without it.
-    auto run = [&] (int skipBlock, std::vector<int>& programAt)
+    auto run = [&] (int skipBlock, std::vector<int>& programAt, int endBlock)
     {
         anode::AnodeAudioProcessor p;
         p.setCurrentProgram (0);
@@ -191,7 +192,7 @@ static double testFastPresetSwitching (const std::vector<PresetStats>& stats)
         juce::MidiBuffer midi;
         std::vector<float> out;
         programAt.clear();
-        for (int b = 0; b < blocks; ++b)
+        for (int b = 0; b < endBlock; ++b)
         {
             midi.clear();
             if (b == 0)
@@ -225,7 +226,7 @@ static double testFastPresetSwitching (const std::vector<PresetStats>& stats)
     };
 
     std::vector<int> programAt;
-    const auto out = run (0, programAt);
+    const auto out = run (0, programAt, blocks);
     double worst = 0.0, rawMax = 0.0;
     int worstAt = every;
     std::vector<int> flagged;
@@ -242,19 +243,31 @@ static double testFastPresetSwitching (const std::vector<PresetStats>& stats)
     std::printf ("    %d switches; largest step in a switch window %.4f; worst ratio to the surrounding signal %.3f (%s -> %s)\n",
                  (blocks - 1) / every, rawMax, worst, name (programAt, worstAt - 1).c_str(), name (programAt, worstAt).c_str());
 
-    // A window over the limit is a click only if the switch made it: the same sequence is rendered
-    // again without that one program change, and the step in the same window is compared.
+    // Over the limit means "look closer": notes that are held through the switch go on with the new
+    // preset, and a bright one is steeper than its surroundings without any discontinuity. The
+    // switch itself can only break the signal at its three seams (start of the fade-out, change of
+    // preset, end of the fade-in), so a click is a step there that stands out against the 5 ms on
+    // either side of the seam, and against the same 10 ms without that program change.
     for (int b : flagged)
     {
         std::vector<int> unusedProgramAt;
-        const auto without = run (b, unusedProgramAt);
-        double step, reference, stepWithout, referenceWithout;
+        const auto without = run (b, unusedProgramAt, b + 2);
+        const auto sw = static_cast<size_t> (b * kBlock);
+        constexpr size_t near = 12;
+        double worstSeam = 0.0;
+        for (size_t seam : { sw, sw + static_cast<size_t> (fade), sw + static_cast<size_t> (2 * fade) })
+        {
+            const double step = maxStep (out, seam - near, seam + near);
+            const double around = std::max ({ maxStep (out, seam - static_cast<size_t> (fade), seam - near), maxStep (out, seam + near, seam + static_cast<size_t> (fade)),
+                                              maxStep (without, sw, sw + static_cast<size_t> (2 * fade + 16)) });
+            worstSeam = std::max (worstSeam, step / around);
+        }
+        double step, reference;
         window (out, b, step, reference);
-        window (without, b, stepWithout, referenceWithout);
-        std::printf ("    %s -> %s: ratio %.3f; step %.4f with the switch, %.4f in the same window without it\n",
-                     name (programAt, b - 1).c_str(), name (programAt, b).c_str(), step / reference, step, stepWithout);
-        CHECK (step <= 1.05 * stepWithout, "preset switch click: %.3fx the surrounding steps and %.2fx the same window without the switch (%s -> %s)",
-               step / reference, step / stepWithout, name (programAt, b - 1).c_str(), name (programAt, b).c_str());
+        std::printf ("    %s -> %s: ratio %.3f; at the seams of the switch %.3f\n",
+                     name (programAt, b - 1).c_str(), name (programAt, b).c_str(), step / reference, worstSeam);
+        CHECK (worstSeam <= 1.05, "preset switch click: the step at a seam is %.2fx its surroundings (%s -> %s)",
+               worstSeam, name (programAt, b - 1).c_str(), name (programAt, b).c_str());
     }
     return worst;
 }
@@ -462,6 +475,67 @@ static void testPresetDefinitions()
     bool stable = presets.size() >= 17;
     for (int i = 0; stable && i < 17; ++i) stable = std::string (presets[static_cast<size_t> (i)].name) == v11[i];
     CHECK (stable, "the first 17 program numbers no longer match v1.1");
+    CHECK (presets.size() > 57 && std::string (presets[56].name) == "Glitch Gate" && std::string (presets[57].name) == "Grand Piano",
+           "the program numbers of the 57 presets of v1.2 moved");
+}
+
+//--------------------------------------------------------------------------------------------------
+// Live instruments: the preset brings its own wavetable in the "User WAV" slot, the project state
+// carries it, and a preset without one leaves the slot alone.
+static void testInstrumentPresets()
+{
+    section ("Live instruments: wavetable of the preset, state round trip");
+    const auto& presets = anode::factoryPresets();
+    int withTable = 0, badNames = 0, badValues = 0, wrongTable = 0, different = 0;
+    std::set<int> used;
+    for (int i = 0; i < static_cast<int> (presets.size()); ++i)
+    {
+        const auto& preset = presets[static_cast<size_t> (i)];
+        for (int o = 0; o < 2; ++o)
+        {
+            const char* id = o == 0 ? "a_table" : "b_table";
+            float choice = -1.0f;
+            for (const auto& [key, value] : preset.values)
+                if (std::string (key) == id) choice = value;
+            if ((preset.table (o) != nullptr) != (choice == static_cast<float> (anode::kUserTableIndex))) ++badValues;
+            const int t = anode::dsp::InstrumentTables::indexOf (preset.table (o));
+            if (preset.table (o) != nullptr && t < 0) { ++badNames; std::printf ("    %s: no table '%s'\n", preset.name, preset.table (o)); }
+            if (t >= 0) used.insert (t);
+        }
+        if (preset.tableA == nullptr && preset.tableB == nullptr)
+            continue;
+
+        ++withTable;
+        anode::AnodeAudioProcessor a, b;
+        a.setCurrentProgram (i);
+        const int osc = preset.tableA != nullptr ? 0 : 1;
+        if (a.getTableName (osc) != juce::String (preset.table (osc))) ++wrongTable;
+        juce::MemoryBlock state;
+        a.getStateInformation (state);
+        b.setStateInformation (state.getData(), static_cast<int> (state.getSize()));
+        a.prepareToPlay (kRate, kBlock);
+        b.prepareToPlay (kRate, kBlock);
+        const auto x = render (a, 40, chordAt), y = render (b, 40, chordAt);
+        float worst = 0.0f;
+        for (size_t k = 0; k < x.size(); ++k) worst = std::max (worst, std::abs (x[k] - y[k]));
+        if (worst > 1.0e-4f) { // -80 dB: parameters are stored normalised (rounding ~1e-7), detuned voices drift by that
+            ++different; std::printf ("    %s: %.2g after restoring its state\n", preset.name, worst); }
+    }
+    std::printf ("    %d presets with an instrument table, %d of %d tables used\n", withTable, static_cast<int> (used.size()), anode::dsp::InstrumentTables::kCount);
+    CHECK (badNames == 0, "%d unknown instrument tables", badNames);
+    CHECK (badValues == 0, "%d oscillators where the table name and a_table / b_table disagree", badValues);
+    CHECK (wrongTable == 0, "%d presets did not install their table", wrongTable);
+    CHECK (different == 0, "%d presets sound different after a state round trip", different);
+    CHECK (static_cast<int> (used.size()) == anode::dsp::InstrumentTables::kCount, "an instrument table is not used by any preset");
+
+    // back to a preset with built-in tables: identical to a fresh instance
+    anode::AnodeAudioProcessor a, b;
+    a.setCurrentProgram (57);
+    a.setCurrentProgram (5);
+    b.setCurrentProgram (5);
+    a.prepareToPlay (kRate, kBlock);
+    b.prepareToPlay (kRate, kBlock);
+    CHECK (render (a, 40, chordAt) == render (b, 40, chordAt), "Sync Lead differs after an instrument preset");
 }
 
 //==================================================================================================
@@ -770,6 +844,7 @@ int main (int argc, char** argv)
     std::printf ("Anode plug-in tests (JUCE %s)\n", juce::SystemStats::getJUCEVersion().toRawUTF8());
 
     testPresetDefinitions();
+    testInstrumentPresets();
     testHostParameterRestore();
     testOldProjects();
     testPresetFiles();

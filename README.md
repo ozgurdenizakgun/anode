@@ -37,7 +37,7 @@ see [Install](#install).
 
 <img src="docs/web.png" alt="Anode in the browser" width="70%">
 
-The page runs the same `src/dsp/` engine, compiled to WebAssembly: all 57 presets, **every parameter
+The page runs the same `src/dsp/` engine, compiled to WebAssembly: all 118 presets, **every parameter
 of the plug-in**, a 3D wavetable view, an oscilloscope and your own `.wav` wavetables. Play it with the
 demo loops, the computer keyboard (`A`–`K`, `W` `E` `T` `Y` `U`, octave `Z` / `X`), the on-screen piano
 or a MIDI keyboard. It works offline after the first visit and can be installed as an app from the
@@ -70,7 +70,7 @@ These clips are rendered offline by `anode_render_demo` through the real plug-in
 | **Thermion** | Drive (12AX7), Tape (hysteresis), Bias, Mix; 1x / 4x / 8x oversampling with low-latency IIR or linear-phase FIR; latency reported to the host. Phase-matched dry path, so there is no comb filtering at Mix < 1. The stage sleeps at Mix 0 or when off, at constant latency. 5 ms fade on changes; loudness-matched. |
 | **Output** | Stereo chorus, M/S width, master, soft limiter with a hard −0.3 dBFS ceiling |
 | **Performance** | **Poly / Mono / Legato** voice modes, 12 voices, 3 ms micro-fade voice stealing, glide, **pitch-bend range selector** (±1 … ±24, ±2 default), mod wheel (CC1), sustain (CC64), channel aftertouch |
-| **Presets** | 57 factory presets in 7 categories + Init: **Bass, Lead, Pad, Pluck, Keys, Strings & Brass, FX & Texture** (8 each). The header menu groups them by category, and < / > step through them in that order. **File** saves and loads your own sounds as `.anodepreset` files. All are level-matched; program changes are declicked. The host's program list stays flat, and the program numbers of v1.1's 17 presets are unchanged. |
+| **Presets** | Init and 117 factory presets in 13 categories. Synth sounds: **Bass, Lead, Pad, Pluck, Keys, Strings & Brass, FX & Texture** (8 each). Live instruments: **Acoustic Keys, Guitar & Bass, Orchestra, Wind & Brass, Mallets & World, Anatolian** (61), from grand piano and violin to bağlama, ud and ney. These are modelled, not sampled: each brings its own wavetable, computed from the harmonics and body resonances of the instrument, in the User WAV slot. The header menu groups them by category, and < / > step through them in that order. **File** saves and loads your own sounds as `.anodepreset` files. All are level-matched; program changes are declicked. The host's program list stays flat, and the program numbers of v1.1's 17 presets are unchanged. |
 
 UI palette: obsidian `#101216` surfaces, anode orange `#FF7A2F` for the sound path (oscillators,
 filter, amp, Thermion), cyan `#38BDF8` for everything that modulates (mod rings, LFOs, mod
@@ -129,11 +129,11 @@ or run `Anode.exe`. SmartScreen may warn about an unknown publisher.
 
 ### First steps
 
-- `<` / `>` or the preset name browse the 57 sounds; **File** saves and loads your own.
+- `<` / `>` or the preset name browse the 118 sounds; **File** saves and loads your own.
 - Drop a `.wav` on OSC A or OSC B (or press **LOAD**) to use it as a wavetable.
 - Drag the bottom-right corner to resize the window (70–200 %).
 
-## Known limitations (v1.3)
+## Known limitations (v1.4)
 
 **Not tested**
 - Loaded in GarageBand, but not worked with at length; not tried by hand in Logic, FL Studio or any

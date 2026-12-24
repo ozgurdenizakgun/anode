@@ -64,6 +64,27 @@ test('every parameter has a control; presets and demo loops work', async ({ page
   expect(errors).toEqual([]);
 });
 
+test('an instrument preset brings its wavetable; of quick changes the last one wins', async ({ page }) => {
+  const errors = await start(page);
+  const preset = page.locator('#preset-slot select'), table = page.locator('[data-osc="0"] select').first();
+  await preset.selectOption({ label: 'Grand Piano' });
+  await preset.selectOption({ label: 'Solo Violin' });
+  await expect(table.locator('option:checked')).toHaveText('Violin');
+  await page.waitForTimeout(500);
+  await expect(preset.locator('option:checked')).toHaveText('Solo Violin');
+  await expect(table.locator('option:checked')).toHaveText('Violin');
+  const key = page.locator('#piano-slot .key.white').nth(4);
+  await key.scrollIntoViewIfNeeded();
+  const box = (await key.boundingBox())!;
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height * 0.85);
+  await page.mouse.down();
+  expect(await peak(page, 800)).toBeGreaterThan(0.005);
+  await page.mouse.up();
+  await preset.selectOption({ label: 'Init' });
+  await expect(table.locator('option:checked')).not.toHaveText('Violin');
+  expect(errors).toEqual([]);
+});
+
 test('a .wav becomes a wavetable', async ({ page }) => {
   const errors = await start(page), n = 4096, b = Buffer.alloc(44 + 2 * n);
   b.write('RIFF', 0); b.writeUInt32LE(36 + 2 * n, 4); b.write('WAVEfmt ', 8); b.writeUInt32LE(16, 16);

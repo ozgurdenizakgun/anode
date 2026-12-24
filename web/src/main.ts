@@ -84,8 +84,8 @@ function buildUi(engine: AnodeEngine): void {
   const loadPreset = (i: number) => {
     presetIndex = i;
     presetSel.value = String(i);
-    userTableNames[0] = userTableNames[1] = null;
-    engine.loadPreset(i);
+    ([0, 1] as const).forEach((o) => { userTableNames[o] = meta.presets[i].tables[o]?.name ?? null; });
+    void engine.loadPreset(i);
   };
   presetSel.addEventListener('change', () => loadPreset(Number(presetSel.value)));
   const stepPreset = (d: number) => {
@@ -112,7 +112,7 @@ function buildUi(engine: AnodeEngine): void {
     wav.addEventListener('click', () => pickWav(o));
     return wav;
   };
-  const tableLabels = (o: 0 | 1) => meta.tableNames.map((n, i) => (i === meta.tableNames.length - 1 && userTableNames[o] ? `User: ${userTableNames[o]}` : n));
+  const tableLabels = (o: 0 | 1) => meta.tableNames.map((n, i) => (i === meta.tableNames.length - 1 && userTableNames[o] ? (meta.presets[presetIndex].tables[o]?.name === userTableNames[o] ? '' : 'User: ') + userTableNames[o] : n));
 
   const thermionNote = document.createElement('p');
   thermionNote.className = 'warn';

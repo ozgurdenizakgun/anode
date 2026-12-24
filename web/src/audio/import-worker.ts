@@ -7,7 +7,8 @@ import { AnodeWasm } from './wasm';
 
 export type ToImportWorker =
   | { type: 'init'; wasm: ArrayBuffer }
-  | { type: 'build'; id: number; mono: Float32Array };
+  | { type: 'build'; id: number; mono: Float32Array }
+  | { type: 'instrument'; id: number; index: number };
 
 export type FromImportWorker =
   | { type: 'ready' }
@@ -35,13 +36,15 @@ scope.onmessage = async (e) => {
     return;
   }
   const x = wasm.x;
-  if (m.mono.length > inputCapacity) {
+  const length = m.type === 'build' ? m.mono.length : x.anode_instrument_length();
+  if (length > inputCapacity) {
     if (inputPtr !== 0) x.anode_free(inputPtr);
-    inputCapacity = m.mono.length;
+    inputCapacity = length;
     inputPtr = x.anode_alloc(inputCapacity * 4);
   }
-  wasm.f32.set(m.mono, inputPtr >> 2);
-  const frames = x.anode_import_build(inputPtr, m.mono.length);
+  if (m.type === 'build') wasm.f32.set(m.mono, inputPtr >> 2);
+  else x.anode_instrument_frames(m.index, inputPtr);
+  const frames = x.anode_import_build(inputPtr, length);
   if (frames <= 0) {
     scope.postMessage({ type: 'failed', id: m.id, message: 'the file is too short (at least 8 samples needed)' });
     return;
